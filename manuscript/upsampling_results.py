@@ -141,7 +141,7 @@ def clone_maps(grids, scores):
     plt.close(fig)
 
 
-def expert_fit(grids, fits):
+def expert_fit(grids, source):
     fig = plt.figure(figsize=(7.2, 3.82))
     panels = fig.add_gridspec(1, 5, left=0.073, right=0.988, bottom=0.63, top=0.945, wspace=0.16)
     for col, (title, values) in enumerate(
@@ -155,7 +155,7 @@ def expert_fit(grids, fits):
             ax.set_ylabel("Claw", fontsize=8, labelpad=0)
             ax.plot(BANDS[1], [0, 0], color=INK, dashes=[2, 2], lw=0.9)
         else:
-            rms = fits[col - 1]["rms_pp"]
+            rms = source["fits"][col - 1]["rms_pp"]
             ax.text(
                 0.5,
                 -0.065,
@@ -169,7 +169,7 @@ def expert_fit(grids, fits):
     cuts = fig.add_gridspec(1, 2, left=0.105, right=0.98, bottom=0.154, top=0.378, wspace=0.25)
     blue, claw = grids["blue"][1], grids["claw"]
     j = np.searchsorted(claw, 0)
-    truth = right_probability(18, blue, np.zeros_like(blue))
+    truth = right_probability(source["source_expert"], blue, np.zeros_like(blue))
     for col, n in enumerate((BUDGETS[0], BUDGETS[-1])):
         ax = fig.add_subplot(cuts[0, col])
         grid = grids[f"source_{n}"][1]
@@ -203,7 +203,7 @@ if __name__ == "__main__":
     )
     with (DATA / "budget-results.csv").open() as f:
         scores = write_tables(list(csv.DictReader(f)))
-    fits = json.loads((DATA / "source-fits.json").read_text())["fits"]
+    source = json.loads((DATA / "source-fits.json").read_text())
     with np.load(DATA / "direction-maps.npz") as grids:
         clone_maps(grids, scores)
-        expert_fit(grids, fits)
+        expert_fit(grids, source)

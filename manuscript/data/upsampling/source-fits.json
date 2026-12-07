@@ -1,24 +1,26 @@
 {
+  "source_expert": 13,
   "bank_sha256": {
     "17": "2982a0981ed08d9459de1cf69a38a4e26f499009b9954f0e0a8338856c89873b",
-    "18": "39ac4fd5bb851c8fd66af5ef50727af265079cc0b9103a3b74b8cf868d41f138"
+    "18": "39ac4fd5bb851c8fd66af5ef50727af265079cc0b9103a3b74b8cf868d41f138",
+    "13": "60c368624699a4633b5cfd312584b14cf4d0bc2c563de18fe48a52b559ad9607"
   },
   "fits": [
     {
       "demonstrations": 1000,
-      "rms_pp": 19.34572546850212,
+      "rms_pp": 12.71008965814444,
       "bands": [
         {
-          "method": "constant",
-          "bandwidth": null,
-          "validation_brier": 0.2510728247175931,
+          "method": "Gaussian kernel",
+          "bandwidth": 0.064,
+          "validation_brier": 0.18615103943692704,
           "validation_trials": 110,
           "trials": 499
         },
         {
           "method": "Gaussian kernel",
-          "bandwidth": 0.006,
-          "validation_brier": 0.2506674380730375,
+          "bandwidth": 0.064,
+          "validation_brier": 0.16792535728070812,
           "validation_trials": 90,
           "trials": 501
         }
@@ -26,19 +28,19 @@
     },
     {
       "demonstrations": 10000,
-      "rms_pp": 15.206104503618665,
+      "rms_pp": 5.920546968041017,
       "bands": [
         {
           "method": "Gaussian kernel",
-          "bandwidth": 0.025,
-          "validation_brier": 0.23891668651322504,
+          "bandwidth": 0.04,
+          "validation_brier": 0.17423923090661625,
           "validation_trials": 1003,
           "trials": 5010
         },
         {
           "method": "Gaussian kernel",
-          "bandwidth": 0.025,
-          "validation_brier": 0.2420410169420686,
+          "bandwidth": 0.04,
+          "validation_brier": 0.16522828414627175,
           "validation_trials": 997,
           "trials": 4990
         }
@@ -46,19 +48,19 @@
     },
     {
       "demonstrations": 100000,
-      "rms_pp": 7.887265918601067,
+      "rms_pp": 2.8132179055316007,
       "bands": [
         {
           "method": "Gaussian kernel",
-          "bandwidth": 0.01,
-          "validation_brier": 0.22063425970398146,
+          "bandwidth": 0.025,
+          "validation_brier": 0.1736320576509736,
           "validation_trials": 9969,
           "trials": 49930
         },
         {
           "method": "Gaussian kernel",
-          "bandwidth": 0.01,
-          "validation_brier": 0.22171644213056188,
+          "bandwidth": 0.025,
+          "validation_brier": 0.17336145645806514,
           "validation_trials": 10031,
           "trials": 50070
         }
@@ -66,19 +68,19 @@
     },
     {
       "demonstrations": 1000000,
-      "rms_pp": 3.9678888378773176,
+      "rms_pp": 1.3949890696294331,
       "bands": [
         {
           "method": "Gaussian kernel",
-          "bandwidth": 0.006,
-          "validation_brier": 0.21594235680796384,
+          "bandwidth": 0.016,
+          "validation_brier": 0.17129500152279742,
           "validation_trials": 99904,
           "trials": 500128
         },
         {
           "method": "Gaussian kernel",
-          "bandwidth": 0.006,
-          "validation_brier": 0.2156415359394169,
+          "bandwidth": 0.016,
+          "validation_brier": 0.1721819625369599,
           "validation_trials": 100096,
           "trials": 499872
         }

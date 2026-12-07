@@ -59,7 +59,7 @@ The [atlas study](studies/atlas_bc/README.md) specifies the fifteen expert laws,
 
 The [Skill A checkpoints](models), frozen B/C policies, and [Figure 3 measurements and fitted grids](manuscript/data) are included. Figure 3 uses 256 attempts at each of 512 layouts and a fixed held-out set of 102 layouts. The [LaTeX sections](manuscript/sections) give the assumptions behind the analytic tables.
 
-The [upsampling figure inputs](manuscript/data/upsampling) include results for all 15 experts, the selected EMA direction maps, and fits to the original fine-speckled expert labels. To rebuild these inputs from the archived runs, use `uv run python -m manuscript.upsampling_inputs OUTPUTS ATLAS_BANKS PAIRED_SCENE_NPY`. The [budget sweep receipt](experiments/continuous-designs/fair-bc-budget-launch.json) locates the three smaller runs and the [million-demo receipt](experiments/continuous-designs/fair-bc-launch.json) locates their reference.
+The [upsampling figure inputs](manuscript/data/upsampling) include results for all 15 experts, the selected EMA direction maps, and fits to the diagonal-wave expert’s original direction labels. To rebuild these inputs from the archived runs, use `uv run python -m manuscript.upsampling_inputs OUTPUTS ATLAS_BANKS PAIRED_SCENE_NPY`. The [budget sweep receipt](experiments/continuous-designs/fair-bc-budget-launch.json) locates the three smaller runs and the [million-demo receipt](experiments/continuous-designs/fair-bc-launch.json) locates their reference.
 
 ## Learn a steerer
 

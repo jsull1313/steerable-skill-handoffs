@@ -50,5 +50,7 @@ Within each band, we fit a Gaussian kernel average of the observed binary
 directions on a \(128\times256\) grid. We chose the bandwidth separately
 in each bank and band by Brier score on a held-out fifth of the labels,
 including a constant fit as a candidate, then refit on all labels.
-For the 1,000-demo speckled bank the selected fit was constant in the
-negative blue band. The known expert law entered only the final comparison.
+For the diagonal-wave expert, the two bands independently selected the
+same bandwidth at each budget. The widths were \(0.064\), \(0.040\), \(0.025\), and
+\(0.016\) in starting-coordinate units as the bank grew. We scored each
+fit against the known expert law on the equal-area grid.

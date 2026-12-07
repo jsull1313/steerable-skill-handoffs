@@ -71,28 +71,24 @@ demonstrations in its smallest bank.
 \FloatBarrier
 
 \paragraph{How much of the expert's distribution is visible in the bank?}
-For the fine-speckled expert we also fit a direction surface directly to
-the recorded left/right labels, before any upsampling. Here the reference
-is the known expert law \(q_E(x)\). With 1,000 demonstrations the fitted
-surface missed much of the fine structure, with 19.35 pp RMS error against
-that law. With one million the error fell to 3.97 pp
-(Figure~\ref{fig:bc-expert-bank-fits}). The corresponding clones were
-4.94 and 0.81 pp from their own 50/50 target. On the slice through claw
-position zero, the sparse fit stays near one half through a trough where
-the expert almost always goes left. The million-demo fit follows both the
-trough and the neighboring peaks. These estimates describe one nested set
-of banks and one training seed. A matched ordinary-cloning comparison and
-downstream delivery with learned steering remain open.
+The diagonal-wave expert has a smooth rightward preference that varies
+with both blue and claw position. We fit its direction law to the recorded
+left/right labels before upsampling (Figure~\ref{fig:bc-expert-bank-fits}).
+With the claw centered and blue at \(b=0.4775\), the expert parks right
+on \(10\%\) of draws. At this trough the 1,000-demo fit estimates \(30\%\).
+The million-demo fit estimates \(10\%\) and tracks the neighboring peak.
+Across all starts, RMS error against the expert law fell from 12.71 to
+1.39 pp. The study uses one nested bank per expert and one training seed.
+A matched ordinary-cloning comparison and delivery with learned steering
+remain open.
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{bc-expert-bank-fits.pdf}
-  \caption{Recovering the fine-speckled expert's direction law from its
-  demonstrations. The first map is the generating probability. The next
-  four are fits to the actual nested banks, with smoothing chosen on
-  held-out labels in each band. Numbers give RMS error against the
-  generating law on an equal-area grid. The curves follow the marked
-  horizontal slice of the positive blue band at claw position zero.}
+  \caption{The diagonal-wave expert's known rightward probability and
+  four fits to its demonstrations. Numbers beneath the fitted maps give RMS error
+  against the known law. The curves below follow the marked slice through
+  the positive blue band with the claw centered.}
   \label{fig:bc-expert-bank-fits}
 \end{figure}
 \FloatBarrier

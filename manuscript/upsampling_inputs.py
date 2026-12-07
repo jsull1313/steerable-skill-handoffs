@@ -15,7 +15,7 @@ from studies.atlas_bc.surfaces import fit_band
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "upsampling"
 BUDGETS = (1_000, 10_000, 100_000, 1_000_000)
-RARE, SPECKLES = 17, 18
+RARE, SPECKLES, WAVE = 17, 18, 13
 
 
 def digest(path):
@@ -38,7 +38,7 @@ def collect(outputs, banks, scene_file):
     scenes = np.load(scene_file, mmap_mode="r")
     bank_hashes, labels = {}, {}
     starts = scenes[: BUDGETS[-1]]
-    for expert in (RARE, SPECKLES):
+    for expert in (RARE, SPECKLES, WAVE):
         path = banks / f"expert-{expert:02d}.npz"
         bank_hashes[expert] = digest(path)
         with np.load(path) as bank:
@@ -94,9 +94,10 @@ def collect(outputs, banks, scene_file):
                 observed &= labels[expert][:n] == group["right"]
                 assert observed.sum() == group["demonstrations"]
             with np.load(verified(f"evaluation/{name}/ema/surfaces.npz")) as grids:
-                maps[f"clone_{expert}_{n}"] = grids["direction"].astype(np.float32)
-                blue, claw = grids["blue"], grids["claw"]
-                if expert == SPECKLES:
+                if expert in (RARE, SPECKLES):
+                    maps[f"clone_{expert}_{n}"] = grids["direction"].astype(np.float32)
+                if expert == WAVE:
+                    blue, claw = grids["blue"], grids["claw"]
                     truth = np.stack([right_probability(expert, b, claw[:, None]) for b in blue])
                     np.testing.assert_allclose(truth, grids["expert"], atol=2e-14)
                     maps.update(blue=blue, claw=claw, truth=truth.astype(np.float32))
@@ -109,7 +110,7 @@ def collect(outputs, banks, scene_file):
         for lo, hi in BANDS:
             mask = (lo <= starts[:n, 0]) & (starts[:n, 0] <= hi)
             grid, details = fit_band(
-                starts[:n][mask], labels[SPECKLES][:n][mask], validation[mask], (lo, hi)
+                starts[:n][mask], labels[WAVE][:n][mask], validation[mask], (lo, hi)
             )
             fields.append(grid)
             bands.append(details)
@@ -123,7 +124,8 @@ def collect(outputs, banks, scene_file):
         writer.writeheader()
         writer.writerows(records)
     (DATA / "source-fits.json").write_text(
-        json.dumps(dict(bank_sha256=bank_hashes, fits=source_fits), indent=2) + "\n"
+        json.dumps(dict(source_expert=WAVE, bank_sha256=bank_hashes, fits=source_fits), indent=2)
+        + "\n"
     )
     np.savez_compressed(DATA / "direction-maps.npz", **maps)
 
