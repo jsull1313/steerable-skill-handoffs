@@ -1,0 +1,241 @@
+"""Rebuild the fixed-skill steering section from the expert laws and OSCAR checkpoints."""
+
+import csv
+from collections import defaultdict
+from pathlib import Path
+
+import matplotlib
+import numpy as np
+
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize
+from matplotlib.patches import Patch
+from matplotlib.ticker import PercentFormatter
+
+from plunger_bc.plots.colors import DIRECTION, GAP, INK, MUTED
+from studies.handoff_steering.expert_checkpoints import BUDGETS, REPEATS
+from studies.handoff_steering.expert_roster import TITLES, right_probability
+
+HERE = Path(__file__).resolve().parent
+CHECKPOINTS = HERE.parent / "experiments/handoff-steering/expert-eight/checkpoint-training"
+NAMES = {**TITLES, "checker32": "Fine checkerboard"}
+BANDS = ((-0.95, -0.32), (0.32, 0.95))
+METHODS = ("direct", "proposal")
+
+
+def read_checkpoints(stage):
+    steerer = stage == "steerer"
+    metric = "delivery" if steerer else "accuracy"
+    series_key = "method" if steerer else "panel"
+    groups = defaultdict(dict)
+    oracles = {}
+    with (CHECKPOINTS / f"{stage}-checkpoints.csv").open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            if int(row["updates"]) != 650:
+                continue
+            policy, series = row["policy"], row[series_key]
+            count, repeat = int(row["labeled_A"]), int(row["repeat"])
+            group = groups[policy, series, count]
+            assert repeat not in group and int(row["successor_runs"]) == 2 * count
+            group[repeat] = float(row[metric])
+            if steerer:
+                assert float(row["baseline"]) == 0.5 and int(row["requests_per_skill"]) == 384
+                oracle = float(row["oracle"])
+                assert oracles.setdefault(policy, oracle) == oracle
+                assert group[repeat] <= oracle
+    series_names = METHODS if steerer else ("on_policy", "balanced")
+    expected = {(p, s, n) for p in NAMES for s in series_names for n in BUDGETS}
+    assert set(groups) == expected
+    assert all(set(reps) == set(range(REPEATS)) for reps in groups.values())
+    return {k: np.array([v[i] for i in range(REPEATS)]) for k, v in groups.items()}, oracles
+
+
+def predictions():
+    # The speckled laws interpolate a 0.005 mesh bilinearly. Three Gauss points
+    # integrate the fourth-power terms exactly within each interpolation cell.
+    def axis(lo, hi):
+        edges = np.linspace(lo, hi, round((hi - lo) / 0.005) + 1)
+        nodes, weights = np.polynomial.legendre.leggauss(3)
+        x = (edges[1:] + edges[:-1])[:, None] / 2 + np.diff(edges)[:, None] * nodes / 2
+        return x.ravel(), np.tile(weights / (2 * (len(edges) - 1)), len(edges) - 1)
+
+    claw, wy = axis(-0.93, 0.93)
+    scores = dict.fromkeys(NAMES, 0.0)
+    for limits in BANDS:
+        blue, wx = axis(*limits)
+        for policy in NAMES:
+            q = right_probability(policy, blue, claw[:, None])
+            scores[policy] += 0.5 * (wy @ (1 - 0.5 * (q**4 + (1 - q) ** 4)) @ wx)
+    return scores
+
+
+def first_sustained(data, policy, series, target):
+    for n in BUDGETS:
+        if all(data[policy, series, m].mean() >= target for m in BUDGETS if m >= n):
+            return n
+    return None
+
+
+def write_tables(delivery, oracles, classifier, theory):
+    def percentage(value):
+        return f"{100 * value:.2f}"
+
+    def row(name, *cells):
+        return " & ".join((name.replace("%", r"\%"), *cells)) + r" \\"
+
+    def pair(values):
+        return " / ".join(str(value) for value in values)
+
+    steerer_rows, classifier_rows = [], []
+    for policy, name in NAMES.items():
+        observed = oracles[policy]
+        for method in METHODS:
+            np.testing.assert_allclose(delivery[policy, method, 1024], observed, atol=1e-12, rtol=0)
+        rates = [
+            pair(percentage(delivery[policy, method, n].mean()) for method in METHODS)
+            for n in (16, 32)
+        ]
+        reach = "No gain"
+        if observed > 0.5:
+            target = 0.5 + 0.95 * (observed - 0.5)
+            reach = pair(first_sustained(delivery, policy, method, target) for method in METHODS)
+        steerer_rows.append(
+            row(name, *rates, percentage(observed), percentage(theory[policy]), reach)
+        )
+
+        clf_rates = [
+            percentage(classifier[policy, panel, n].mean())
+            for panel, n in (("on_policy", 32), ("balanced", 32), ("balanced", 1024))
+        ]
+        n = first_sustained(classifier, policy, "balanced", 0.95)
+        classifier_rows.append(row(name, *clf_rates, str(n) if n else "Unreached"))
+    for filename, rows in (
+        ("steerer-delivery", steerer_rows),
+        ("classifier-accuracy", classifier_rows),
+    ):
+        rows[-1] = rows[-1].removesuffix(r" \\")
+        (HERE / "tables" / f"{filename}.tex").write_text(
+            "% Generated by manuscript/steering_results.py\n" + "\n".join(rows) + "\n"
+        )
+
+
+def policy_maps():
+    fig, axes = plt.subplots(2, 4, figsize=(7.2, 3.15))
+    fig.subplots_adjust(left=0.062, right=0.993, top=0.925, bottom=0.224, wspace=0.13, hspace=0.34)
+    v = (np.arange(320) + 0.5) / 320
+    for ax, (policy, name) in zip(axes.flat, NAMES.items(), strict=True):
+        ax.set_facecolor(GAP)
+        for lo, hi in BANDS:
+            q = right_probability(policy, lo + (hi - lo) * v, -0.93 + 1.86 * v[:, None])
+            ax.imshow(
+                q,
+                extent=(lo, hi, -0.93, 0.93),
+                origin="lower",
+                aspect="auto",
+                cmap=DIRECTION,
+                vmin=0,
+                vmax=1,
+                interpolation="nearest",
+            )
+        ax.set(xlim=(-0.95, 0.95), ylim=(-0.93, 0.93), xticks=[], yticks=[])
+        ax.set_title(name, loc="left", fontsize=8.8, pad=4)
+        ax.spines[:].set(color="#92a0a6", linewidth=0.5)
+    fig.text(
+        0.017, 0.59, "Initial claw position", rotation=90, ha="center", va="center", fontsize=9
+    )
+    fig.text(0.528, 0.157, "Initial blue-block position", ha="center", fontsize=9)
+    fig.text(0.055, 0.057, "Probability of clearing right", fontsize=8.5, va="center")
+    cax = fig.add_axes([0.293, 0.047, 0.305, 0.031])
+    bar = fig.colorbar(
+        ScalarMappable(Normalize(0, 1), DIRECTION),
+        cax=cax,
+        orientation="horizontal",
+        ticks=[0, 0.5, 1],
+    )
+    bar.ax.set_xticklabels(["0%", "50%", "100%"])
+    bar.ax.tick_params(labelsize=8, length=2, pad=2)
+    bar.outline.set(linewidth=0.5, edgecolor=MUTED)
+    fig.legend(
+        handles=[Patch(facecolor=GAP, label="Excluded starts")],
+        loc="center right",
+        bbox_to_anchor=(0.95, 0.062),
+        fontsize=8.5,
+        frameon=False,
+    )
+    fig.savefig(HERE / "figures/steering-policy-maps.pdf", dpi=320)
+    plt.close(fig)
+
+
+def learning_curves(delivery, oracles):
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.85), sharey=True)
+    fig.subplots_adjust(left=0.100, right=0.994, top=0.852, bottom=0.295, wspace=0.13)
+    for ax, policy in zip(axes, ("fair", "right90"), strict=True):
+        ax.set_xscale("log", base=2)
+        ax.set(ylim=(0.44, 1.015), xlim=(3.6, 1210), yticks=[0.5, 0.6, 0.7, 0.8, 0.9, 1])
+        ax.set_xticks((4, 16, 64, 256, 1024), ("4", "16", "64", "256", "1,024"))
+        ax.yaxis.set_major_formatter(PercentFormatter(1, 0))
+        ax.grid(axis="y", color="#dee4e5", linewidth=0.55)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.spines[["bottom", "left"]].set_color("#a6b0b4")
+        ax.tick_params(length=3, labelsize=8)
+        ax.set_title(NAMES[policy], loc="left", fontsize=10)
+        for method, color, style, marker, label in (
+            ("direct", "#146978", "-", "o", "Full-rollout"),
+            ("proposal", "#ad562e", "--", "s", "Classifier-first"),
+        ):
+            scores = np.stack([delivery[policy, method, n] for n in BUDGETS])
+            lo, hi = np.quantile(scores, [0.25, 0.75], axis=1)
+            ax.fill_between(BUDGETS, lo, hi, color=color, alpha=0.10, linewidth=0)
+            ax.plot(
+                BUDGETS,
+                scores.mean(1),
+                color=color,
+                ls=style,
+                marker=marker,
+                mfc="white" if method == "proposal" else color,
+                mew=0.8,
+                ms=2.8,
+                lw=1.35,
+                label=label,
+            )
+        ax.axhline(oracles[policy], color="#303d43", dashes=(1, 2), lw=1, label="Held-out oracle")
+        target = 0.5 + 0.95 * (oracles[policy] - 0.5)
+        n = first_sustained(delivery, policy, "direct", target)
+        assert first_sustained(delivery, policy, "proposal", target) == n
+        ax.annotate(
+            f"{n} labels",
+            xy=(n, target),
+            xytext=(1.6 * n, target - 0.105),
+            fontsize=8,
+            ha="left",
+            va="center",
+            arrowprops=dict(arrowstyle="-", lw=0.7, color=MUTED, shrinkA=2, shrinkB=2),
+        )
+    axes[0].set_ylabel("B/C delivery", fontsize=9)
+    fig.text(0.54, 0.135, "Labeled A rollouts", ha="center", fontsize=9)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="lower center",
+        bbox_to_anchor=(0.54, 0.008),
+        ncol=3,
+        frameon=False,
+        fontsize=8.5,
+    )
+    fig.savefig(HERE / "figures/steerer-label-curves.pdf")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    plt.rcParams.update(
+        {"font.size": 9, "text.color": INK, "axes.labelcolor": INK, "pdf.fonttype": 42}
+    )
+    delivery, oracles = read_checkpoints("steerer")
+    classifier, _ = read_checkpoints("classifier")
+    write_tables(delivery, oracles, classifier, predictions())
+    policy_maps()
+    learning_curves(delivery, oracles)

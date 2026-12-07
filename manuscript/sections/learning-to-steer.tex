@@ -1,56 +1,178 @@
 \section{Learning to steer a fixed skill}
 \label{sec:learning-to-steer}
 
-The oracle in Section~\ref{sec:handoff-objectives} sees how every candidate
-ends. Our first experiment will give the steerer only a request, the current
-scene and candidate actions. Can it choose a motion that leaves the requested
-cube accessible before any candidate has been executed?
+We keep A fixed and give a learned steerer four proposals from the same
+start. A request for B calls for a motion that leaves blue's route open.
+A request for C reverses the choice. With the 50/50 policy, the steerer
+delivered on \(93.62\%\) of held-out requests, close to the theoretical
+four-candidate prediction of \(93.75\%\).
 
-\subsection{An expert with a prescribed outcome distribution}
-At layout \(x\), a stochastic expert will draw one branch per ordinary
-rollout with probabilities \(a(x)(1-q(x))\), \(a(x)q(x)\), and \(1-a(x)\)
-for left, right, and failure. This lets us set the outcome law directly
-before evaluating learned motor policies in Section~\ref{sec:learning-a-steerable-policy}.
-The two clearing branches will use the same expert controller with
-different destinations. A failure branch can return
-red to the target and leave it there through the deadline. We will record
-the physical outcome and check the realized maps against the prescribed
-ones. The branch identity and the expert's random draw will be hidden from
-the steerer.
+\subsection{Eight policies for the same clearance skill}
+The eight policies in Figure~\ref{fig:steering-policy-maps} share an expert
+controller with perfect clearance, \(a(x)=1\). At each start \(x=(b,c)\)
+a fresh Bernoulli draw with probability \(q(x)\) determines whether red
+parks on the right. The first row contrasts constant probabilities with a
+smooth claw preference and a deterministic checkerboard. In the second
+row, parking toward yellow opens blue's route. The first policy always
+serves B and the second opens B's route on nine draws out of ten. The last two
+maps vary smoothly over both starting coordinates at different spatial scales.
 
-We will start with five cells of Table~\ref{tab:clearance-direction}.
-At full clearance, fair, 90/10, and smooth directions compare balanced,
-rare, and state-dependent handoffs. With fair directions, uniform \(20\%\)
-and Gaussian clearance isolate the effect of concentrating failures at
-particular starts. All five will use the same uniform distribution of
-layouts, the same B and C controllers, and equally likely requests.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{steering-policy-maps.pdf}
+  \caption{The eight fixed Skill A policies. Each map gives the probability
+  that a new rollout parks red on the right at the indicated start. Blue
+  position increases to the right and initial claw position increases upward.
+  The fine checkerboard has \(32\times32\) tiles in each feasible band.}
+  \label{fig:steering-policy-maps}
+\end{figure}
+\FloatBarrier
 
-\subsection{Learning a steerer from full rollouts}
-Training labels will come from executing A to termination and running B
-and C from separate copies of each successful endpoint. A failed clearance
-gives both requests a zero. Where the expert branches first propose
-different motions from the same state, a network will learn to score an
-action chunk for each request using its observed delivery outcome. At
-inference it will rank fresh chunks there. The executor will retain the
-chosen proposal's branch for the rest of A. The steerer will see neither
-its endpoint nor the outcomes of the other candidates.
+\subsection{Learning from full rollouts and from an endpoint classifier}
+Each proposal begins with the same pickup. Once the claw holds red, the
+expert proposes a chunk of four actions. The steerer scores that chunk
+from the starting layout and the current observation. It has two outputs,
+one for B and one for C. For a requested task \(d\), it selects
+\[
+ j^*(d)=\arg\max_{1\leq j\leq 4} s_d(x,o,u_j),
+\]
+where \(o\) is the post-pickup observation and \(u_j\) is candidate
+\(j\)'s action chunk. Selecting a chunk commits A to that candidate's
+continuation. Only the four proposed chunks and the current and starting
+states are needed to choose. The recorded endpoints are used to grade that choice. The request can
+therefore specialize the executed motion while A retains its original
+mix of clearances.
 
-On held-out layouts we will compare unsteered execution, learned selection,
-and an oracle scoring the same proposals. We will plot actual B and C
-delivery rates against proposals per decision and show a rollout where the
-choice changes the handoff. A separate whole-trajectory oracle curve will
-connect back to \(J_n\), whose budget counts complete A rollouts.
+\emph{Full-rollout supervision.} For each of \(m\) labeled A rollouts we
+ran B and C from separate copies of its terminal state. The two observed
+deliveries supervise the steerer directly. One labeled A rollout therefore
+costs two successor executions.
 
-\subsection{Learning a classifier and a steerer}
-How many downstream executions can we save? We will train an endpoint
-classifier on a subset of the B and C deliveries. Its two outputs estimate
-each successor's chance of delivery from a successful A endpoint. The
-classifier will score additional A-only rollouts, with zero assigned to
-failed clearances. Those scores will supervise the same action-chunk
-steerer. Only the steerer is needed during execution.
+\emph{Classifier-first supervision.} We used the same \(m\) labeled
+endpoints to fit a classifier with two outputs, the estimated delivery
+probabilities for B and C. It then scored the endpoints of 2,048 additional
+A-only rollouts. Those scores supplied the targets for the action-chunk
+steerer. This method costs the same \(2m\) successor executions plus the
+additional A rollouts. The endpoint classifier is used only during training.
 
-We will compare both methods at matched numbers of B and C executions
-and report the extra A-only rollouts. Learning curves across the five maps
-will show how delivery changes with the label budget. We will also check
-classifier predictions on rare endpoints and report clearance separately
-from delivery, so a missed grasp and a poor choice of side remain distinguishable.
+We trained a separate steerer for each A policy and method. We gave each steerer 650 optimizer updates and each endpoint classifier
+its own 650 updates. For each label budget we averaged eight fits
+with different initializations. Each repeat shuffled a common bank of 1,024
+labeled rollouts and used the first \(m\) examples at budget \(m\). We evaluated all fits on the same 192 held-out
+uniform layouts, with two four-candidate pools per layout. For each of these
+384 pools we scored both requests using the delivery observed for its
+selected continuation. This pairing weights B and C equally.
+
+\subsection{Which proposals can the steerer turn into deliveries?}
+With perfect clearance, Equation~\eqref{eq:oracle-budget} predicts the
+population probability that a pool contains a compatible side,
+\[
+ J_4(1,q)=1-\tfrac12\,\mathbb E_{X\sim\rho}
+                \!\left[q(X)^4+(1-q(X))^4\right].
+\]
+The empirical oracle takes the best recorded delivery in each
+held-out pool for each request. It gives an attainable ceiling on these
+particular draws. At 1,024 labels, both methods attained that ceiling for
+all eight policies (Table~\ref{tab:steerer-delivery}). For the fair policy,
+the same steerer delivered on \(91.93\%\) of B requests and \(95.31\%\)
+of C requests. Changing the request was sufficient to choose which route
+to preserve.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Delivery with four proposals. Paired entries give full-rollout /
+  classifier-first results. At 1,024 labels both methods achieved the same
+  held-out delivery. \(J_4\) averages over fresh layouts and proposals.
+  The last column gives the label budget to recover 95\% of the available
+  improvement over unsteered delivery.}
+  \label{tab:steerer-delivery}
+  \setlength{\tabcolsep}{3.4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+    \toprule
+    & \multicolumn{3}{c}{Mean delivery (\%) by labeled A rollouts}
+    & Theory & Labels for\\
+    \cmidrule(lr){2-4}
+    Skill A policy & 16 & 32 & 1,024 & \(J_4\) (\%) & 95\% gain\\
+    \midrule
+    \input{tables/steerer-delivery}\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+\FloatBarrier
+
+\paragraph{How many labels buy the available improvement?}
+Taking the first proposal succeeds on exactly half of the equally weighted
+requests. If \(O\) is a policy's held-out oracle rate, our threshold is
+\(0.50+0.95(O-0.50)\). We report the smallest tested budget for which mean
+delivery reaches or exceeds that value at this and every larger tested budget. We tested 16 budgets from 4 to 1,024 labels, including 12, 24,
+and 48. Policies with \(O=0.50\) have no available improvement.
+
+Both supervision methods reached the threshold after \textbf{24 labeled
+rollouts} for the fair policy and \textbf{64} for the 90\%-right policy
+(Figure~\ref{fig:steerer-label-curves}). The fair policy thus required
+48 successor executions against 128 and ultimately served more requests.
+At 24 labels the fair policy supplies 12 left demonstrations in expectation,
+while the 90\%-right policy supplies only 2.4. Theory predicts the difference in the available handoffs. The difference
+in labels needed to exploit them is an empirical result. Some policies
+reached a smaller ceiling even sooner. Both steerers learned the
+claw-dependent policy's \(74.48\%\) ceiling with 16 labels.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{steerer-label-curves.pdf}
+  \caption{Mean held-out delivery versus the number of labeled A rollouts.
+  Shading gives the interquartile range across eight fits.
+  The dotted line is the best delivery available in the same four-candidate
+  pools. The annotations mark the first sustained 95\%-of-gain crossing
+  for both methods.}
+  \label{fig:steerer-label-curves}
+\end{figure}
+\FloatBarrier
+
+\subsection{What the endpoint classifier learns}
+A classifier trained on a policy's own endpoints can score well even if it
+rarely encounters one route. We measured accuracy both on endpoints drawn
+under that policy and on a common panel of 656 endpoints, weighted equally
+across the four combinations of blue's starting side and red's parking
+side. Accuracy averages the two binary delivery predictions, one for B
+and one for C. Here the threshold is \emph{absolute} 95\% balanced
+accuracy, with the same sustained-crossing rule.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Endpoint classifier accuracy at matched label budgets. Own endpoints
+  follow the policy in each row. Every classifier sees the same balanced
+  test panel. The final column counts labeled A rollouts.}
+  \label{tab:steering-classifier}
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{At 32 labels (\%)} & At 1,024 (\%) & Labels for 95\%\\
+    \cmidrule(lr){2-3}
+    Skill A policy & Own & Balanced & Balanced & balanced accuracy\\
+    \midrule
+    \input{tables/classifier-accuracy}\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+\FloatBarrier
+
+At 32 labels the 90\%-right classifier scored \(97.49\%\) on its own
+endpoints and \(85.38\%\) on the balanced panel. It needed 96 labels to
+reach 95\% balanced accuracy. The fair classifier crossed the same
+threshold with 16. The B specialist supplied only endpoints that admitted B. Its own-panel
+accuracy was already perfect at 32 labels, while its balanced accuracy
+remained at chance through 1,024.
+
+The checkerboard separates recognizing a handoff from having one to select.
+Its classifier crossed 95\% balanced accuracy with 16 labels because
+different layouts supplied both types of endpoint. At any \emph{one}
+layout, all four proposals parked red on the same side. Even a steerer
+that recognized every route could therefore deliver on only \(50\%\) of
+requests. This is the distinction between pooled and within-start variation
+from Section~\ref{sec:handoff-objectives}, now observed with trained selectors
+and executed successors. A further experiment could pair the fair direction policy with the uniform
+20\% and Gaussian clearance maps from Table~\ref{tab:clearance-direction}
+to measure selection when A itself can fail.
