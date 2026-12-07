@@ -1,0 +1,25 @@
+{
+  "right_per_start": 600,
+  "fold": 1,
+  "train_starts": 1920,
+  "test_starts": 1920,
+  "predictor_episodes": 38400,
+  "selection": "argmax realized log2 probability gain; earliest tied complete chunk",
+  "matches_left_right": [
+    768000,
+    1152000
+  ],
+  "episodes_left_right": [
+    768000,
+    1152000
+  ],
+  "agreement_left_right": [
+    1.0,
+    1.0
+  ],
+  "mean_peak_bits_left_right": [
+    1.3942872529641406,
+    0.702294722768787
+  ],
+  "seconds": 35.931437000632286
+}

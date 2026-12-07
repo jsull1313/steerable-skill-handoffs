@@ -1,0 +1,77 @@
+{
+  "path": "/Users/johnsullivan/Projects/plunger-behavior-cloning/outputs/local_balance/selected/self-dense-motor.pt",
+  "sha256": "123c1ebac2acbe312d3388cd5a91a96c8dc6b4405a9f55aa38de11ad3796f15e",
+  "seed": 2005000041,
+  "panels": {
+    "grid": {
+      "exact": {
+        "success": 1.0,
+        "min_success": 1.0,
+        "right": 0.5,
+        "rmse": 0.0,
+        "joint_rmse": 0.0,
+        "worst_error": 0.0,
+        "valid": 960,
+        "cells": 960,
+        "both": 960,
+        "correct_pairs": 960,
+        "one_or_more_failures": 0
+      },
+      "target_exact": {
+        "success": 1.0,
+        "min_success": 1.0,
+        "right": 0.7329235953257047,
+        "rmse": 0.0,
+        "joint_rmse": 0.0,
+        "worst_error": 0.0,
+        "valid": 960,
+        "cells": 960,
+        "both": 960,
+        "correct_pairs": 960,
+        "one_or_more_failures": 0
+      },
+      "steps": 97686,
+      "episodes": 2880,
+      "actual_row_batch_size": 1,
+      "command_errors": 0,
+      "sampled_right": 710,
+      "expected_right": 703.6066515126765,
+      "seconds": 4.370934457983822
+    },
+    "continuous": {
+      "exact": {
+        "success": 1.0,
+        "min_success": 1.0,
+        "right": 0.5,
+        "rmse": 0.0,
+        "joint_rmse": 0.0,
+        "worst_error": 0.0,
+        "valid": 2048,
+        "cells": 2048,
+        "both": 2048,
+        "correct_pairs": 2048,
+        "one_or_more_failures": 0
+      },
+      "target_exact": {
+        "success": 1.0,
+        "min_success": 1.0,
+        "right": 0.7382504776833345,
+        "rmse": 0.0,
+        "joint_rmse": 0.0,
+        "worst_error": 0.0,
+        "valid": 2048,
+        "cells": 2048,
+        "both": 2048,
+        "correct_pairs": 2048,
+        "one_or_more_failures": 0
+      },
+      "steps": 205026,
+      "episodes": 6144,
+      "actual_row_batch_size": 1,
+      "command_errors": 0,
+      "sampled_right": 1485,
+      "expected_right": 1511.936978295469,
+      "seconds": 8.961735417018645
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "training_seed": 0,
+  "width": 128,
+  "checkpoints": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000
+  ],
+  "compare_at": 250000,
+  "weights": "EMA, half-life 1000 updates",
+  "control": "per-start-upsampling-decision-focused",
+  "ordinary_batch": 192,
+  "decision_focused_batch": 64,
+  "attempts_per_recipient_start": 8,
+  "donor_candidates": "One uniformly sampled retained demonstration of the desired side per available donor start, redrawn for each attempt index. Search the panel by Euclidean distance in normalized handoff physics; earliest archive ID breaks ties.",
+  "transfer_probes": "Where all starts are one-sided, reserve one quarter of each missing-direction group from receiving splices. Other maps target every missing-side start. Immediate neighbors are eight-connected within each feasible purple band.",
+  "attempt_log": "splices/<bank>/replays.npz: ledger (one row per attempt); accepted_episode = -1 means rejected. IDs address the original archive. The file also stores replayed observations, terminal observations, and the executed action stream for each accepted trajectory.",
+  "evaluation": "results/splice-final.csv: paired final EMA metrics and differences on the same 256 rollout noises at each of 3840 grid and 512 off-grid starts. Missing-side success is unconditional. Empty strata have zero starts and undefined metrics.",
+  "banks": [
+    {
+      "bank": "constant-50",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 0,
+      "missing_right": 0,
+      "recipient_starts": 0,
+      "reserved_from_augmentation": 0,
+      "attempts": 0,
+      "fit": "share unaugmented control"
+    },
+    {
+      "bank": "constant-60",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 0,
+      "missing_right": 0,
+      "recipient_starts": 0,
+      "reserved_from_augmentation": 0,
+      "attempts": 0,
+      "fit": "share unaugmented control"
+    },
+    {
+      "bank": "constant-90",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 0,
+      "missing_right": 0,
+      "recipient_starts": 0,
+      "reserved_from_augmentation": 0,
+      "attempts": 0,
+      "fit": "share unaugmented control"
+    },
+    {
+      "bank": "constant-99",
+      "starts": 3840,
+      "demos_per_start": 100,
+      "missing_left": 0,
+      "missing_right": 0,
+      "recipient_starts": 0,
+      "reserved_from_augmentation": 0,
+      "attempts": 0,
+      "fit": "share unaugmented control"
+    },
+    {
+      "bank": "moderate",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 0,
+      "missing_right": 0,
+      "recipient_starts": 0,
+      "reserved_from_augmentation": 0,
+      "attempts": 0,
+      "fit": "share unaugmented control"
+    },
+    {
+      "bank": "strong",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 0,
+      "missing_right": 0,
+      "recipient_starts": 0,
+      "reserved_from_augmentation": 0,
+      "attempts": 0,
+      "fit": "share unaugmented control"
+    },
+    {
+      "bank": "noisy-gaps",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 192,
+      "missing_right": 192,
+      "recipient_starts": 384,
+      "reserved_from_augmentation": 0,
+      "attempts": 3072,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "single-side",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 18,
+      "missing_right": 18,
+      "recipient_starts": 36,
+      "reserved_from_augmentation": 0,
+      "attempts": 288,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "horizontal-three",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 18,
+      "missing_right": 18,
+      "recipient_starts": 36,
+      "reserved_from_augmentation": 0,
+      "attempts": 288,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "vertical-three",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 18,
+      "missing_right": 18,
+      "recipient_starts": 36,
+      "reserved_from_augmentation": 0,
+      "attempts": 288,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "square-three",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 18,
+      "missing_right": 18,
+      "recipient_starts": 36,
+      "reserved_from_augmentation": 0,
+      "attempts": 288,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "without-islands",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 576,
+      "missing_right": 576,
+      "recipient_starts": 1152,
+      "reserved_from_augmentation": 0,
+      "attempts": 9216,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "with-islands",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 572,
+      "missing_right": 572,
+      "recipient_starts": 1144,
+      "reserved_from_augmentation": 0,
+      "attempts": 9152,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "one-side-random",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 1920,
+      "missing_right": 1920,
+      "recipient_starts": 2880,
+      "reserved_from_augmentation": 960,
+      "attempts": 23040,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "one-side-fine",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 1920,
+      "missing_right": 1920,
+      "recipient_starts": 2880,
+      "reserved_from_augmentation": 960,
+      "attempts": 23040,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "one-side-coarse",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 1920,
+      "missing_right": 1920,
+      "recipient_starts": 2880,
+      "reserved_from_augmentation": 960,
+      "attempts": 23040,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "one-side-split",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 1920,
+      "missing_right": 1920,
+      "recipient_starts": 2880,
+      "reserved_from_augmentation": 960,
+      "attempts": 23040,
+      "fit": "new if any verified replay"
+    },
+    {
+      "bank": "mixed-60-90-clumped",
+      "starts": 3840,
+      "demos_per_start": 1000,
+      "missing_left": 0,
+      "missing_right": 0,
+      "recipient_starts": 0,
+      "reserved_from_augmentation": 0,
+      "attempts": 0,
+      "fit": "share unaugmented control"
+    }
+  ]
+}

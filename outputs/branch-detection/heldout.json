@@ -1,0 +1,56 @@
+{
+  "train_layouts": 768,
+  "test_layouts": 192,
+  "train_episodes": 15360,
+  "test_episodes": 3840,
+  "actual": {
+    "top_at_reference": 1.0,
+    "uniform_chunk_at_reference": 0.13068723810911312,
+    "mean_gain_bits": 0.11753807831116014,
+    "regions": {
+      "before": {
+        "chunks": 19186,
+        "mean_gain_bits": 1.6659060214805833e-05,
+        "before_accuracy": 0.501928489523611,
+        "after_accuracy": 0.5022933388929428
+      },
+      "reference": {
+        "chunks": 3840,
+        "mean_gain_bits": 1.0028673611350092,
+        "before_accuracy": 0.5041666666666667,
+        "after_accuracy": 1.0
+      },
+      "after": {
+        "chunks": 9777,
+        "mean_gain_bits": 0.0004368717759302534,
+        "before_accuracy": 1.0,
+        "after_accuracy": 1.0
+      }
+    }
+  },
+  "within_layout_shuffle": {
+    "top_at_reference": 0.35078125,
+    "uniform_chunk_at_reference": 0.13068723810911312,
+    "mean_gain_bits": 5.0198749546857344e-05,
+    "regions": {
+      "before": {
+        "chunks": 19186,
+        "mean_gain_bits": 1.6629000213569172e-05,
+        "before_accuracy": 0.5008339414156155,
+        "after_accuracy": 0.5009381840925675
+      },
+      "reference": {
+        "chunks": 3840,
+        "mean_gain_bits": 0.00012191420446732061,
+        "before_accuracy": 0.5002604166666667,
+        "after_accuracy": 0.50078125
+      },
+      "after": {
+        "chunks": 9777,
+        "mean_gain_bits": 8.790784884253986e-05,
+        "before_accuracy": 0.5015853533803826,
+        "after_accuracy": 0.508438171218165
+      }
+    }
+  }
+}

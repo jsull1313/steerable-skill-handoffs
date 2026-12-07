@@ -1,0 +1,27 @@
+{
+  "cutoff": 1796592399.5142763,
+  "evaluated": 3000,
+  "total": 3000,
+  "per_distribution": {
+    "purple-side-split": 150,
+    "same-side-quadrants": 150,
+    "wavy-boundary": 150,
+    "diagonal-gradient": 150,
+    "broad-checkerboard": 150,
+    "single-cell-checkerboard": 150,
+    "alternating-rows": 150,
+    "alternating-columns": 150,
+    "soft-rings": 150,
+    "balanced-shuffle": 150,
+    "plunger-ramp": 150,
+    "soft-quadrants": 150,
+    "curved-wave": 150,
+    "two-local-preferences": 150,
+    "constant-50": 150,
+    "constant-90": 150,
+    "constant-99": 150,
+    "constant-999": 150,
+    "left-pocket": 150,
+    "scattered-left": 150
+  }
+}

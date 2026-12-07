@@ -1,0 +1,478 @@
+{
+  "students": {
+    "grid": {
+      "32k_teachers_50k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.90692138671875,
+            "right_pct": 51.5625,
+            "left_pct": 48.34442138671875,
+            "failure_pct": 0.09307861328125,
+            "right_given_success_pct": 51.61053837342497,
+            "valid_starts": 64,
+            "signed_mse": 0.0014307274868902555,
+            "rms_pp": 3.7824958518024254
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.951171875,
+            "right_pct": 52.2857666015625,
+            "left_pct": 47.6654052734375,
+            "failure_pct": 0.048828125,
+            "right_given_success_pct": 52.311309233023934,
+            "valid_starts": 64,
+            "signed_mse": 0.0017658658935989177,
+            "rms_pp": 4.202220714811298
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.9969482421875,
+            "right_pct": 52.10418701171875,
+            "left_pct": 47.89276123046875,
+            "failure_pct": 0.0030517578125,
+            "right_given_success_pct": 52.1057771538438,
+            "valid_starts": 64,
+            "signed_mse": 0.0020921161105618355,
+            "rms_pp": 4.573965577659975
+          }
+        ],
+        "mean": {
+          "rms_pp": 4.186227381424566,
+          "success_pct": 99.95168050130208,
+          "right_given_success_pct": 52.009208253430906
+        }
+      },
+      "200k_teachers_50k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.9481201171875,
+            "right_pct": 49.54376220703125,
+            "left_pct": 50.40435791015625,
+            "failure_pct": 0.0518798828125,
+            "right_given_success_pct": 49.56947879454062,
+            "valid_starts": 64,
+            "signed_mse": 0.000145313754967701,
+            "rms_pp": 1.2054615504764181
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.67803955078125,
+            "right_pct": 50.06866455078125,
+            "left_pct": 49.609375,
+            "failure_pct": 0.32196044921875,
+            "right_given_success_pct": 50.230386528893995,
+            "valid_starts": 64,
+            "signed_mse": 0.00046122408842637363,
+            "rms_pp": 2.14761283388411
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.37896728515625,
+            "right_pct": 49.6429443359375,
+            "left_pct": 49.73602294921875,
+            "failure_pct": 0.62103271484375,
+            "right_given_success_pct": 49.9531698628875,
+            "valid_starts": 64,
+            "signed_mse": 0.0001760159228636547,
+            "rms_pp": 1.3267099263352737
+          }
+        ],
+        "mean": {
+          "rms_pp": 1.559928103565267,
+          "success_pct": 99.66837565104167,
+          "right_given_success_pct": 49.9176783954407
+        }
+      },
+      "200k_teachers_200k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.4110107421875,
+            "right_pct": 49.66888427734375,
+            "left_pct": 49.74212646484375,
+            "failure_pct": 0.5889892578125,
+            "right_given_success_pct": 49.963161933998464,
+            "valid_starts": 64,
+            "signed_mse": 0.0001822322091320862,
+            "rms_pp": 1.3499341062884742
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.4415283203125,
+            "right_pct": 49.71923828125,
+            "left_pct": 49.7222900390625,
+            "failure_pct": 0.5584716796875,
+            "right_given_success_pct": 49.99846555163419,
+            "valid_starts": 64,
+            "signed_mse": 0.00017034729446421354,
+            "rms_pp": 1.3051716150154873
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.4232177734375,
+            "right_pct": 49.13482666015625,
+            "left_pct": 50.28839111328125,
+            "failure_pct": 0.5767822265625,
+            "right_given_success_pct": 49.419871696491604,
+            "valid_starts": 64,
+            "signed_mse": 0.00022699792774346283,
+            "rms_pp": 1.5066450402913847
+          }
+        ],
+        "mean": {
+          "rms_pp": 1.3872502538651155,
+          "success_pct": 99.42525227864583,
+          "right_given_success_pct": 49.79383306070809
+        }
+      }
+    },
+    "heldout": {
+      "32k_teachers_50k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.8992919921875,
+            "right_pct": 51.66168212890625,
+            "left_pct": 48.23760986328125,
+            "failure_pct": 0.1007080078125,
+            "right_given_success_pct": 51.71376202840996,
+            "valid_starts": 64,
+            "signed_mse": 0.0016834412972089883,
+            "rms_pp": 4.1029761115670516
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.957275390625,
+            "right_pct": 52.435302734375,
+            "left_pct": 47.52197265625,
+            "failure_pct": 0.042724609375,
+            "right_given_success_pct": 52.4577150882335,
+            "valid_starts": 64,
+            "signed_mse": 0.001765977285556932,
+            "rms_pp": 4.202353252115929
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.98931884765625,
+            "right_pct": 52.33917236328125,
+            "left_pct": 47.650146484375,
+            "failure_pct": 0.01068115234375,
+            "right_given_success_pct": 52.34476338720261,
+            "valid_starts": 64,
+            "signed_mse": 0.0021550204045588097,
+            "rms_pp": 4.642219732583551
+          }
+        ],
+        "mean": {
+          "rms_pp": 4.31584969875551,
+          "success_pct": 99.94862874348958,
+          "right_given_success_pct": 52.172080167948685
+        }
+      },
+      "200k_teachers_50k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.9481201171875,
+            "right_pct": 49.74517822265625,
+            "left_pct": 50.20294189453125,
+            "failure_pct": 0.0518798828125,
+            "right_given_success_pct": 49.77099935879821,
+            "valid_starts": 64,
+            "signed_mse": 0.0003429584861117677,
+            "rms_pp": 1.8519138373903028
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.6795654296875,
+            "right_pct": 50.50048828125,
+            "left_pct": 49.1790771484375,
+            "failure_pct": 0.3204345703125,
+            "right_given_success_pct": 50.66282950127055,
+            "valid_starts": 64,
+            "signed_mse": 0.0003668115513800137,
+            "rms_pp": 1.9152324960171643
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.3743896484375,
+            "right_pct": 49.94354248046875,
+            "left_pct": 49.43084716796875,
+            "failure_pct": 0.6256103515625,
+            "right_given_success_pct": 50.2579614900347,
+            "valid_starts": 64,
+            "signed_mse": 0.00024972542512297395,
+            "rms_pp": 1.5802703095450916
+          }
+        ],
+        "mean": {
+          "rms_pp": 1.7824722143175196,
+          "success_pct": 99.6673583984375,
+          "right_given_success_pct": 50.23059678336782
+        }
+      },
+      "200k_teachers_200k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.38812255859375,
+            "right_pct": 49.493408203125,
+            "left_pct": 49.89471435546875,
+            "failure_pct": 0.61187744140625,
+            "right_given_success_pct": 49.79811161433945,
+            "valid_starts": 64,
+            "signed_mse": 0.00039428506371303026,
+            "rms_pp": 1.9856612594121643
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.49188232421875,
+            "right_pct": 50.15869140625,
+            "left_pct": 49.33319091796875,
+            "failure_pct": 0.50811767578125,
+            "right_given_success_pct": 50.41485821204546,
+            "valid_starts": 64,
+            "signed_mse": 0.00035534677327927154,
+            "rms_pp": 1.8850643842566004
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.4354248046875,
+            "right_pct": 49.40948486328125,
+            "left_pct": 50.02593994140625,
+            "failure_pct": 0.5645751953125,
+            "right_given_success_pct": 49.69002240432127,
+            "valid_starts": 64,
+            "signed_mse": 0.00022802787984817387,
+            "rms_pp": 1.5100592036346583
+          }
+        ],
+        "mean": {
+          "rms_pp": 1.7935949491011411,
+          "success_pct": 99.4384765625,
+          "right_given_success_pct": 49.967664076902054
+        }
+      }
+    },
+    "fresh": {
+      "32k_teachers_50k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.89471435546875,
+            "right_pct": 51.0162353515625,
+            "left_pct": 48.87847900390625,
+            "failure_pct": 0.10528564453125,
+            "right_given_success_pct": 51.070004735210105,
+            "valid_starts": 64,
+            "signed_mse": 0.0007875400972611767,
+            "rms_pp": 2.806314482129857
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.9420166015625,
+            "right_pct": 52.0965576171875,
+            "left_pct": 47.845458984375,
+            "failure_pct": 0.0579833984375,
+            "right_given_success_pct": 52.12678249717548,
+            "valid_starts": 64,
+            "signed_mse": 0.001243388345682861,
+            "rms_pp": 3.5261712177415054
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.99847412109375,
+            "right_pct": 51.2725830078125,
+            "left_pct": 48.72589111328125,
+            "failure_pct": 0.00152587890625,
+            "right_given_success_pct": 51.27336537727932,
+            "valid_starts": 64,
+            "signed_mse": 0.0013994526467720086,
+            "rms_pp": 3.740925883751252
+          }
+        ],
+        "mean": {
+          "rms_pp": 3.3578038612075383,
+          "success_pct": 99.945068359375,
+          "right_given_success_pct": 51.49005086988831
+        }
+      },
+      "200k_teachers_50k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.94049072265625,
+            "right_pct": 49.2279052734375,
+            "left_pct": 50.71258544921875,
+            "failure_pct": 0.05950927734375,
+            "right_given_success_pct": 49.25721788784219,
+            "valid_starts": 64,
+            "signed_mse": 0.0003867049290492823,
+            "rms_pp": 1.9664814493131695
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.7283935546875,
+            "right_pct": 49.87335205078125,
+            "left_pct": 49.85504150390625,
+            "failure_pct": 0.2716064453125,
+            "right_given_success_pct": 50.00918020747269,
+            "valid_starts": 64,
+            "signed_mse": 0.00035142380516841004,
+            "rms_pp": 1.8746301106309216
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.40032958984375,
+            "right_pct": 49.3133544921875,
+            "left_pct": 50.08697509765625,
+            "failure_pct": 0.59967041015625,
+            "right_given_success_pct": 49.6108561165436,
+            "valid_starts": 64,
+            "signed_mse": 0.0002200649759564004,
+            "rms_pp": 1.483458715153207
+          }
+        ],
+        "mean": {
+          "rms_pp": 1.7748567583657657,
+          "success_pct": 99.68973795572917,
+          "right_given_success_pct": 49.625751403952826
+        }
+      },
+      "200k_teachers_200k_student": {
+        "seeds": [
+          {
+            "seed": 0,
+            "success_pct": 99.31182861328125,
+            "right_pct": 48.93035888671875,
+            "left_pct": 50.3814697265625,
+            "failure_pct": 0.68817138671875,
+            "right_given_success_pct": 49.26941691634017,
+            "valid_starts": 64,
+            "signed_mse": 0.00042466887738948095,
+            "rms_pp": 2.0607495660304793
+          },
+          {
+            "seed": 1,
+            "success_pct": 99.48272705078125,
+            "right_pct": 49.444580078125,
+            "left_pct": 50.03814697265625,
+            "failure_pct": 0.51727294921875,
+            "right_given_success_pct": 49.7016733898799,
+            "valid_starts": 64,
+            "signed_mse": 0.00045100055681652053,
+            "rms_pp": 2.123677369132422
+          },
+          {
+            "seed": 2,
+            "success_pct": 99.3682861328125,
+            "right_pct": 48.71673583984375,
+            "left_pct": 50.65155029296875,
+            "failure_pct": 0.6317138671875,
+            "right_given_success_pct": 49.026442676821965,
+            "valid_starts": 64,
+            "signed_mse": 0.0003983916798550002,
+            "rms_pp": 1.9959751497826825
+          }
+        ],
+        "mean": {
+          "rms_pp": 2.0601340283151948,
+          "success_pct": 99.38761393229167,
+          "right_given_success_pct": 49.33251099434735
+        }
+      }
+    }
+  },
+  "teachers": {
+    "grid": {
+      "left": {
+        "success_pct": 99.9755859375,
+        "right_pct": 0.0,
+        "left_pct": 99.9755859375,
+        "failure_pct": 0.0244140625,
+        "right_given_success_pct": 0.0,
+        "valid_starts": 64,
+        "signed_mse": 0.25,
+        "rms_pp": 50.0
+      },
+      "right": {
+        "success_pct": 100.0,
+        "right_pct": 100.0,
+        "left_pct": 0.0,
+        "failure_pct": 0.0,
+        "right_given_success_pct": 100.0,
+        "valid_starts": 64,
+        "signed_mse": 0.25,
+        "rms_pp": 50.0
+      }
+    },
+    "heldout": {
+      "left": {
+        "success_pct": 99.98779296875,
+        "right_pct": 0.0,
+        "left_pct": 99.98779296875,
+        "failure_pct": 0.01220703125,
+        "right_given_success_pct": 0.0,
+        "valid_starts": 64,
+        "signed_mse": 0.25,
+        "rms_pp": 50.0
+      },
+      "right": {
+        "success_pct": 99.98779296875,
+        "right_pct": 99.98779296875,
+        "left_pct": 0.0,
+        "failure_pct": 0.01220703125,
+        "right_given_success_pct": 100.0,
+        "valid_starts": 64,
+        "signed_mse": 0.25,
+        "rms_pp": 50.0
+      }
+    },
+    "fresh": {
+      "left": {
+        "success_pct": 100.0,
+        "right_pct": 0.0,
+        "left_pct": 100.0,
+        "failure_pct": 0.0,
+        "right_given_success_pct": 0.0,
+        "valid_starts": 64,
+        "signed_mse": 0.25,
+        "rms_pp": 50.0
+      },
+      "right": {
+        "success_pct": 100.0,
+        "right_pct": 100.0,
+        "left_pct": 0.0,
+        "failure_pct": 0.0,
+        "right_given_success_pct": 100.0,
+        "valid_starts": 64,
+        "signed_mse": 0.25,
+        "rms_pp": 50.0
+      }
+    }
+  },
+  "generation": {
+    "attempts": 16384,
+    "accepted": 4096,
+    "quota": 32,
+    "filled_cells": 64,
+    "minimum_correct_per_128_by_side": [
+      127,
+      128
+    ],
+    "by_teacher_counts_left_right_fail": [
+      [
+        8189,
+        0,
+        3
+      ],
+      [
+        0,
+        8192,
+        0
+      ]
+    ]
+  }
+}

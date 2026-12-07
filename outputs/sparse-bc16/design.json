@@ -1,0 +1,166 @@
+{
+  "widths": [
+    32,
+    128,
+    384
+  ],
+  "steps": [
+    1000,
+    5000,
+    10000,
+    15000,
+    20000,
+    30000,
+    40000,
+    50000,
+    75000,
+    100000,
+    125000,
+    150000,
+    175000,
+    200000,
+    250000,
+    300000,
+    350000,
+    400000,
+    450000,
+    500000
+  ],
+  "banks": {
+    "constant-50-B": {
+      "parent": "constant-50",
+      "mask": "B",
+      "episodes": 1896067,
+      "empty_starts": 4,
+      "pool_sha256": "3be34f6335d1afda458903bad121f2f686fd9712b0f8a09970a8724840b318b6"
+    },
+    "constant-50-C": {
+      "parent": "constant-50",
+      "mask": "C",
+      "episodes": 1920000,
+      "empty_starts": 384,
+      "pool_sha256": "f7695e801129aee7d5e3c638db623f9bcc3fe8caf0c6948a2eff8bb456bfb846"
+    },
+    "constant-50-D": {
+      "parent": "constant-50",
+      "mask": "D",
+      "episodes": 531320,
+      "empty_starts": 0,
+      "pool_sha256": "e2870094f2e258b92d606bcd1123d84cec2b2e36d0d20ad49d912fcf67de95ee"
+    },
+    "constant-50-E": {
+      "parent": "constant-50",
+      "mask": "E",
+      "episodes": 1898008,
+      "empty_starts": 0,
+      "pool_sha256": "c425f96d49cfffb7955b8ec8b006dee8284b1055e7dcd7fd09eae55e1512f60a"
+    },
+    "constant-50-F": {
+      "parent": "constant-50",
+      "mask": "F",
+      "episodes": 1920000,
+      "empty_starts": 384,
+      "pool_sha256": "612d8e62e981c9b3d711652765c985e95c5ecfca4385ab33142511f297ffe942"
+    },
+    "constant-50-H": {
+      "parent": "constant-50",
+      "mask": "H",
+      "episodes": 1632000,
+      "empty_starts": 960,
+      "pool_sha256": "cbc5c08fe1604c0103455ab0ed7d0e21a43663b7c00543d21d38f2306e1835ae"
+    },
+    "constant-50-K": {
+      "parent": "constant-50",
+      "mask": "K",
+      "episodes": 3480000,
+      "empty_starts": 360,
+      "pool_sha256": "5e0b2df8a1c21bc4f464ada36235a9a17e942e3f677f1beca6f7ab46d082b647"
+    },
+    "constant-50-L": {
+      "parent": "constant-50",
+      "mask": "L",
+      "episodes": 3480000,
+      "empty_starts": 360,
+      "pool_sha256": "8e7a04d79643a2c7ed3c525dbf62e4f485003365f0abb6a4a46af1a01ba56143"
+    },
+    "mixed-60-90-clumped-B": {
+      "parent": "mixed-60-90-clumped",
+      "mask": "B",
+      "episodes": 1896067,
+      "empty_starts": 4,
+      "pool_sha256": "f48a188170ebc9e89cda1ef8020bb085ee044df73fe645ef02805c76867a16ef"
+    },
+    "mixed-60-90-clumped-C": {
+      "parent": "mixed-60-90-clumped",
+      "mask": "C",
+      "episodes": 1920000,
+      "empty_starts": 384,
+      "pool_sha256": "cd7eb121cfbf286c30c5eb8748221a6d4563e220dfe08f7bf25c3bee11b54cbf"
+    },
+    "mixed-60-90-clumped-D": {
+      "parent": "mixed-60-90-clumped",
+      "mask": "D",
+      "episodes": 531320,
+      "empty_starts": 0,
+      "pool_sha256": "60e8b253ccece379e4a046b48f2b94de6a2d4ef65000f170a10f9b9aa8de8891"
+    },
+    "mixed-60-90-clumped-E": {
+      "parent": "mixed-60-90-clumped",
+      "mask": "E",
+      "episodes": 1898008,
+      "empty_starts": 0,
+      "pool_sha256": "0306596a95cd199e4a3b43f7a6c3f53651c2ba681bda3549bbec67c122e1d3cd"
+    },
+    "mixed-60-90-clumped-F": {
+      "parent": "mixed-60-90-clumped",
+      "mask": "F",
+      "episodes": 1920000,
+      "empty_starts": 384,
+      "pool_sha256": "18f4bd4c553f2ca90e839828ba1b900aa31dc6c139c8eb6a892f1db01c1305c7"
+    },
+    "mixed-60-90-clumped-H": {
+      "parent": "mixed-60-90-clumped",
+      "mask": "H",
+      "episodes": 1632000,
+      "empty_starts": 960,
+      "pool_sha256": "6e35abd6b833816236bb46ac6208a36a02d6b67ee7d45f221593bf2e4b80daa2"
+    },
+    "mixed-60-90-clumped-K": {
+      "parent": "mixed-60-90-clumped",
+      "mask": "K",
+      "episodes": 3480000,
+      "empty_starts": 360,
+      "pool_sha256": "5b832f411d78f7c80ed204b991cdc3ae9296b7df31924a2812ed58853bc5b0ce"
+    },
+    "mixed-60-90-clumped-L": {
+      "parent": "mixed-60-90-clumped",
+      "mask": "L",
+      "episodes": 3480000,
+      "empty_starts": 360,
+      "pool_sha256": "4a279e56630be35c1dbb156543243b7f5236719dabdeb3df767e8300bfc54fac"
+    }
+  },
+  "masks": "BCDEFHKL",
+  "parents": [
+    "constant-50",
+    "mixed-60-90-clumped"
+  ],
+  "scenes": 3840,
+  "rollouts": 32,
+  "bank_seed": 20261208,
+  "counts_sha256": "91fb47d20e63b33627f086e8342646a55f3e4ca21513f5ce051a1fc58428444c",
+  "reference": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a",
+  "original_design_sha256": "da824b76a867a7e8e9151841176489b99f7b007494e157d446efc129a792aa5b",
+  "cache_manifest": "23e40cc69ca2765f1eeb3cd1651c0933cea6533e5639dc3f722adbc656ad8cd5",
+  "noise_manifest": "00af21811a0f218ab3a6973c2e4cb5c6c872bedec6341fc56625f2d58cc1e2e2",
+  "source_sha256": "28135703b578a6039b1f81414035f19d5f19003c09d6479cfdc93cadaa966fc2",
+  "original_source_manifest": "ac3d849608a65cfb38729f9ed08e0e1db79236a9026ff6dd15d30bdadbe1c58a",
+  "sampling": "Uniform retained demonstration, then uniform anchor within that demonstration",
+  "weights": "raw",
+  "initialization_seed": 633023,
+  "sampler_seed": 633024,
+  "corruption_seed": 633028,
+  "learning_rate": 0.0003,
+  "batch": 256,
+  "noise_seed": 884580
+}

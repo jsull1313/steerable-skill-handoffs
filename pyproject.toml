@@ -1,0 +1,46 @@
+[project]
+name = "plunger-bc"
+version = "0.1.0"
+description = "A tabletop manipulation benchmark for scene-conditional behavior cloning"
+readme = "README.md"
+authors = [{name = "John Sullivan"}]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "filelock>=4.3.3",
+    "gymnasium==1.4.0",
+    "matplotlib==3.11.2",
+    "numpy==2.5.4",
+    "pillow==13.0.0",
+    "torch==2.14.1 ; sys_platform == 'linux'",
+    "torch==2.15.0 ; sys_platform != 'linux'",
+]
+
+[project.scripts]
+plunger-bc = "plunger_bc.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[[tool.uv.index]]
+name = "torch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{index = "torch-cpu", marker = "sys_platform == 'linux'"}]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

@@ -1,0 +1,2325 @@
+{
+  "job_id": 10181596,
+  "updates": 500000,
+  "training_seeds_per_condition": 1,
+  "repeats_per_start": 32,
+  "starting_states": 3840,
+  "models": [
+    {
+      "bank": "constant-50-B",
+      "parent": "constant-50",
+      "mask": "B",
+      "width": 32,
+      "trials": 122880,
+      "left": 62091,
+      "right": 59113,
+      "failed": 1676,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09818686508439839,
+        "success": 0.9863606770833333,
+        "right_given_success": 0.4877149269001023,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.04209493205262064,
+        "joint_rmse": 0.04383931455522592
+      },
+      "empirical_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10534680333172415,
+        "success": 0.9863546011470281,
+        "right_given_success": 0.4876813928326602,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.05682869969523873,
+        "joint_rmse": 0.05814342479626868
+      },
+      "parent_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09823105015331117,
+        "success": 0.9863546011470281,
+        "right_given_success": 0.4876813928326602,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.04220060842050731,
+        "joint_rmse": 0.043941478145727
+      },
+      "parent_empty": {
+        "starts": 4,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.036300821733933133,
+        "success": 0.9921875,
+        "right_given_success": 0.5196850393700787,
+        "valid_scenes": 4,
+        "noise_corrected_scene_rmse": 0.0,
+        "joint_rmse": 0.0
+      }
+    },
+    {
+      "bank": "constant-50-B",
+      "parent": "constant-50",
+      "mask": "B",
+      "width": 128,
+      "trials": 122880,
+      "left": 64635,
+      "right": 58198,
+      "failed": 47,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09730927079581879,
+        "success": 0.9996175130208333,
+        "right_given_success": 0.4737977579315005,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.04131363027587637,
+        "joint_rmse": 0.04134145175729243
+      },
+      "empirical_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10444356396671277,
+        "success": 0.999617114181439,
+        "right_given_success": 0.47376227537590154,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.05609340817553405,
+        "joint_rmse": 0.05611574771502971
+      },
+      "parent_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09735607003631558,
+        "success": 0.999617114181439,
+        "right_given_success": 0.47376227537590154,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.04142724658475669,
+        "joint_rmse": 0.04145502073722463
+      },
+      "parent_empty": {
+        "starts": 4,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.027063293868263706,
+        "success": 1.0,
+        "right_given_success": 0.5078125,
+        "valid_scenes": 4,
+        "noise_corrected_scene_rmse": 0.0,
+        "joint_rmse": 0.0
+      }
+    },
+    {
+      "bank": "constant-50-B",
+      "parent": "constant-50",
+      "mask": "B",
+      "width": 384,
+      "trials": 122880,
+      "left": 62197,
+      "right": 59158,
+      "failed": 1525,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.0924556667651968,
+        "success": 0.9875895182291666,
+        "right_given_success": 0.48747888426517244,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.02556313650616145,
+        "joint_rmse": 0.029533236726992526
+      },
+      "empirical_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10022327388170076,
+        "success": 0.9875847236704901,
+        "right_given_success": 0.4873709044115221,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.04636459040380705,
+        "joint_rmse": 0.048658818203214264
+      },
+      "parent_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09238645379834998,
+        "success": 0.9875847236704901,
+        "right_given_success": 0.4873709044115221,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.0253027164782964,
+        "joint_rmse": 0.029309764230644113
+      },
+      "parent_empty": {
+        "starts": 4,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14428093964691047,
+        "success": 0.9921875,
+        "right_given_success": 0.5905511811023622,
+        "valid_scenes": 4,
+        "noise_corrected_scene_rmse": 0.11557186006424608,
+        "joint_rmse": 0.11611573064501558
+      }
+    },
+    {
+      "bank": "constant-50-C",
+      "parent": "constant-50",
+      "mask": "C",
+      "width": 32,
+      "trials": 122880,
+      "left": 58134,
+      "right": 64654,
+      "failed": 92,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10244508661291278,
+        "success": 0.9992513020833333,
+        "right_given_success": 0.526549825715868,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.05256254330292986,
+        "joint_rmse": 0.05254916013135464
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10988064977524749,
+        "success": 0.9992133246527778,
+        "right_given_success": 0.526609655671689,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.0658908494526978,
+        "joint_rmse": 0.06588312938966513
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10249636427735595,
+        "success": 0.9992133246527778,
+        "right_given_success": 0.526609655671689,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.052662619918153894,
+        "joint_rmse": 0.052650086198291965
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10198242741072587,
+        "success": 0.9995930989583334,
+        "right_given_success": 0.5260115606936416,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.05165312918815582,
+        "joint_rmse": 0.05163194858727834
+      }
+    },
+    {
+      "bank": "constant-50-C",
+      "parent": "constant-50",
+      "mask": "C",
+      "width": 128,
+      "trials": 122880,
+      "left": 55158,
+      "right": 67660,
+      "failed": 62,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10538145167365351,
+        "success": 0.9994954427083333,
+        "right_given_success": 0.5508964484033285,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.05826462788674074,
+        "joint_rmse": 0.05827224744171622
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.11347147416407552,
+        "success": 0.9994755497685185,
+        "right_given_success": 0.5511335878553205,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.07188975883874976,
+        "joint_rmse": 0.07189274121940792
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10582241896445631,
+        "success": 0.9994755497685185,
+        "right_given_success": 0.5511335878553205,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.059082538303749786,
+        "joint_rmse": 0.059086223173989955
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1013264248311635,
+        "success": 0.9996744791666666,
+        "right_given_success": 0.5487626180397265,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.05030856424185769,
+        "joint_rmse": 0.05035784247152668
+      }
+    },
+    {
+      "bank": "constant-50-C",
+      "parent": "constant-50",
+      "mask": "C",
+      "width": 384,
+      "trials": 122880,
+      "left": 51948,
+      "right": 68445,
+      "failed": 2487,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.11812154780376856,
+        "success": 0.9797607421875,
+        "right_given_success": 0.5685131195335277,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.07853068127366084,
+        "joint_rmse": 0.08045337473165662
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.12565232991134576,
+        "success": 0.9797544126157407,
+        "right_given_success": 0.5688997997286647,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.0894817546220277,
+        "joint_rmse": 0.09118862962285904
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.11867296900401177,
+        "success": 0.9797544126157407,
+        "right_given_success": 0.5688997997286647,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.07938356234331034,
+        "joint_rmse": 0.08132718366629572
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.11303777424177987,
+        "success": 0.9798177083333334,
+        "right_given_success": 0.5650332225913621,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.07039125854980072,
+        "joint_rmse": 0.07211419991444872
+      }
+    },
+    {
+      "bank": "constant-50-D",
+      "parent": "constant-50",
+      "mask": "D",
+      "width": 32,
+      "trials": 122880,
+      "left": 65918,
+      "right": 56638,
+      "failed": 324,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09875724771067682,
+        "success": 0.99736328125,
+        "right_given_success": 0.46213975651946865,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.04451154528703145,
+        "joint_rmse": 0.04444886325759606
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.23585325717075578,
+        "success": 0.99736328125,
+        "right_given_success": 0.46213975651946865,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.21875795438453466,
+        "joint_rmse": 0.21874605869325564
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09875724771067682,
+        "success": 0.99736328125,
+        "right_given_success": 0.46213975651946865,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.04451154528703145,
+        "joint_rmse": 0.04444886325759606
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "constant-50-D",
+      "parent": "constant-50",
+      "mask": "D",
+      "width": 128,
+      "trials": 122880,
+      "left": 62156,
+      "right": 60658,
+      "failed": 66,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09117449464223751,
+        "success": 0.999462890625,
+        "right_given_success": 0.493901346751999,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.022625872162461227,
+        "joint_rmse": 0.022665951992014384
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.2321154840317706,
+        "success": 0.999462890625,
+        "right_given_success": 0.493901346751999,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.21465493133200503,
+        "joint_rmse": 0.21465395231197598
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09117449464223751,
+        "success": 0.999462890625,
+        "right_given_success": 0.493901346751999,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.022625872162461227,
+        "joint_rmse": 0.022665951992014384
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "constant-50-D",
+      "parent": "constant-50",
+      "mask": "D",
+      "width": 384,
+      "trials": 122880,
+      "left": 59808,
+      "right": 62339,
+      "failed": 733,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09275026445521921,
+        "success": 0.9940348307291667,
+        "right_given_success": 0.5103604673057873,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.027668705808306313,
+        "joint_rmse": 0.02837728470622915
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.2316259231901808,
+        "success": 0.9940348307291667,
+        "right_given_success": 0.5103604673057873,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.21404091669187233,
+        "joint_rmse": 0.21415473574303917
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09275026445521921,
+        "success": 0.9940348307291667,
+        "right_given_success": 0.5103604673057873,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.027668705808306313,
+        "joint_rmse": 0.02837728470622915
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "constant-50-E",
+      "parent": "constant-50",
+      "mask": "E",
+      "width": 32,
+      "trials": 122880,
+      "left": 62653,
+      "right": 60162,
+      "failed": 65,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09218483661447266,
+        "success": 0.9994710286458334,
+        "right_given_success": 0.4898587306110817,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.026518484246284328,
+        "joint_rmse": 0.02654668251376354
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1005893995982166,
+        "success": 0.9994710286458334,
+        "right_given_success": 0.4898587306110817,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.048201796819341794,
+        "joint_rmse": 0.048220923293197986
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09218483661447266,
+        "success": 0.9994710286458334,
+        "right_given_success": 0.4898587306110817,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.026518484246284328,
+        "joint_rmse": 0.02654668251376354
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "constant-50-E",
+      "parent": "constant-50",
+      "mask": "E",
+      "width": 128,
+      "trials": 122880,
+      "left": 57676,
+      "right": 65164,
+      "failed": 40,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09771061344543602,
+        "success": 0.9996744791666666,
+        "right_given_success": 0.5304786714425269,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.042286634321074795,
+        "joint_rmse": 0.042256825258341145
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10595723281508825,
+        "success": 0.9996744791666666,
+        "right_given_success": 0.5304786714425269,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.05888744049584506,
+        "joint_rmse": 0.05885969144121923
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09771061344543602,
+        "success": 0.9996744791666666,
+        "right_given_success": 0.5304786714425269,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.042286634321074795,
+        "joint_rmse": 0.042256825258341145
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "constant-50-E",
+      "parent": "constant-50",
+      "mask": "E",
+      "width": 384,
+      "trials": 122880,
+      "left": 54789,
+      "right": 57820,
+      "failed": 10271,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 2,
+        "raw_scene_rmse": 0.11672549271280237,
+        "success": 0.9164143880208333,
+        "right_given_success": 0.5134580717349413,
+        "valid_scenes": 3822,
+        "noise_corrected_scene_rmse": 0.04540885237436903,
+        "joint_rmse": 0.19990763838855358
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 2,
+        "raw_scene_rmse": 0.12412213163466453,
+        "success": 0.9164143880208333,
+        "right_given_success": 0.5134580717349413,
+        "valid_scenes": 3822,
+        "noise_corrected_scene_rmse": 0.06134267669852381,
+        "joint_rmse": 0.2039189929994213
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 2,
+        "raw_scene_rmse": 0.11672549271280237,
+        "success": 0.9164143880208333,
+        "right_given_success": 0.5134580717349413,
+        "valid_scenes": 3822,
+        "noise_corrected_scene_rmse": 0.04540885237436903,
+        "joint_rmse": 0.19990763838855358
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "constant-50-F",
+      "parent": "constant-50",
+      "mask": "F",
+      "width": 32,
+      "trials": 122880,
+      "left": 62743,
+      "right": 59950,
+      "failed": 187,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09224601670701221,
+        "success": 0.9984781901041667,
+        "right_given_success": 0.4886179325633899,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.026583512912266558,
+        "joint_rmse": 0.02654668251376354
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09956371034310574,
+        "success": 0.9985170717592593,
+        "right_given_success": 0.48806462129170136,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.04595249221762674,
+        "joint_rmse": 0.045945361699165584
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09242080009487078,
+        "success": 0.9985170717592593,
+        "right_given_success": 0.48806462129170136,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.027208517304352475,
+        "joint_rmse": 0.027197683878654108
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09065780369896016,
+        "success": 0.9981282552083334,
+        "right_given_success": 0.49359967386873216,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.020102260133009843,
+        "joint_rmse": 0.019744301699396054
+      }
+    },
+    {
+      "bank": "constant-50-F",
+      "parent": "constant-50",
+      "mask": "F",
+      "width": 128,
+      "trials": 122880,
+      "left": 65040,
+      "right": 57816,
+      "failed": 24,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09496745577890899,
+        "success": 0.9998046875,
+        "right_given_success": 0.4705997265090838,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.035264713545353724,
+        "joint_rmse": 0.035271335674959894
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10237089832438243,
+        "success": 0.9998010706018519,
+        "right_given_success": 0.4708148684091526,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.05202954030024438,
+        "joint_rmse": 0.052033093926313334
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.0953781170579119,
+        "success": 0.9998010706018519,
+        "right_given_success": 0.4708148684091526,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.036390348358135524,
+        "joint_rmse": 0.03639828003390439
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09118831969926652,
+        "success": 0.9998372395833334,
+        "right_given_success": 0.46866351945303597,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.022752651092134958,
+        "joint_rmse": 0.022741110309707383
+      }
+    },
+    {
+      "bank": "constant-50-F",
+      "parent": "constant-50",
+      "mask": "F",
+      "width": 384,
+      "trials": 122880,
+      "left": 63929,
+      "right": 57156,
+      "failed": 1795,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09387723329454623,
+        "success": 0.9853922526041666,
+        "right_given_success": 0.47203204360573153,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.030151064337157134,
+        "joint_rmse": 0.03303654946374439
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10076176079822423,
+        "success": 0.9857675057870371,
+        "right_given_success": 0.4721330422499037,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.0474450468809918,
+        "joint_rmse": 0.04923827659091347
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09367033417673742,
+        "success": 0.9857675057870371,
+        "right_given_success": 0.4721330422499037,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.029533566312970282,
+        "joint_rmse": 0.03235970257829627
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09571920270954848,
+        "success": 0.9820149739583334,
+        "right_given_success": 0.47111958233197976,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.0352247491711491,
+        "joint_rmse": 0.03859770519217626
+      }
+    },
+    {
+      "bank": "constant-50-H",
+      "parent": "constant-50",
+      "mask": "H",
+      "width": 32,
+      "trials": 122880,
+      "left": 61114,
+      "right": 61705,
+      "failed": 61,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09983155177725803,
+        "success": 0.9995035807291667,
+        "right_given_success": 0.5024059795308543,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.04710810981025723,
+        "joint_rmse": 0.04711937865776761
+      },
+      "empirical_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10509133903009032,
+        "success": 0.9994900173611111,
+        "right_given_success": 0.5025566423848968,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.05739626651890593,
+        "joint_rmse": 0.057408816754527164
+      },
+      "parent_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09942962755121228,
+        "success": 0.9994900173611111,
+        "right_given_success": 0.5025566423848968,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.04622112835213661,
+        "joint_rmse": 0.046232151089418694
+      },
+      "parent_empty": {
+        "starts": 960,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10102773092623142,
+        "success": 0.9995442708333333,
+        "right_given_success": 0.5019540155018564,
+        "valid_scenes": 960,
+        "noise_corrected_scene_rmse": 0.049674117215577705,
+        "joint_rmse": 0.04968609460716175
+      }
+    },
+    {
+      "bank": "constant-50-H",
+      "parent": "constant-50",
+      "mask": "H",
+      "width": 128,
+      "trials": 122880,
+      "left": 63130,
+      "right": 59703,
+      "failed": 47,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09802545818753179,
+        "success": 0.9996175130208333,
+        "right_given_success": 0.48605016567209136,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.04302624336865366,
+        "joint_rmse": 0.04302789490067267
+      },
+      "empirical_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10389927088871102,
+        "success": 0.9996202256944444,
+        "right_given_success": 0.483516960651289,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.05511371932175674,
+        "joint_rmse": 0.055126474444547935
+      },
+      "parent_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09805478474837402,
+        "success": 0.9996202256944444,
+        "right_given_success": 0.483516960651289,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.04309529415518116,
+        "joint_rmse": 0.04310561353247106
+      },
+      "parent_empty": {
+        "starts": 960,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09793742581542708,
+        "success": 0.999609375,
+        "right_given_success": 0.4936498632278234,
+        "valid_scenes": 960,
+        "noise_corrected_scene_rmse": 0.04281842288909854,
+        "joint_rmse": 0.04279389213779316
+      }
+    },
+    {
+      "bank": "constant-50-H",
+      "parent": "constant-50",
+      "mask": "H",
+      "width": 384,
+      "trials": 122880,
+      "left": 63124,
+      "right": 59151,
+      "failed": 605,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10151484242152851,
+        "success": 0.9950764973958334,
+        "right_given_success": 0.4837538335718667,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.050320860911329444,
+        "joint_rmse": 0.05044768704335406
+      },
+      "empirical_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10715416204782481,
+        "success": 0.9955403645833333,
+        "right_given_success": 0.48024501629445554,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.06093878723970126,
+        "joint_rmse": 0.061065995024977116
+      },
+      "parent_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10164143370143663,
+        "success": 0.9955403645833333,
+        "right_given_success": 0.48024501629445554,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.050621165444482,
+        "joint_rmse": 0.05078523471407961
+      },
+      "parent_empty": {
+        "starts": 960,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10113411784764058,
+        "success": 0.9936848958333333,
+        "right_given_success": 0.49429994103387276,
+        "valid_scenes": 960,
+        "noise_corrected_scene_rmse": 0.04940899714178175,
+        "joint_rmse": 0.049421213230801
+      }
+    },
+    {
+      "bank": "constant-50-K",
+      "parent": "constant-50",
+      "mask": "K",
+      "width": 32,
+      "trials": 122880,
+      "left": 63719,
+      "right": 58749,
+      "failed": 412,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10576180219172303,
+        "success": 0.9966471354166667,
+        "right_given_success": 0.4797089852042983,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.058769412395919506,
+        "joint_rmse": 0.058872823310902746
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10577121659495684,
+        "success": 0.9965966235632184,
+        "right_given_success": 0.47955956424973645,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.05878325707775101,
+        "joint_rmse": 0.05889319302789069
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10577121659495684,
+        "success": 0.9965966235632184,
+        "right_given_success": 0.47955956424973645,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.05878325707775101,
+        "joint_rmse": 0.05889319302789069
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10567075305175633,
+        "success": 0.9971354166666667,
+        "right_given_success": 0.48115260729520326,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.05863541194014936,
+        "joint_rmse": 0.05867555147164611
+      }
+    },
+    {
+      "bank": "constant-50-K",
+      "parent": "constant-50",
+      "mask": "K",
+      "width": 128,
+      "trials": 122880,
+      "left": 61905,
+      "right": 60830,
+      "failed": 145,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09007577202866125,
+        "success": 0.9988199869791666,
+        "right_given_success": 0.4956206461074673,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.017348676897330596,
+        "joint_rmse": 0.017514305069184197
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.08966044041889866,
+        "success": 0.9987697557471265,
+        "right_given_success": 0.4951224117313865,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.014949396562509423,
+        "joint_rmse": 0.015180100049840701
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.08966044041889866,
+        "success": 0.9987697557471265,
+        "right_given_success": 0.4951224117313865,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.014949396562509423,
+        "joint_rmse": 0.015180100049840701
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.0939960777598084,
+        "success": 0.9993055555555556,
+        "right_given_success": 0.5004343293954134,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.03240474046032578,
+        "joint_rmse": 0.03231821229397034
+      }
+    },
+    {
+      "bank": "constant-50-K",
+      "parent": "constant-50",
+      "mask": "K",
+      "width": 384,
+      "trials": 122880,
+      "left": 59445,
+      "right": 61570,
+      "failed": 1865,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09255629379560887,
+        "success": 0.9848225911458334,
+        "right_given_success": 0.5087799033177706,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.025464989509571122,
+        "joint_rmse": 0.031058299785259896
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.0920914691819378,
+        "success": 0.9847072557471265,
+        "right_given_success": 0.5080204638098799,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.023640618926323676,
+        "joint_rmse": 0.02965306984703869
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.0920914691819378,
+        "success": 0.9847072557471265,
+        "right_given_success": 0.5080204638098799,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.023640618926323676,
+        "joint_rmse": 0.02965306984703869
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.0969347520950455,
+        "success": 0.9859375,
+        "right_given_success": 0.5161119915478077,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.03891621371507512,
+        "joint_rmse": 0.04230028978776661
+      }
+    },
+    {
+      "bank": "constant-50-L",
+      "parent": "constant-50",
+      "mask": "L",
+      "width": 32,
+      "trials": 122880,
+      "left": 64466,
+      "right": 58365,
+      "failed": 49,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.11348849975883424,
+        "success": 0.9996012369791667,
+        "right_given_success": 0.47516506419389243,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.07230017572769254,
+        "joint_rmse": 0.07228599910772962
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.11287017244497646,
+        "success": 0.9996318247126437,
+        "right_given_success": 0.47606428372515025,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.07129575312538883,
+        "joint_rmse": 0.0712833178999606
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.11287017244497646,
+        "success": 0.9996318247126437,
+        "right_given_success": 0.47606428372515025,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.07129575312538883,
+        "joint_rmse": 0.0712833178999606
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.11930055528698148,
+        "success": 0.9993055555555556,
+        "right_given_success": 0.46646977067407924,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.08137289706528375,
+        "joint_rmse": 0.08134385948983801
+      }
+    },
+    {
+      "bank": "constant-50-L",
+      "parent": "constant-50",
+      "mask": "L",
+      "width": 128,
+      "trials": 122880,
+      "left": 59726,
+      "right": 63063,
+      "failed": 91,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09972047526796435,
+        "success": 0.9992594401041667,
+        "right_given_success": 0.5135883507480312,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.04684319591152724,
+        "joint_rmse": 0.04683998468174983
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09948707861749888,
+        "success": 0.9992097701149425,
+        "right_given_success": 0.513848946725142,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.04632361762852862,
+        "joint_rmse": 0.046320764040682326
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09948707861749888,
+        "success": 0.9992097701149425,
+        "right_given_success": 0.513848946725142,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.04632361762852862,
+        "joint_rmse": 0.046320764040682326
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10194909916540106,
+        "success": 0.9997395833333333,
+        "right_given_success": 0.5110705912998177,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.051596741327831305,
+        "joint_rmse": 0.05159040938490207
+      }
+    },
+    {
+      "bank": "constant-50-L",
+      "parent": "constant-50",
+      "mask": "L",
+      "width": 384,
+      "trials": 122880,
+      "left": 59663,
+      "right": 61831,
+      "failed": 1386,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.0992721347691164,
+        "success": 0.988720703125,
+        "right_given_success": 0.5089222513045911,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.04485177265246884,
+        "joint_rmse": 0.0474842795505574
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09873714475291788,
+        "success": 0.988586566091954,
+        "right_given_success": 0.5083886673509614,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.0435997810931931,
+        "joint_rmse": 0.04650332346657766
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.09873714475291788,
+        "success": 0.988586566091954,
+        "right_given_success": 0.5083886673509614,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.0435997810931931,
+        "joint_rmse": 0.04650332346657766
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.10430232798130999,
+        "success": 0.9900173611111112,
+        "right_given_success": 0.5140727750986409,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.055517330304280174,
+        "joint_rmse": 0.05608922663119917
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-B",
+      "parent": "mixed-60-90-clumped",
+      "mask": "B",
+      "width": 32,
+      "trials": 122880,
+      "left": 22373,
+      "right": 99225,
+      "failed": 1282,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17920735245764027,
+        "success": 0.9895670572916667,
+        "right_given_success": 0.8160084869816938,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.16563540720963574,
+        "joint_rmse": 0.16480606271145373
+      },
+      "empirical_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.18127878686108254,
+        "success": 0.9895561783107404,
+        "right_given_success": 0.8159710216514365,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.16787245312812005,
+        "joint_rmse": 0.16705013490145557
+      },
+      "parent_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17925108973089995,
+        "success": 0.9895561783107404,
+        "right_given_success": 0.8159710216514365,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.16568076268276355,
+        "joint_rmse": 0.16485077962163688
+      },
+      "parent_empty": {
+        "starts": 4,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.13069077291454054,
+        "success": 1.0,
+        "right_given_success": 0.8515625,
+        "valid_scenes": 4,
+        "noise_corrected_scene_rmse": 0.11412358892177858,
+        "joint_rmse": 0.11412358892177858
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-B",
+      "parent": "mixed-60-90-clumped",
+      "mask": "B",
+      "width": 128,
+      "trials": 122880,
+      "left": 24724,
+      "right": 97672,
+      "failed": 484,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1732597779654827,
+        "success": 0.9960611979166667,
+        "right_given_success": 0.7979999346383869,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.15833195213183443,
+        "joint_rmse": 0.1578983949943795
+      },
+      "empirical_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17541754050867492,
+        "success": 0.9960570907194994,
+        "right_given_success": 0.7979765760460628,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.16068958861829327,
+        "joint_rmse": 0.16025658420879796
+      },
+      "parent_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1732866631404863,
+        "success": 0.9960570907194994,
+        "right_given_success": 0.7979765760460628,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.1583606579759256,
+        "joint_rmse": 0.1579267270128197
+      },
+      "parent_empty": {
+        "starts": 4,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14520325194361183,
+        "success": 1.0,
+        "right_given_success": 0.8203125,
+        "valid_scenes": 4,
+        "noise_corrected_scene_rmse": 0.1278702719619103,
+        "joint_rmse": 0.1278702719619103
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-B",
+      "parent": "mixed-60-90-clumped",
+      "mask": "B",
+      "width": 384,
+      "trials": 122880,
+      "left": 28219,
+      "right": 92281,
+      "failed": 2380,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14893108095618618,
+        "success": 0.9806315104166666,
+        "right_given_success": 0.7658174273858921,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1292889539381694,
+        "joint_rmse": 0.13005185490041132
+      },
+      "empirical_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.15164708128480126,
+        "success": 0.9806438998957248,
+        "right_given_success": 0.7657423406659135,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.1324038255132413,
+        "joint_rmse": 0.13323964286445386
+      },
+      "parent_observed": {
+        "starts": 3836,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14899485536528567,
+        "success": 0.9806438998957248,
+        "right_given_success": 0.7657423406659135,
+        "valid_scenes": 3836,
+        "noise_corrected_scene_rmse": 0.12935765409771519,
+        "joint_rmse": 0.13011491723953306
+      },
+      "parent_empty": {
+        "starts": 4,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.06292390962724566,
+        "success": 0.96875,
+        "right_given_success": 0.8387096774193549,
+        "valid_scenes": 4,
+        "noise_corrected_scene_rmse": 0.0,
+        "joint_rmse": 0.034342910241721945
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-C",
+      "parent": "mixed-60-90-clumped",
+      "mask": "C",
+      "width": 32,
+      "trials": 122880,
+      "left": 21388,
+      "right": 98923,
+      "failed": 2569,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.18052386170186632,
+        "success": 0.9790934244791667,
+        "right_given_success": 0.8222273940038733,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.16733204692935597,
+        "joint_rmse": 0.16526354095937226
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.18492687726208906,
+        "success": 0.9789315682870371,
+        "right_given_success": 0.822763296447507,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.17210335188936077,
+        "joint_rmse": 0.17002672878430664
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.18101061885385772,
+        "success": 0.9789315682870371,
+        "right_given_success": 0.822763296447507,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.1678882304853498,
+        "joint_rmse": 0.1658044488688717
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17608250678825718,
+        "success": 0.9805501302083334,
+        "right_given_success": 0.8174122333803635,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.16224061722073305,
+        "joint_rmse": 0.1603132630879573
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-C",
+      "parent": "mixed-60-90-clumped",
+      "mask": "C",
+      "width": 128,
+      "trials": 122880,
+      "left": 21499,
+      "right": 100650,
+      "failed": 731,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17727326474851088,
+        "success": 0.9940511067708333,
+        "right_given_success": 0.8239936471031282,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1641338244831841,
+        "joint_rmse": 0.16324087017419536
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.18170349034564653,
+        "success": 0.9941134982638888,
+        "right_given_success": 0.8239510282788041,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.16891255337924047,
+        "joint_rmse": 0.16803563491430573
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17776795904046,
+        "success": 0.9941134982638888,
+        "right_given_success": 0.8239510282788041,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.16467161123495136,
+        "joint_rmse": 0.1637679678995901
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17275728231614523,
+        "success": 0.9934895833333334,
+        "right_given_success": 0.8243774574049804,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.15921202050829,
+        "joint_rmse": 0.1584180897581915
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-C",
+      "parent": "mixed-60-90-clumped",
+      "mask": "C",
+      "width": 384,
+      "trials": 122880,
+      "left": 19736,
+      "right": 100660,
+      "failed": 2484,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1670679942129486,
+        "success": 0.97978515625,
+        "right_given_success": 0.8360742881823316,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1539694196730004,
+        "joint_rmse": 0.1515566974557139
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1726711969515571,
+        "success": 0.9798719618055556,
+        "right_given_success": 0.8365723566432276,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.16006168621088362,
+        "joint_rmse": 0.15756999357588844
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.168168599946893,
+        "success": 0.9798719618055556,
+        "right_given_success": 0.8365723566432276,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.15519368268098443,
+        "joint_rmse": 0.15264205517334278
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1568153207773238,
+        "success": 0.97900390625,
+        "right_given_success": 0.8315876974231089,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.14247845327497935,
+        "joint_rmse": 0.1414141165830046
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-D",
+      "parent": "mixed-60-90-clumped",
+      "mask": "D",
+      "width": 32,
+      "trials": 122880,
+      "left": 22062,
+      "right": 99255,
+      "failed": 1563,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.18138655233007003,
+        "success": 0.9872802734375,
+        "right_given_success": 0.8181458493038898,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.168105617037475,
+        "joint_rmse": 0.16711242787437208
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.24791514714749494,
+        "success": 0.9872802734375,
+        "right_given_success": 0.8181458493038898,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.23837016864222974,
+        "joint_rmse": 0.2377338029526899
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.18138655233007003,
+        "success": 0.9872802734375,
+        "right_given_success": 0.8181458493038898,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.168105617037475,
+        "joint_rmse": 0.16711242787437208
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-D",
+      "parent": "mixed-60-90-clumped",
+      "mask": "D",
+      "width": 128,
+      "trials": 122880,
+      "left": 25366,
+      "right": 96802,
+      "failed": 712,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.16944557307265204,
+        "success": 0.9942057291666667,
+        "right_given_success": 0.7923678868443454,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.15359912710061624,
+        "joint_rmse": 0.15323570992330388
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.2385971753172474,
+        "success": 0.9942057291666667,
+        "right_given_success": 0.7923678868443454,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.22761700657358866,
+        "joint_rmse": 0.22731869695664567
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.16944557307265204,
+        "success": 0.9942057291666667,
+        "right_given_success": 0.7923678868443454,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.15359912710061624,
+        "joint_rmse": 0.15323570992330388
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-D",
+      "parent": "mixed-60-90-clumped",
+      "mask": "D",
+      "width": 384,
+      "trials": 122880,
+      "left": 24611,
+      "right": 96926,
+      "failed": 1343,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14934531700144277,
+        "success": 0.9890706380208333,
+        "right_given_success": 0.7975019952771584,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1319754537313535,
+        "joint_rmse": 0.13176153596763768
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.2267371123298742,
+        "success": 0.9890706380208333,
+        "right_given_success": 0.7975019952771584,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.2156924078057111,
+        "joint_rmse": 0.21557325594093352
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14934531700144277,
+        "success": 0.9890706380208333,
+        "right_given_success": 0.7975019952771584,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1319754537313535,
+        "joint_rmse": 0.13176153596763768
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-E",
+      "parent": "mixed-60-90-clumped",
+      "mask": "E",
+      "width": 32,
+      "trials": 122880,
+      "left": 17592,
+      "right": 104634,
+      "failed": 654,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.19328146078493505,
+        "success": 0.994677734375,
+        "right_given_success": 0.8560699032938982,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.18307744368514325,
+        "joint_rmse": 0.18196177907928612
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.19674906776590415,
+        "success": 0.994677734375,
+        "right_given_success": 0.8560699032938982,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.18673463248653357,
+        "joint_rmse": 0.18564205452996008
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.19328146078493505,
+        "success": 0.994677734375,
+        "right_given_success": 0.8560699032938982,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.18307744368514325,
+        "joint_rmse": 0.18196177907928612
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-E",
+      "parent": "mixed-60-90-clumped",
+      "mask": "E",
+      "width": 128,
+      "trials": 122880,
+      "left": 22188,
+      "right": 100662,
+      "failed": 30,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17523578874725892,
+        "success": 0.999755859375,
+        "right_given_success": 0.8193894993894993,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1616336835767276,
+        "joint_rmse": 0.16161667357283194
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17929155683477987,
+        "success": 0.999755859375,
+        "right_given_success": 0.8193894993894993,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1660220719089689,
+        "joint_rmse": 0.16600614289216373
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17523578874725892,
+        "success": 0.999755859375,
+        "right_given_success": 0.8193894993894993,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1616336835767276,
+        "joint_rmse": 0.16161667357283194
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-E",
+      "parent": "mixed-60-90-clumped",
+      "mask": "E",
+      "width": 384,
+      "trials": 122880,
+      "left": 20936,
+      "right": 93177,
+      "failed": 8767,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1610063853665863,
+        "success": 0.9286539713541667,
+        "right_given_success": 0.8165327350959137,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1442312210899139,
+        "joint_rmse": 0.2090152859073794
+      },
+      "empirical_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.16508320835527285,
+        "success": 0.9286539713541667,
+        "right_given_success": 0.8165327350959137,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.14876845999453092,
+        "joint_rmse": 0.21228708112331562
+      },
+      "parent_observed": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1610063853665863,
+        "success": 0.9286539713541667,
+        "right_given_success": 0.8165327350959137,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1442312210899139,
+        "joint_rmse": 0.2090152859073794
+      },
+      "parent_empty": {
+        "starts": 0
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-F",
+      "parent": "mixed-60-90-clumped",
+      "mask": "F",
+      "width": 32,
+      "trials": 122880,
+      "left": 22974,
+      "right": 97124,
+      "failed": 2782,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17673679390197744,
+        "success": 0.9773600260416667,
+        "right_given_success": 0.8087062232510117,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.16220971976902718,
+        "joint_rmse": 0.16198448782014543
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17920247078058563,
+        "success": 0.9782624421296297,
+        "right_given_success": 0.8095907124634895,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.16495939969815668,
+        "joint_rmse": 0.16490944108631517
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17674943676577615,
+        "success": 0.9782624421296297,
+        "right_given_success": 0.8095907124634895,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.16229122407551388,
+        "joint_rmse": 0.1621826056373224
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1766229674032472,
+        "success": 0.96923828125,
+        "right_given_success": 0.800671704450042,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.16147432974967044,
+        "joint_rmse": 0.160190401715419
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-F",
+      "parent": "mixed-60-90-clumped",
+      "mask": "F",
+      "width": 128,
+      "trials": 122880,
+      "left": 27616,
+      "right": 95187,
+      "failed": 77,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1687813177145371,
+        "success": 0.9993733723958333,
+        "right_given_success": 0.7751195003379396,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.15206826717318808,
+        "joint_rmse": 0.152018215225731
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17114226243708328,
+        "success": 0.9993941695601852,
+        "right_given_success": 0.7760778104501244,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.15473096102175,
+        "joint_rmse": 0.15468602268584247
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.16841297086582394,
+        "success": 0.9993941695601852,
+        "right_given_success": 0.7760778104501244,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.15170670737473574,
+        "joint_rmse": 0.1516693598920452
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17206095806974747,
+        "success": 0.9991861979166666,
+        "right_given_success": 0.7664929141553999,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.15528442693395847,
+        "joint_rmse": 0.1551226129021883
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-F",
+      "parent": "mixed-60-90-clumped",
+      "mask": "F",
+      "width": 384,
+      "trials": 122880,
+      "left": 29343,
+      "right": 91931,
+      "failed": 1606,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.15165633095511363,
+        "success": 0.9869303385416667,
+        "right_given_success": 0.758043768656101,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.13250296209842286,
+        "joint_rmse": 0.13287721778664857
+      },
+      "empirical_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1526833384330296,
+        "success": 0.9873498987268519,
+        "right_given_success": 0.759279440989807,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.13369953496735815,
+        "joint_rmse": 0.13421932893298397
+      },
+      "parent_observed": {
+        "starts": 3456,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14947837908356654,
+        "success": 0.9873498987268519,
+        "right_given_success": 0.759279440989807,
+        "valid_scenes": 3456,
+        "noise_corrected_scene_rmse": 0.13002749566489077,
+        "joint_rmse": 0.13056550474940137
+      },
+      "parent_empty": {
+        "starts": 384,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17000692593719768,
+        "success": 0.983154296875,
+        "right_given_success": 0.7468752586706399,
+        "valid_scenes": 384,
+        "noise_corrected_scene_rmse": 0.15299020553163573,
+        "joint_rmse": 0.15210979847797695
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-H",
+      "parent": "mixed-60-90-clumped",
+      "mask": "H",
+      "width": 32,
+      "trials": 122880,
+      "left": 26786,
+      "right": 94414,
+      "failed": 1680,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17362507405583588,
+        "success": 0.986328125,
+        "right_given_success": 0.778993399339934,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.15741265563136234,
+        "joint_rmse": 0.15719965108338904
+      },
+      "empirical_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17392529842238513,
+        "success": 0.9862847222222222,
+        "right_given_success": 0.785436102798803,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.15805589360691358,
+        "joint_rmse": 0.15755805782761564
+      },
+      "parent_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17154862124254502,
+        "success": 0.9862847222222222,
+        "right_given_success": 0.785436102798803,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.15543675730914627,
+        "joint_rmse": 0.15491556062958692
+      },
+      "parent_empty": {
+        "starts": 960,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17971053673316845,
+        "success": 0.9864583333333333,
+        "right_given_success": 0.7596686906019008,
+        "valid_scenes": 960,
+        "noise_corrected_scene_rmse": 0.1631968751028161,
+        "joint_rmse": 0.16386100337609116
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-H",
+      "parent": "mixed-60-90-clumped",
+      "mask": "H",
+      "width": 128,
+      "trials": 122880,
+      "left": 26679,
+      "right": 96158,
+      "failed": 43,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17602182400842895,
+        "success": 0.9996500651041667,
+        "right_given_success": 0.7828097397363987,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1606707725948271,
+        "joint_rmse": 0.16062768684209439
+      },
+      "empirical_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17178334937355164,
+        "success": 0.9996636284722222,
+        "right_given_success": 0.7945923650533491,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.15646774628267768,
+        "joint_rmse": 0.15642594043296484
+      },
+      "parent_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1702093002780086,
+        "success": 0.9996636284722222,
+        "right_given_success": 0.7945923650533491,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.15473797984306886,
+        "joint_rmse": 0.15469714476105312
+      },
+      "parent_empty": {
+        "starts": 960,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.19240871187560468,
+        "success": 0.999609375,
+        "right_given_success": 0.7474599452911294,
+        "valid_scenes": 960,
+        "noise_corrected_scene_rmse": 0.1772818700463548,
+        "joint_rmse": 0.17723260233179752
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-H",
+      "parent": "mixed-60-90-clumped",
+      "mask": "H",
+      "width": 384,
+      "trials": 122880,
+      "left": 25742,
+      "right": 93801,
+      "failed": 3337,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.15119610821911622,
+        "success": 0.9728434244791667,
+        "right_given_success": 0.7846632592456271,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.13400362277681935,
+        "joint_rmse": 0.13375790176764235
+      },
+      "empirical_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.13866583466587704,
+        "success": 0.9790473090277778,
+        "right_given_success": 0.7837169867780869,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.11912648603243087,
+        "joint_rmse": 0.11961344261685937
+      },
+      "parent_observed": {
+        "starts": 2880,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.13629348143906206,
+        "success": 0.9790473090277778,
+        "right_given_success": 0.7837169867780869,
+        "valid_scenes": 2880,
+        "noise_corrected_scene_rmse": 0.1163564310798099,
+        "joint_rmse": 0.11682152380952412
+      },
+      "parent_empty": {
+        "starts": 960,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1889796637580006,
+        "success": 0.9542317708333333,
+        "right_given_success": 0.7875759022992427,
+        "valid_scenes": 960,
+        "noise_corrected_scene_rmse": 0.1766675592981256,
+        "joint_rmse": 0.1749939995131016
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-K",
+      "parent": "mixed-60-90-clumped",
+      "mask": "K",
+      "width": 32,
+      "trials": 122880,
+      "left": 20562,
+      "right": 99586,
+      "failed": 2732,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.18184612265101188,
+        "success": 0.9777669270833333,
+        "right_given_success": 0.8288610713453407,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.16908365187275684,
+        "joint_rmse": 0.16784717171008653
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1816836951207219,
+        "success": 0.9779274425287356,
+        "right_given_success": 0.8286900148757599,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.16890583660317335,
+        "joint_rmse": 0.16749276751273998
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1816836951207219,
+        "success": 0.9779274425287356,
+        "right_given_success": 0.8286900148757599,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.16890583660317335,
+        "joint_rmse": 0.16749276751273998
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1834088395123091,
+        "success": 0.9762152777777777,
+        "right_given_success": 0.8305175173394985,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.17079298879068486,
+        "joint_rmse": 0.17123526674450254
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-K",
+      "parent": "mixed-60-90-clumped",
+      "mask": "K",
+      "width": 128,
+      "trials": 122880,
+      "left": 24420,
+      "right": 98196,
+      "failed": 264,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17100761720091898,
+        "success": 0.9978515625,
+        "right_given_success": 0.8008416519866901,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.15598105165484996,
+        "joint_rmse": 0.15562517880652166
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1706221632784001,
+        "success": 0.9977819683908046,
+        "right_given_success": 0.8004643921053342,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.15554294461976162,
+        "joint_rmse": 0.1551696522124798
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1706221632784001,
+        "success": 0.9977819683908046,
+        "right_given_success": 0.8004643921053342,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.15554294461976162,
+        "joint_rmse": 0.1551696522124798
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.1746898289839484,
+        "success": 0.9985243055555556,
+        "right_given_success": 0.804485786316613,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.1601543112154591,
+        "joint_rmse": 0.1599617379765782
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-K",
+      "parent": "mixed-60-90-clumped",
+      "mask": "K",
+      "width": 384,
+      "trials": 122880,
+      "left": 24359,
+      "right": 90342,
+      "failed": 8179,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.15042959696870548,
+        "success": 0.9334391276041667,
+        "right_given_success": 0.7876304478600884,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1298181475249474,
+        "joint_rmse": 0.19454121905729488
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.15027818539591983,
+        "success": 0.9319773706896551,
+        "right_given_success": 0.7872235872235872,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.1295070242315236,
+        "joint_rmse": 0.1962730205141744
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.15027818539591983,
+        "success": 0.9319773706896551,
+        "right_given_success": 0.7872235872235872,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.1295070242315236,
+        "joint_rmse": 0.1962730205141744
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.15188546061920677,
+        "success": 0.9475694444444445,
+        "right_given_success": 0.79149871747893,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.13278809588219784,
+        "joint_rmse": 0.1769286959225671
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-L",
+      "parent": "mixed-60-90-clumped",
+      "mask": "L",
+      "width": 32,
+      "trials": 122880,
+      "left": 28149,
+      "right": 93275,
+      "failed": 1456,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17267997689752854,
+        "success": 0.9881510416666667,
+        "right_given_success": 0.7681759783897747,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1558142189539064,
+        "joint_rmse": 0.1565746794674542
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17292193939900283,
+        "success": 0.9880657327586206,
+        "right_given_success": 0.7705010406158265,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.15620671121505159,
+        "joint_rmse": 0.15696577801877606
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17292193939900283,
+        "success": 0.9880657327586206,
+        "right_given_success": 0.7705010406158265,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.15620671121505159,
+        "joint_rmse": 0.15696577801877606
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.17032328559020918,
+        "success": 0.9889756944444444,
+        "right_given_success": 0.7457210567892566,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.15196787409718696,
+        "joint_rmse": 0.15274244052063826
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-L",
+      "parent": "mixed-60-90-clumped",
+      "mask": "L",
+      "width": 128,
+      "trials": 122880,
+      "left": 28268,
+      "right": 94261,
+      "failed": 351,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.16787306843046637,
+        "success": 0.9971435546875,
+        "right_given_success": 0.7692954321017882,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1507126455272112,
+        "joint_rmse": 0.15056919405795052
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.16782196829048462,
+        "success": 0.9970456178160919,
+        "right_given_success": 0.7707036773513704,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.1507326162346722,
+        "joint_rmse": 0.15056159162186522
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.16782196829048462,
+        "success": 0.9970456178160919,
+        "right_given_success": 0.7707036773513704,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.1507326162346722,
+        "joint_rmse": 0.15056159162186522
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.16836623686717497,
+        "success": 0.9980902777777778,
+        "right_given_success": 0.7556966428944164,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.15051945874916622,
+        "joint_rmse": 0.15064266449313557
+      }
+    },
+    {
+      "bank": "mixed-60-90-clumped-L",
+      "parent": "mixed-60-90-clumped",
+      "mask": "L",
+      "width": 384,
+      "trials": 122880,
+      "left": 26589,
+      "right": 94034,
+      "failed": 2257,
+      "parent_all": {
+        "starts": 3840,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14870136631022818,
+        "success": 0.9816324869791667,
+        "right_given_success": 0.7795694021869792,
+        "valid_scenes": 3840,
+        "noise_corrected_scene_rmse": 0.1298598335711862,
+        "joint_rmse": 0.13001632348147593
+      },
+      "empirical_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14819370603398974,
+        "success": 0.9812859195402299,
+        "right_given_success": 0.7805739595153556,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.1293672994082861,
+        "joint_rmse": 0.129624883951687
+      },
+      "parent_observed": {
+        "starts": 3480,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.14819370603398974,
+        "success": 0.9812859195402299,
+        "right_given_success": 0.7805739595153556,
+        "valid_scenes": 3480,
+        "noise_corrected_scene_rmse": 0.1293672994082861,
+        "joint_rmse": 0.129624883951687
+      },
+      "parent_empty": {
+        "starts": 360,
+        "zero_success_starts": 0,
+        "raw_scene_rmse": 0.153522226649595,
+        "success": 0.9849826388888889,
+        "right_given_success": 0.769895126465145,
+        "valid_scenes": 360,
+        "noise_corrected_scene_rmse": 0.13452806085814265,
+        "joint_rmse": 0.1337411856875209
+      }
+    }
+  ]
+}

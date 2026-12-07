@@ -1,0 +1,13 @@
+variant,seed,first_pair_updates,first_pair_fit_seconds,num_passing_checkpoints
+Ordinary,0,,,0
+Ordinary,1,,,0
+Ordinary,2,,,0
+Ordinary + EMA,0,200000,434.9833234809339,3
+Ordinary + EMA,1,,,0
+Ordinary + EMA,2,,,0
+Decision-focused,0,200000,485.2707891613245,3
+Decision-focused,1,,,0
+Decision-focused,2,,,0
+Decision-focused + EMA,0,100000,237.96277176961303,7
+Decision-focused + EMA,1,225000,512.9969827868044,4
+Decision-focused + EMA,2,,,0

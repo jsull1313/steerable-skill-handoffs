@@ -1,0 +1,77 @@
+{
+  "path": "/Users/johnsullivan/Projects/plunger-behavior-cloning/outputs/local_balance/waypoint/mirror-compact-s953011-c927501-n2-lr0.003-u4096-b8-stride1-continuous-fast-mixed-stress/purple-side-split-w128-u240000/best.pt",
+  "sha256": "760d59a61bdb3a023a4839cde93641b355eeaf7a876ceeeedb1d38cf789becc1",
+  "seed": 994207,
+  "panels": {
+    "grid": {
+      "exact": {
+        "success": 1.0,
+        "min_success": 1.0,
+        "right": 0.5,
+        "rmse": 0.0,
+        "joint_rmse": 0.0,
+        "worst_error": 0.0,
+        "valid": 960,
+        "cells": 960,
+        "both": 960,
+        "correct_pairs": 960,
+        "one_or_more_failures": 0
+      },
+      "target_exact": {
+        "success": 1.0,
+        "min_success": 1.0,
+        "right": 0.7329235953257047,
+        "rmse": 0.0,
+        "joint_rmse": 0.0,
+        "worst_error": 0.0,
+        "valid": 960,
+        "cells": 960,
+        "both": 960,
+        "correct_pairs": 960,
+        "one_or_more_failures": 0
+      },
+      "steps": 77674,
+      "episodes": 2880,
+      "actual_row_batch_size": 1,
+      "command_errors": 0,
+      "sampled_right": 691,
+      "expected_right": 703.6066515126765,
+      "seconds": 35.78733437496703
+    },
+    "continuous": {
+      "exact": {
+        "success": 1.0,
+        "min_success": 1.0,
+        "right": 0.5,
+        "rmse": 0.0,
+        "joint_rmse": 0.0,
+        "worst_error": 0.0,
+        "valid": 1024,
+        "cells": 1024,
+        "both": 1024,
+        "correct_pairs": 1024,
+        "one_or_more_failures": 0
+      },
+      "target_exact": {
+        "success": 1.0,
+        "min_success": 1.0,
+        "right": 0.7321392902153814,
+        "rmse": 0.0,
+        "joint_rmse": 0.0,
+        "worst_error": 0.0,
+        "valid": 1024,
+        "cells": 1024,
+        "both": 1024,
+        "correct_pairs": 1024,
+        "one_or_more_failures": 0
+      },
+      "steps": 80847,
+      "episodes": 3072,
+      "actual_row_batch_size": 1,
+      "command_errors": 0,
+      "sampled_right": 738,
+      "expected_right": 749.7106331805505,
+      "seconds": 37.660894709057175
+    }
+  }
+}

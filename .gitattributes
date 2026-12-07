@@ -1,0 +1,11 @@
+* text=auto
+*.csv text eol=lf
+*.py text eol=lf
+*.npz binary
+*.npy binary
+*.gif binary
+*.png binary
+*.pdf binary
+
+# Preserve the original result bytes referenced by archived SHA-256 receipts.
+outputs/**/*.csv -text

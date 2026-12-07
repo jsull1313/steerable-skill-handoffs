@@ -1,0 +1,6 @@
+{
+  "banks": 18,
+  "rows_per_figure": 7,
+  "final_step": 250000,
+  "panels": 36
+}

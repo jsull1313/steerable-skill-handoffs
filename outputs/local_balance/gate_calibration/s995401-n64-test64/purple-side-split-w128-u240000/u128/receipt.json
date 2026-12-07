@@ -1,0 +1,179 @@
+{
+  "name": "purple-side-split-w128-u240000",
+  "path": "/Users/johnsullivan/Projects/plunger-behavior-cloning/outputs/local_balance/hindsight/transfer-stochastic-s916120-lr0.0003-n8-q4-r16-c916100/purple-side-split-w128-u240000/u128.pt",
+  "sha256": "22d259f2e115407f6036508c770cecc2772431a606ca031da6927eebf37a6b02",
+  "seed": 995401,
+  "calibration_episodes": 122880,
+  "calibration_steps": 7025816,
+  "seconds": 541.8412390410667,
+  "targets": {
+    "constant-0.5": {
+      "calibration_feasible_cells": 609,
+      "measurement": {
+        "naive": {
+          "metrics": {
+            "success": 0.894287109375,
+            "min_success": 0.546875,
+            "right": 0.42515242515242513,
+            "corrected_mse": 0.05959104261335815,
+            "rmse": 0.24411276618267663,
+            "joint_rmse": 0.24617952361146686,
+            "observed_p90_error": 0.4152542372881356,
+            "valid": 960,
+            "both": 942,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3475835
+        },
+        "conditional": {
+          "metrics": {
+            "success": 0.891845703125,
+            "min_success": 0.46875,
+            "right": 0.5041335888310977,
+            "corrected_mse": 0.023775821251625997,
+            "rmse": 0.15419410251895496,
+            "joint_rmse": 0.1882820304079416,
+            "observed_p90_error": 0.31321721311475426,
+            "valid": 960,
+            "both": 948,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3530426
+        },
+        "joint": {
+          "metrics": {
+            "success": 0.8986002604166666,
+            "min_success": 0.46875,
+            "right": 0.4953088208657852,
+            "corrected_mse": 0.027917089267894445,
+            "rmse": 0.167084078439253,
+            "joint_rmse": 0.1853805754512312,
+            "observed_p90_error": 0.3363299841353782,
+            "valid": 960,
+            "both": 945,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3461278
+        }
+      }
+    },
+    "constant-0.9": {
+      "calibration_feasible_cells": 230,
+      "measurement": {
+        "naive": {
+          "metrics": {
+            "success": 0.89111328125,
+            "min_success": 0.4375,
+            "right": 0.6401461187214612,
+            "corrected_mse": 0.1247739790336671,
+            "rmse": 0.35323360405497534,
+            "joint_rmse": 0.37073362590810166,
+            "observed_p90_error": 0.6031828703703704,
+            "valid": 960,
+            "both": 900,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3505664
+        },
+        "conditional": {
+          "metrics": {
+            "success": 0.8923828125,
+            "min_success": 0.390625,
+            "right": 0.6737615816735975,
+            "corrected_mse": 0.10141672735812265,
+            "rmse": 0.31845993053777216,
+            "joint_rmse": 0.34282937988688245,
+            "observed_p90_error": 0.5726599682707563,
+            "valid": 960,
+            "both": 946,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3509906
+        },
+        "joint": {
+          "metrics": {
+            "success": 0.8944173177083333,
+            "min_success": 0.390625,
+            "right": 0.6809455352755992,
+            "corrected_mse": 0.10210939447718603,
+            "rmse": 0.3195456062554859,
+            "joint_rmse": 0.34230897601608007,
+            "observed_p90_error": 0.5726599682707563,
+            "valid": 960,
+            "both": 930,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3489299
+        }
+      }
+    },
+    "plunger-ramp": {
+      "calibration_feasible_cells": 562,
+      "measurement": {
+        "naive": {
+          "metrics": {
+            "success": 0.9044596354166666,
+            "min_success": 0.5625,
+            "right": 0.4213604462839662,
+            "corrected_mse": 0.06969685843921819,
+            "rmse": 0.26400162582684633,
+            "joint_rmse": 0.26521891617184923,
+            "observed_p90_error": 0.44391524351676154,
+            "valid": 960,
+            "both": 943,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3372194
+        },
+        "conditional": {
+          "metrics": {
+            "success": 0.9009765625,
+            "min_success": 0.46875,
+            "right": 0.484518390057085,
+            "corrected_mse": 0.03709122320608358,
+            "rmse": 0.1925908180731459,
+            "joint_rmse": 0.2163356823060467,
+            "observed_p90_error": 0.3736346294937637,
+            "valid": 960,
+            "both": 947,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3431310
+        },
+        "joint": {
+          "metrics": {
+            "success": 0.9095377604166667,
+            "min_success": 0.46875,
+            "right": 0.47018718012955873,
+            "corrected_mse": 0.04166658504332511,
+            "rmse": 0.20412394529629568,
+            "joint_rmse": 0.21044981469216897,
+            "observed_p90_error": 0.3736346294937637,
+            "valid": 960,
+            "both": 936,
+            "cells": 960,
+            "repeats": 64
+          },
+          "episodes": 61440,
+          "environment_steps": 3341343
+        }
+      }
+    }
+  }
+}

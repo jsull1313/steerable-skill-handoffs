@@ -1,0 +1,15 @@
+{
+  "fresh_success": 0.9929606119791666,
+  "fresh_right": 0.5154161373601607,
+  "oldfit_vs_old_rmse": 0.10066328768377031,
+  "oldfit_vs_fresh_rmse": 0.07778128804618369,
+  "newfit_vs_fresh_rmse": 0.08017999930205565,
+  "newfit_vs_expert_rmse": 0.24457467177178654,
+  "old_binomial_noise_rms": 0.08192967723283212,
+  "fresh_binomial_noise_rms": 0.028958093849983924,
+  "old_surface_residual_rms": 0.07218973313913081,
+  "estimated_original_mse_noise_fraction": 0.5629459868757751,
+  "newfit_vs_oldfit_rmse": 0.030588734108060945,
+  "old_raw_vs_new_raw_rmse": 0.08538747466242042,
+  "raw_fresh_vs_expert_corrected_rmse": 0.23616055159625363
+}

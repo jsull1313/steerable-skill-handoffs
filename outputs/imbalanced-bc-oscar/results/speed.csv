@@ -1,0 +1,16 @@
+right_per_start,method,seed,first_sustained_updates
+600,native,0,
+600,native,1,
+600,native,2,
+600,balanced,0,100000
+600,balanced,1,
+600,balanced,2,
+600,weighted,0,50000
+600,weighted,1,200000
+600,weighted,2,
+900,balanced,0,50000
+900,balanced,1,
+900,balanced,2,175000
+900,weighted,0,
+900,weighted,1,
+900,weighted,2,
