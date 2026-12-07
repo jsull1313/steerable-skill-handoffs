@@ -1,4 +1,6 @@
-# Reproduce the experiments
+# Reproduce the original 960-start benchmark
+
+For the mirrored simulator, larger grid experiments and continuous-start studies, see the [cross-study reproduction guide](study-reproduction.md).
 
 Run the commands below from the repository root. The lockfile selects Python 3.12 and the project dependencies. The original fits ran on CPU with PyTorch 2.15.0 on macOS. The Linux environment uses the PyTorch 2.14.1 CPU wheel. Numerical results can differ across PyTorch versions, hardware, and thread counts.
 
@@ -15,11 +17,11 @@ The verifier rebuilds the episode selections, checks the outcome categories and 
 
 ## Obtain demonstrations and weights
 
-Download the two ZIP assets from the [v0.1.0 release](https://github.com/jsull1313/plunger-behavior-cloning/releases/tag/v0.1.0) into `artifacts/`. With an authenticated GitHub CLI session you can run:
+Download the two ZIP assets from the [v0.1.0 release](https://github.com/jsull1313/steerable-skill-handoffs/releases/tag/v0.1.0) into `artifacts/`. With an authenticated GitHub CLI session you can run:
 
 ```sh
-gh release download v0.1.0 --repo jsull1313/plunger-behavior-cloning \
-  --pattern '*.zip' --dir artifacts
+gh release download v0.1.0 --repo jsull1313/steerable-skill-handoffs \
+  --pattern 'expert-trajectories.zip' --pattern 'policy-checkpoints.zip' --dir artifacts
 uv run plunger-bc unpack
 ```
 

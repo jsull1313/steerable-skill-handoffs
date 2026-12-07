@@ -48,7 +48,11 @@ def candidate_maps(purple=PURPLE, plunger=PLUNGER, tile=(3, 4)):
             "Ring probabilities alternate and reverse between the two bands.",
             ring_odds,
         ),
-        ("Balanced shuffle", f"{x.size // 2} scenes per side, assigned by a fixed random shuffle.", shuffle),
+        (
+            "Balanced shuffle",
+            f"{x.size // 2} scenes per side, assigned by a fixed random shuffle.",
+            shuffle,
+        ),
     ]
     result = []
     for title, description, probability in patterns:

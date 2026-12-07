@@ -47,13 +47,13 @@ Three pairs of proposed continuous experiments vary where the demonstrations occ
 - **Where the labels came from.** A trajectory-based procedure recovered the two placement modes, with zero label disagreements in the 7.68-million-episode plunger pool. A separate exploratory D3IL audit tested what the procedure groups on other tasks. [Plunger audit](../outputs/trajectory-mode-discovery/dense-audit.json) · [D3IL audit](../outputs/trajectory-mode-discovery/d3il-audit.json)
 - **Specialist-student pilots.** The 90/10 pilots compared expert versus teacher rollouts, teacher noise, longer training and teacher diversity. Use the 18-bank atlas for the cross-distribution comparison. [Data-mix and noise results](../outputs/specialist-pilot-90-local-v1/teacher-noise-results.json) · [Longer training](../outputs/specialist-pilot-90-local-200k/results.json) · [Diversity experiment](../outputs/specialist-pilot-90-diversity/results.json)
 
-## What belongs in the shared repository
+## Artifact coverage
 
 The study code, exact bank definitions, final comparison tables, compact outcome arrays, completion receipts and one final atlas per comparison are kept at their experiment paths. The full checkpoint series in the tables matters because late training can change behavior. Duplicate renderings, color trials and partial run snapshots add no measurements. The compact sparse atlas displays seven milestones from the 20 evaluated for each fit.
 
-For a subsequent downloadable release, package the verified continuous expert ZIPs and 192 continuous checkpoints, plus the dense and sparse training weights, full trial-level records and action traces with their run manifests. The v0.1.0 assets cover the original 960-start benchmark. Later OSCAR scripts describe the original cluster layout and require their corresponding banks or caches to replay training. The compact results linked above can be inspected directly from this checkout.
+The [release](https://github.com/jsull1313/steerable-skill-handoffs/releases/tag/v0.1.0) hosts the original grid demonstrations and all 228 weights, the eight continuous banks and 192 continuous checkpoints, and final grid-study weights. Training code, rollout counts, compact per-start results and atlases are versioned here. The newer [continuous policy-surface atlas](../outputs/continuous-uniform-200k/surface-fits/checkpoint-surface-atlas.pdf) covers all 192 checkpoints. The table gives the original run locations for large working files and full action traces. [Reproduction guide and asset inventory](../docs/study-reproduction.md)
 
-| Evidence to package separately | Recorded source for the next release |
+| Larger working files | Original storage and corresponding measurements |
 | --- | --- |
 | Dense training pool, full checkpoints and per-trial evaluations | OSCAR run `dense-20261206a`. The compact grid counts and all checkpoint IDs are in Git. The two completed focused rare-placement runs each have nine checkpoints. The larger proposed precision sweep was stopped. |
 | Balanced and biased training banks and weights | OSCAR runs `bc-ema-decision-v1`, `imbalance-gdf-20261206a` and `imbalance99-gdf-20261206a`. [Balanced checkpoint hashes](../outputs/balanced-bc-ablation/weights.sha256) · [Evaluation hashes](../outputs/balanced-bc-ablation/outcomes.sha256) |
@@ -61,4 +61,4 @@ For a subsequent downloadable release, package the verified continuous expert ZI
 | Sparse first-pass weights and all 960 checkpoint evaluations | OSCAR run `sparse-bc16-seed0-v1`. [Study design and cache fingerprints](../outputs/sparse-bc16/design.json) |
 | Continuous demonstrations, weights and full action traces | The local collection directory is `artifacts/continuous-uniform-v1/` and the local weights are in `outputs/continuous-uniform-200k/fits/`. Full traces were written under `evaluation/` in OSCAR run `continuous-uniform-200k-20261206a`. [Dataset digests](../artifacts/continuous-uniform-v1/verification.json) · [Weight and trajectory digests by checkpoint](../outputs/continuous-uniform-200k/checkpoint-scores.csv) |
 
-The recorded OSCAR run directories are under `/oscar/scratch/jsulli41/plunger-bc/`. These are provenance locations. Release assets should be verified against the saved hashes when promoted from scratch storage.
+The recorded OSCAR run directories are under `/oscar/scratch/jsulli41/plunger-bc/`. The release manifest records SHA-256 hashes for the downloaded assets. Scratch paths identify the original runs.
