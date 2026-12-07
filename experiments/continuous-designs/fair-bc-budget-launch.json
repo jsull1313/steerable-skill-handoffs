@@ -1,0 +1,45 @@
+{
+  "runs": {
+    "1000": {
+      "directory": "/oscar/scratch/jsulli41/plunger-bc/atlas-fair-n1000-20261207a",
+      "jobs": {
+        "weights": "10241862",
+        "fits": "10241863",
+        "raw": "10241864",
+        "ema": "10241865",
+        "report": "10241866"
+      },
+      "source_manifest_sha256": "ca852d1156d37a1612a9d3932d2ceef9de692025d8a70328f7976ab44f6b60e0"
+    },
+    "10000": {
+      "directory": "/oscar/scratch/jsulli41/plunger-bc/atlas-fair-n10000-20261207a",
+      "jobs": {
+        "weights": "10241867",
+        "fits": "10241868",
+        "raw": "10241869",
+        "ema": "10241870",
+        "report": "10241871"
+      },
+      "source_manifest_sha256": "ca852d1156d37a1612a9d3932d2ceef9de692025d8a70328f7976ab44f6b60e0"
+    },
+    "100000": {
+      "directory": "/oscar/scratch/jsulli41/plunger-bc/atlas-fair-n100000-20261207a",
+      "jobs": {
+        "weights": "10241961",
+        "fits": "10241962",
+        "raw": "10241963",
+        "ema": "10241964",
+        "report": "10241965"
+      },
+      "source_manifest_sha256": "ca852d1156d37a1612a9d3932d2ceef9de692025d8a70328f7976ab44f6b60e0"
+    }
+  },
+  "width": 128,
+  "updates": 200000,
+  "seed": 0,
+  "ema_half_life": 1000,
+  "expert_episodes": "Nested prefixes of the same one-million-layout atlas banks",
+  "surface_layouts": 131072,
+  "repeated_layouts": 512,
+  "repeats": 256
+}

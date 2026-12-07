@@ -1,0 +1,88 @@
+{
+  "bank_sha256": {
+    "17": "2982a0981ed08d9459de1cf69a38a4e26f499009b9954f0e0a8338856c89873b",
+    "18": "39ac4fd5bb851c8fd66af5ef50727af265079cc0b9103a3b74b8cf868d41f138"
+  },
+  "fits": [
+    {
+      "demonstrations": 1000,
+      "rms_pp": 19.34572546850212,
+      "bands": [
+        {
+          "method": "constant",
+          "bandwidth": null,
+          "validation_brier": 0.2510728247175931,
+          "validation_trials": 110,
+          "trials": 499
+        },
+        {
+          "method": "Gaussian kernel",
+          "bandwidth": 0.006,
+          "validation_brier": 0.2506674380730375,
+          "validation_trials": 90,
+          "trials": 501
+        }
+      ]
+    },
+    {
+      "demonstrations": 10000,
+      "rms_pp": 15.206104503618665,
+      "bands": [
+        {
+          "method": "Gaussian kernel",
+          "bandwidth": 0.025,
+          "validation_brier": 0.23891668651322504,
+          "validation_trials": 1003,
+          "trials": 5010
+        },
+        {
+          "method": "Gaussian kernel",
+          "bandwidth": 0.025,
+          "validation_brier": 0.2420410169420686,
+          "validation_trials": 997,
+          "trials": 4990
+        }
+      ]
+    },
+    {
+      "demonstrations": 100000,
+      "rms_pp": 7.887265918601067,
+      "bands": [
+        {
+          "method": "Gaussian kernel",
+          "bandwidth": 0.01,
+          "validation_brier": 0.22063425970398146,
+          "validation_trials": 9969,
+          "trials": 49930
+        },
+        {
+          "method": "Gaussian kernel",
+          "bandwidth": 0.01,
+          "validation_brier": 0.22171644213056188,
+          "validation_trials": 10031,
+          "trials": 50070
+        }
+      ]
+    },
+    {
+      "demonstrations": 1000000,
+      "rms_pp": 3.9678888378773176,
+      "bands": [
+        {
+          "method": "Gaussian kernel",
+          "bandwidth": 0.006,
+          "validation_brier": 0.21594235680796384,
+          "validation_trials": 99904,
+          "trials": 500128
+        },
+        {
+          "method": "Gaussian kernel",
+          "bandwidth": 0.006,
+          "validation_brier": 0.2156415359394169,
+          "validation_trials": 100096,
+          "trials": 499872
+        }
+      ]
+    }
+  ]
+}

@@ -3,22 +3,99 @@
 
 We now turn to the policy that supplies the steerer with proposals. In the
 claw, the target at every layout is equal mass on the two successful sides
-and zero mass on failure. We will measure both the unsteered outcome maps
-and delivery with a steerer trained under the protocol of Section~\ref{sec:learning-to-steer}.
+and zero mass on failure. We first ask how closely a clone can approach
+that target when its expert favors particular handoffs.
 
 % The longer objective comparison, including the direction of KL and its
 % clearance/mix decomposition, is drafted in sections/training-objectives.tex.
 \subsection{Learning a policy from scratch}
 
 \subsubsection{Labeled expert trajectories}
-Start with demonstrations whose terminal outcomes are labeled left, right,
-or failure. We will compare ordinary behavior cloning with training that
-uses the labels to balance successful left and right demonstrations within
-similar starts. A globally balanced bank can still be locally biased, as
-Figure~\ref{fig:theory-policy-maps} illustrates. We will vary the number
-of demonstrations, measure both \(a(x)\) and \(q(x)\) on fresh layouts,
-and test whether better local coverage translates into better B and C
-delivery at a fixed proposal budget.
+\label{sec:labeled-bc}
+Ordinary behavior cloning rarely sees a left trajectory from a 99\%-right
+expert. Can we use endpoint labels to train a clone that clears to either
+side with equal probability at the same start?
+
+We trained diffusion policies from scratch on successful demonstrations
+from 15 experts. To select a trajectory, draw a uniform layout and a fair
+side, then take the nearest demonstration on that side in the same blue
+band. The clone sees the example at its recorded start. This gives more
+weight to trajectories whose route is rare among nearby starts.
+Each expert supplied four nested banks. We held width (128), optimizer
+updates (200,000), and training seed fixed across budgets.
+
+We measured the root-mean-square (RMS) deviation of the clone's rightward share \(q(x)\)
+from 50\%, in percentage points (pp), over uniform starts. Each of 512
+held-out layouts received 256 rollouts. Table~\ref{tab:bc-budgets}
+summarizes the final weights and their exponential moving average (EMA).
+Twelve of fourteen EMA policies came within 2 pp RMS at 100,000
+demonstrations. All fourteen did at one million. The B specialist, which
+supplied only one route in each band, stayed at 50.00 pp throughout.
+Appendix~\ref{app:bc-budgets} gives the per-expert results and estimator.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Direction error after local upsampling. Medians and counts cover
+  the 14 experts with both directions represented in both blue bands.}
+  \label{tab:bc-budgets}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+    \toprule
+    Demonstrations & Median raw (pp) & Median EMA (pp) & EMA within 2 pp \\
+    \midrule
+    \input{tables/bc-budgets}\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+\FloatBarrier
+
+The 99\%-right expert supplied 9, 93, 999, and 9,933 left demonstrations
+across the four budgets. With nine, the clone cleared red on \(97.10\%\)
+of attempts, yet even an oracle with four candidates could serve only
+\(58.23\%\) of B/C requests. At one million demonstrations, its direction
+error fell to 1.84 pp and four-candidate availability reached \(93.68\%\),
+close to the \(93.75\%\) ideal. Figure~\ref{fig:bc-upsampling-maps}
+compares this case with a locally variable expert that supplied 496 left
+demonstrations in its smallest bank.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{bc-upsampling-maps.pdf}
+  \caption{Direction maps of EMA clones trained on two source experts.
+  Color gives right share among clearances,
+  fitted from one rollout at each of 131,072 fresh starts. Blue
+  position increases rightward and claw position upward. Gray marks excluded
+  starts. Rings mark the nine left demonstrations. Numbers give RMS error
+  from 50/50 on the separate repeated-rollout panel.}
+  \label{fig:bc-upsampling-maps}
+\end{figure}
+\FloatBarrier
+
+\paragraph{How much of the expert's distribution is visible in the bank?}
+For the fine-speckled expert we also fit a direction surface directly to
+the recorded left/right labels, before any upsampling. Here the reference
+is the known expert law \(q_E(x)\). With 1,000 demonstrations the fitted
+surface missed much of the fine structure, with 19.35 pp RMS error against
+that law. With one million the error fell to 3.97 pp
+(Figure~\ref{fig:bc-expert-bank-fits}). The corresponding clones were
+4.94 and 0.81 pp from their own 50/50 target. On the slice through claw
+position zero, the sparse fit stays near one half through a trough where
+the expert almost always goes left. The million-demo fit follows both the
+trough and the neighboring peaks. These estimates describe one nested set
+of banks and one training seed. A matched ordinary-cloning comparison and
+downstream delivery with learned steering remain open.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{bc-expert-bank-fits.pdf}
+  \caption{Recovering the fine-speckled expert's direction law from its
+  demonstrations. The first map is the generating probability. The next
+  four are fits to the actual nested banks, with smoothing chosen on
+  held-out labels in each band. Numbers give RMS error against the
+  generating law on an equal-area grid. The curves follow the marked
+  horizontal slice of the positive blue band at claw position zero.}
+  \label{fig:bc-expert-bank-fits}
+\end{figure}
+\FloatBarrier
 
 \subsubsection{Unlabeled expert trajectories}
 Use the same demonstrations with the outcome tags withheld. What information
