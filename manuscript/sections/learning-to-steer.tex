@@ -29,18 +29,19 @@ maps vary smoothly over both starting coordinates at different spatial scales.
 \FloatBarrier
 
 \subsection{Learning from full rollouts and from an endpoint classifier}
-The eight-expert experiment has one steering decision per episode. All
-candidates share the pickup. At the first state where the claw holds red
-and is ready to move, we draw \(n\) proposals from the expert. Each
-proposal \(u_j\) contains four primitive actions. From the initial layout
-\(x\) and the current observation \(o\), the steerer scores each chunk for B
-and C. For a request \(d\) it selects
+Each proposal begins with the same pickup. Once the claw holds red, the
+expert proposes a chunk of four actions. The steerer scores that chunk
+from the starting layout and the current observation. It has two outputs,
+one for B and one for C. For a requested task \(d\), it selects
 \[
- j^*(d)=\arg\max_{1\leq j\leq n} s_d(x,o,u_j).
+ j^*(d)=\arg\max_{1\leq j\leq 4} s_d(x,o,u_j),
 \]
-Here \(n=4\). The expert finishes the selected branch. We score its delivery
-using the recorded successor execution from that branch's endpoint. Section~\ref{sec:repeated-chunk-steering} tests a diffusion policy
-that makes a fresh choice every four actions.
+where \(o\) is the post-pickup observation and \(u_j\) is candidate
+\(j\)'s action chunk. Selecting a chunk commits A to that candidate's
+continuation. Only the four proposed chunks and the current and starting
+states are needed to choose. The recorded endpoints are used to grade that choice. The request can
+therefore specialize the executed motion while A retains its original
+mix of clearances.
 
 \emph{Full-rollout supervision.} For each of \(m\) labeled A rollouts we
 ran B and C from separate copies of its terminal state. The two observed
@@ -74,34 +75,8 @@ held-out pool for each request. It gives an attainable ceiling on these
 particular draws. At 1,024 labels, both methods attained that ceiling for
 all eight policies (Table~\ref{tab:steerer-delivery}). For the fair policy,
 the same steerer delivered on \(91.93\%\) of B requests and \(95.31\%\)
-of C requests. The request selects a route while A retains its original proposal law.
-
-\paragraph{Why four short proposals can attain the full-rollout oracle.}
-In every recorded expert test branch, the sign of the first horizontal
-action after pickup identified the side on which red finished. Together
-with blue's starting side, that sign identified exactly which successor
-delivered. A scorer that learns this relationship can rank the proposals
-as accurately as one that sees their endpoints. An expert that deferred the
-same independent direction draw until after the scored chunk could have
-the same \(q(x)\) while giving the steerer no clue to the eventual side.
-
-\Needspace{7\baselineskip}
-Let \(H_n\) be
-the probability that a pool contains both sides, so that
-\(H_n=1-\mathbb E_\rho[q(X)^n+(1-q(X))^n]\). Let \(r_m\) be the
-probability that a steerer trained on \(m\) labels chooses a compatible
-chunk on such a pool, averaged over requests and fits at fixed \(n\).
-A single-side pool serves exactly one of the two requests, however it is
-ranked. For \(H_n>0\), mean delivery \(D_{m,n}\) and the oracle satisfy
-\[
- D_{m,n}=\tfrac12(1-H_n)+H_n r_m,\qquad
- J_n(1,q)=\tfrac12(1-H_n)+H_n .
-\]
-Thus 95\% of the available gain means choosing correctly on 97.5\% of
-mixed-pool requests. The same identity holds for empirical frequencies.
-In the fair test bank 335 of 384 pools contained both sides. The best
-delivery on those draws was \((384+335)/(2\cdot384)=93.62\%\).
-The 90\%-right bank had only 137 mixed pools and a ceiling of \(67.84\%\).
+of C requests. Changing the request was sufficient to choose which route
+to preserve.
 
 \begin{table}[htbp]
   \centering\small
@@ -138,7 +113,8 @@ rollouts} for the fair policy and \textbf{64} for the 90\%-right policy
 (Figure~\ref{fig:steerer-label-curves}). The fair policy thus required
 48 successor executions against 128 and ultimately served more requests.
 At 24 labels the fair policy supplies 12 left demonstrations in expectation,
-while the 90\%-right policy supplies only 2.4. Some policies
+while the 90\%-right policy supplies only 2.4. Theory predicts the difference in the available handoffs. The difference
+in labels needed to exploit them is an empirical result. Some policies
 reached a smaller ceiling even sooner. Both steerers learned the
 claw-dependent policy's \(74.48\%\) ceiling with 16 labels.
 
@@ -190,66 +166,13 @@ threshold with 16. The B specialist supplied only endpoints that admitted B. Its
 accuracy was already perfect at 32 labels, while its balanced accuracy
 remained at chance through 1,024.
 
-The checkerboard classifier crossed 95\% balanced accuracy with 16 labels.
-Different layouts exposed both endpoints during training. Within any one
-layout, however, every proposal parked red on the same side. Even perfect
-recognition could serve only half the requests, as predicted by
-Section~\ref{sec:handoff-objectives}.
-
-\paragraph{What the policy predicts about label requirements.}
-A labeled rollout visits one of four cases \(g\), indexed by blue's
-starting side and red's parking side. Write \(p_g\) for its probability
-under the reset law \(\rho\) and the expert law \(q(x)\). For example,
-\(p_{\mathrm{blue\,left,\,red\,right}}=
-\mathbb E_\rho[\mathbf 1_{\{b<0\}}q(X)]\).
-In \(m\) independent rollouts the chance of missing case \(g\) is
-\((1-p_g)^m\). This is an unequal-probability coupon collector problem
-\citep{flajolet1992}. By inclusion--exclusion,
-\[
- \Pr(\text{all four cases observed by }m)=
- \sum_{S\subseteq\{1,2,3,4\}}(-1)^{|S|}
-       \left(1-\sum_{g\in S}p_g\right)^m .
-\]
-For the fair expert the four masses are \(0.25\) each. For the 90\%-right
-expert two are \(0.45\) and two are \(0.05\). A fresh bank has a 95\%
-chance of covering all four cases at 16 and 72 labels, respectively.
-In the actual 32-label training subsets all eight fair subsets covered all
-four cases, as did six of the eight 90\%-right subsets.
-
-Coverage describes the examples available to the learner. Accuracy also
-depends on which distinctions its inputs reveal and how it generalizes
-across layouts. A learner could exploit mirror symmetry to recognize an
-unseen case, or need many examples within a case to recognize it reliably.
-For example, the 90\%-toward-yellow expert has the same
-four masses as the 90\%-right expert up to permutation. Both classifiers
-needed 96 labels for sustained 95\% balanced accuracy. Yet their
-full-rollout steerers reached 95\% of available gain at 32 and 64 labels,
-respectively. One threshold measures recognition across endpoints and the
-other measures ranking on the policy's own mixed pools.
-
-\subsection{Steering a diffusion policy every four actions}
-\label{sec:repeated-chunk-steering}
-We also evaluated a frozen diffusion policy cloned from a 50/50 expert.
-At each decision, the agent observes the current state, samples \(n\) fresh
-four-action chunks, ranks them for the requested successor, and executes
-the chosen chunk. After four primitive actions it observes the resulting
-state and repeats, stopping early if A terminates. Over \(K\) chunk
-decisions this samples \(nK\) chunks and executes one path through them.
-The oracle in Equation~\eqref{eq:oracle-budget} samples \(n\) complete A
-trajectories independently from the initial layout.
-
-On 192 held-out layouts with two trials per layout and both requests,
-we compared the same trained scorers at two decision schedules, using
-\(n=4\) and 1,024 labeled A attempts. Choosing just once after pickup
-delivered on \(60.81\%\) of requests with either method. Choosing at every
-chunk boundary delivered on \(93.36\%\) with full-rollout supervision
-and \(94.14\%\) with classifier-first supervision. A separate pool of four
-complete trajectories from reset contained a successful delivery for
-\(95.31\%\) of requests. Steering throughout gives the agent opportunities
-both before and after pickup. The comparison measures their combined effect.
-For this diffusion policy, changing an early chunk changes the state and
-the distribution of the next proposals. Its delivery is consequently an
-empirical comparison with whole-rollout availability. The single-branch
-identity above applies to the prescribed experts. Varying clearance with the uniform \(20\%\) and
-Gaussian maps of Table~\ref{tab:clearance-direction} would also test
-selection when failure is common.
+The checkerboard separates recognizing a handoff from having one to select.
+Its classifier crossed 95\% balanced accuracy with 16 labels because
+different layouts supplied both types of endpoint. At any \emph{one}
+layout, all four proposals parked red on the same side. Even a steerer
+that recognized every route could therefore deliver on only \(50\%\) of
+requests. This is the distinction between pooled and within-start variation
+from Section~\ref{sec:handoff-objectives}, now observed with trained selectors
+and executed successors. A further experiment could pair the fair direction policy with the uniform
+20\% and Gaussian clearance maps from Table~\ref{tab:clearance-direction}
+to measure selection when A itself can fail.
