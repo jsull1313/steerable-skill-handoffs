@@ -1,7 +1,7 @@
 """Fit and score exact nearest-direction rebalancing on the recorded atlas banks."""
 
+import argparse
 import os
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -130,8 +130,13 @@ def report():
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
-    mode, index = sys.argv[1:3]
-    if mode == "report":
+    parser = argparse.ArgumentParser(description=__doc__)
+    stages = parser.add_subparsers(dest="mode", required=True)
+    for stage in ("prepare", "train", "eval"):
+        stages.add_parser(stage).add_argument("index", type=int, choices=range(len(EXPERTS)))
+    stages.add_parser("report")
+    args = parser.parse_args()
+    if args.mode == "report":
         report()
     else:
-        {"prepare": prepare, "train": fit, "eval": evaluate_pair}[mode](EXPERTS[int(index)])
+        {"prepare": prepare, "train": fit, "eval": evaluate_pair}[args.mode](EXPERTS[args.index])

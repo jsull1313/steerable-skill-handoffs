@@ -10,6 +10,7 @@ python="${PLUNGER_PYTHON:-$src/.venv/bin/python}"
 i=${SLURM_ARRAY_TASK_ID:-0}
 if [[ -f source.sha256 ]]; then sha256sum --quiet -c source.sha256; fi
 case "$1" in
+    fair-report) exec "$python" -u "$src/studies/atlas_bc/fair.py" report ;;
     fair-*) exec "$python" -u "$src/studies/atlas_bc/fair.py" "${1#fair-}" "$i" ;;
     prepare) exec "$python" -u "$src/studies/atlas_bc/study.py" prepare ;;
     train) exec "$python" -u "$src/studies/atlas_bc/study.py" train "$i" "$2" ;;
