@@ -6,6 +6,3 @@
 *.gif binary
 *.png binary
 *.pdf binary
-
-# Preserve the original result bytes referenced by archived SHA-256 receipts.
-outputs/**/*.csv -text

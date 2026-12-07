@@ -1,9 +1,0 @@
-{
-  "panel_seed": 633025,
-  "noise_seed": 633027,
-  "panel": "128 continuous layouts and their sign-reflections; out-of-range purple draws replaced within the current purple bands",
-  "repeats_per_scene": 64,
-  "steps_per_episode": 200,
-  "checkpoint_selection": "all predeclared budgets",
-  "conditional_metrics": "Exclude scenes with zero successes for entropy and mean scene right."
-}

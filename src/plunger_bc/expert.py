@@ -5,16 +5,22 @@ import numpy as np
 from .environment import UNIT
 
 
-def expert_episode(env, scene, side, rng):
-    """Execute one direction-selectable demonstration from a specified scene."""
+def expert_episode(env, scene, side, rng, *, succeed: bool = True, placement_rng=None):
+    """Attempt a red placement toward side. On failure, leave red overlapping the target."""
     if side not in (-1, 1):
         raise ValueError("side must be -1 or 1")
+    if not isinstance(succeed, (bool, np.bool_)):
+        raise TypeError("succeed must be a boolean")
     obs, _ = env.reset(options={"scene": scene})
     start = env.descriptor()
     state = env.state
     red_half = env.sizes["red"][0] / 2
     near = env.target_width / 2 + red_half + env.red_target_clearance
     far = 0.34
+    if not succeed:
+        # Straddle the requested target edge with at least a quarter of red still over it.
+        near = env.target_width / 2 - red_half / 2
+        far = env.target_width / 2 + red_half / 2
     for name in env.sizes:
         if name == "red":
             continue
@@ -24,13 +30,17 @@ def expert_episode(env, scene, side, rng):
             far = min(far, abs(offset) - red_half - width / 2)
     if near > far + 1e-10:
         raise ValueError("Requested side is unreachable")
-    park = UNIT + side * (near + rng.uniform(0.12, 0.92) * max(0.0, far - near))
+    landing = rng if placement_rng is None else placement_rng
+    park = UNIT + side * (near + landing.uniform(0.12, 0.92) * max(0.0, far - near))
     grip = UNIT + rng.uniform(-0.9, 0.9) * (red_half - env.cup_radius)
     speed = rng.uniform(0.78, 1.0)
     observations, actions = [], []
+    wait_for_deadline = False
     while True:
         s = env.state
-        if s.phase == "idle":
+        if wait_for_deadline:
+            dx, vertical = 0.0, 0.0
+        elif s.phase == "idle":
             picking = s.holding is None
             error = grip - s.plunger_x if picking else park - (s.red_x + red_half)
             dx = np.float32(np.clip(error / env.max_dx, -speed, speed))
@@ -45,8 +55,20 @@ def expert_episode(env, scene, side, rng):
         observations.append(obs)
         actions.append(action)
         obs, _, done, trunc, info = env.step(action)
+        if not succeed and info["event"] == "released":
+            wait_for_deadline = True
         if done or trunc:
-            expected = "right" if side > 0 else "left"
-            if not info["success"] or env.red_clear_side() != expected:
+            if succeed:
+                matched = info["success"] and env.red_clear_side() == (
+                    "right" if side > 0 else "left"
+                )
+            else:
+                matched = (
+                    wait_for_deadline
+                    and info["horizon_reached"]
+                    and env.red_clear_side() == "overlap_or_margin"
+                    and abs(env.state.red_x + red_half - park) <= 1e-8
+                )
+            if not matched:
                 raise RuntimeError(f"{state=} {side=} {park=} {s=} {info=}")
             return np.stack(observations), np.stack(actions), start, obs

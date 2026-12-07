@@ -5,19 +5,20 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from .environment import PlungerEnv, Scene
-from .expert import expert_episode
 from .mirrored import MirroredPlungerEnv, MirroredScene
+from .mirrored_expert import mirrored_expert_episode
 
 
-def make_gif(path, *, mirrored=False):
+def make_gif(path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    scene = MirroredScene(0.59, -0.51) if mirrored else Scene(0.59, -0.51)
-    with MirroredPlungerEnv() if mirrored else PlungerEnv() as env:
+    scene = MirroredScene(0.59, -0.51)
+    with MirroredPlungerEnv() as env:
         recordings = []
         for side in (-1, 1):
-            _, commands, _, _ = expert_episode(env, scene, side, np.random.default_rng(146))
+            _, commands, _, _ = mirrored_expert_episode(
+                env, scene, side, np.random.default_rng(146)
+            )
             env.reset(options={"scene": scene})
             frames = [Image.fromarray(env.render())]
             for action in commands:
@@ -56,9 +57,9 @@ def policy_gif(path, checkpoint):
 
     actor = load_policy(checkpoint)
     selected = {}
-    with torch.no_grad(), PlungerEnv() as env:
+    with torch.no_grad(), MirroredPlungerEnv() as env:
         for seed in range(128):
-            scene = Scene(0.59, -0.51)
+            scene = MirroredScene(0.59, -0.51)
             obs, _ = env.reset(options={"scene": scene})
             start = env.descriptor()
             generator = torch.Generator().manual_seed(seed)

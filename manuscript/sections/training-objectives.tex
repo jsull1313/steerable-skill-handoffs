@@ -1,0 +1,141 @@
+\subsection{What objective should a reusable skill optimize?}
+
+With equally likely B and C requests, always clearing and splitting left and
+right evenly at every start maximizes the probability of completing all \(N\)
+requests at \((1-2^{-n})^N\) and minimizes the mean wait for a compatible
+trajectory at two draws. Minimizing \(\mathbb E[T]\), or maximizing
+\(R_{n,N}\) for \(n\ge2\) and \(N\ge1\), requires \(a(x)=1\) and \(q(x)=1/2\)
+at \(\rho\)-almost every start. With \(n=1\), every direction mix ties under
+perfect clearance. Appendix~\ref{app:binary-optimality} proves both results.
+
+Two other natural objectives are the variance of the right-side indicator among
+successes and the entropy of that indicator. Their population objectives are
+\begin{equation}
+  V=\mathbb E_\rho[q(1-q)],\qquad
+  H=\mathbb E_\rho[-q\log q-(1-q)\log(1-q)],
+  \label{eq:variance-entropy}
+\end{equation}
+where \(q=q(X)\) and \(0\log0=0\). Each integrand has its unique maximum
+at one half. Indeed \(J_2=1/2+V\) when A always clears. Once A can fail,
+these two conditional measures alone give equal credit to policies with
+the same direction mix and very different clearance rates. In each
+criterion we evaluate the quantity \emph{within a start} before taking the
+expectation over \(\rho\).
+
+\paragraph{Several discrete outcomes.}
+Let \(j=1,\ldots,K\) index mutually exclusive successful outcome classes.
+At \(x\), write \(a(x)\) for success, \(f_j(x)\) for the class proportions
+among successes, and \(m_j(x)=K_A(x,G_j)=a(x)f_j(x)\) for the per-attempt
+class masses. When \(a(x)=0\), all \(m_j(x)=0\). Let \(w_j(x)\) be the
+probability of a request specifically for class \(j\), summing to one.
+Independence of the candidate trajectories gives
+\begin{equation}
+\begin{aligned}
+  J_n &=\mathbb E_\rho\!\left[\sum_j w_j(X)
+           \bigl(1-(1-m_j(X))^n\bigr)\right],\\
+  \mathbb E[T] &=\mathbb E_\rho\!\left[\sum_{j:w_j(X)>0}
+                          \frac{w_j(X)}{m_j(X)}\right].
+\end{aligned}
+\label{eq:multiclass-oracle}
+\end{equation}
+At fixed positive \(a(x)\) and uniform requests, concavity of
+\(1-(1-m)^n\) for \(n>1\) and convexity of \(1/m\) both favor
+\(f_j(x)=1/K\). With one draw, \(J_1=\mathbb E_\rho[a(X)]/K\) for every
+mix.
+
+\Needspace{4\baselineskip}
+For example, suppose there are three equally requested routes and A
+always succeeds. A policy with \(f=(1/2,1/2,0)\) serves \(1/3\) of requests
+on one draw and \(\tfrac23(1-2^{-4})=62.5\%\) on four. Its ceiling is
+two thirds. A uniform three-way policy starts at the same \(1/3\), reaches
+\(1-(2/3)^4\simeq80.25\%\) on four, and approaches one.
+
+Entropy also favors uniform proportions. Scalar variance
+depends on how the classes are numbered. Coding three routes as \(-1,0,+1\)
+makes variance largest when half the mass lies on each extreme route,
+even though this makes the middle request impossible.
+
+\paragraph{Matching a target outcome distribution.}
+% The target-weighted log objective in Lucas's Training Steerable Diffusion Policies
+% gives the same distribution-matching term (see manuscript/objectives.md).
+Our preferred objective is the expected \emph{target-to-policy}
+Kullback--Leibler divergence \citep{kullback1951}. It lets us specify
+which outcomes a reusable skill should supply at each start and how often.
+For a desired mix \(w(x)\), the target and achieved laws on the \(K\) classes
+and the failure outcome are
+\[
+ Q_x=(w_1(x),\ldots,w_K(x),0),\qquad
+ P_x=(m_1(x),\ldots,m_K(x),1-a(x)).
+\]
+Writing \(P_x^\pi\) for the law induced by a candidate A policy \(\pi\),
+we choose \(\pi\) to minimize \(\mathcal L_{\rm KL}(\pi)\) over the available
+policy class. For each candidate the loss decomposes as
+\begin{equation}
+\begin{aligned}
+ \mathcal L_{\rm KL}(\pi)
+  &=\mathbb E_\rho[D_{\rm KL}(Q_X\Vert P_X^\pi)]
+   =\mathbb E_\rho\!\left[\sum_{j:w_j(X)>0}
+                  w_j(X)\log\frac{w_j(X)}{m_j(X)}\right]\\
+  &=\mathbb E_\rho\!\left[-\log a(X)+D_{\rm KL}(w(X)\Vert f(X))\right].
+\end{aligned}
+ \label{eq:target-policy-kl}
+\end{equation}
+The last line applies where \(a>0\). Losing any class of positive target
+mass incurs infinite loss at that start, including when all attempts fail.
+Up to a target-dependent constant, minimizing this loss maximizes
+the target-weighted log probability of producing each requested success.
+The term \(-\log a\) explicitly charges for failed attempts, even when the
+relative frequencies of the successes match perfectly.
+
+For the claw with full clearance and equal demand, the per-start KL is
+\(-\tfrac12\log[4q(1-q)]\), minimized at \(q=1/2\). The direction of KL
+matters. If A relinquishes the left route entirely, target-to-policy KL is
+infinite because left is still requested. The reverse divergence is only
+\(\log 2\), the cost it assigns to concentrating all probability on right.
+More generally the target-to-policy loss has
+minimum zero when A succeeds and matches the target mix almost
+everywhere, provided such a policy is feasible. Choosing a target is a
+substantive decision when demand is unequal. For example, with \(90\%\)
+right requests and full clearance, matching demand assigns \(90\%\) to right.
+Minimizing the mean wait \(0.9/p+0.1/(1-p)\) allocates probability in
+proportion to the square roots of the request weights, giving \(75\%\) to
+right. We therefore use KL to specify a desired outcome
+law and \(R_{n,N}=J_n^N\) to evaluate independent requests at a given
+candidate budget.
+
+\Needspace{14\baselineskip}
+\paragraph{Continuous outcomes.}
+Suppose the successor cares about the landing coordinate itself. For an
+atomless landing distribution, a request for one exact coordinate has zero
+hit probability. To score rollouts we must specify what the successor
+accepts. If request \(z\sim\nu_x\) accepts landings in a region \(B_x(z)\),
+and \(F_x\) is the landing law conditional on success, one attempt hits with
+probability \(m_x(z)=a(x)F_x(B_x(z))\), with \(m_x(z)=0\) when \(a(x)=0\).
+The finite-budget score and mean waiting time become
+\begin{equation}
+\begin{aligned}
+  J_n &= \mathbb E_{X\sim\rho}\!\int
+                 [1-(1-m_X(z))^n]\,\nu_X(\mathrm dz),\\
+  \mathbb E[T] &= \mathbb E_{X\sim\rho}\!\int \frac{1}{m_X(z)}\,\nu_X(\mathrm dz).
+\end{aligned}
+\label{eq:continuous-compatibility}
+\end{equation}
+
+Distribution matching also carries over. If \(Q_x\) prescribes a density
+\(r_x(y)\) over successful landings and \(F_x\) has density \(f_x(y)\)
+relative to the same measure \(\lambda\), then
+\begin{equation}
+  \mathcal L_{\rm KL}
+     =\mathbb E_\rho\!\left[-\log a(X)+
+       \int r_X(y)\log\frac{r_X(y)}{f_X(y)}\,\lambda(\mathrm dy)\right].
+  \label{eq:continuous-handoff-kl}
+\end{equation}
+At a given start, the divergence is infinite if the target gives positive
+mass to a region the policy never reaches. This formulation requires an explicit
+target distribution and is invariant under invertible reparameterizations
+of landing position applied to both laws. On a bounded closed interval,
+position variance is maximized by placing half the mass at each end.
+Differential entropy depends on the choice of coordinate. For continuous
+handoffs, a tolerance determines which sampled landings will serve a request,
+while a target density specifies how the skill should distribute its successful
+landings.

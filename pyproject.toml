@@ -18,12 +18,18 @@ dependencies = [
 [project.scripts]
 plunger-bc = "plunger_bc.cli:main"
 
+[project.optional-dependencies]
+successors = [
+    "stable-baselines3==2.9.2",
+]
+
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

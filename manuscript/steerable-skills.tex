@@ -1,0 +1,26 @@
+% From the repository root: tectonic manuscript/steerable-skills.tex --outdir output/pdf
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,needspace,placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\graphicspath{{figures/}}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,pdftitle={Skills as distributions over termination states}]{hyperref}
+\raggedbottom
+
+\begin{document}
+\input{sections/skills-as-options}
+\input{sections/claw-handoffs}
+\input{sections/handoff-objectives}
+\input{sections/clearance-direction}
+\input{sections/learning-to-steer}
+\input{sections/learning-a-steerable-policy}
+\input{sections/generalizing-handoffs}
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/request-budgets}
+\clearpage
+\input{sections/binary-optimality}
+\end{document}

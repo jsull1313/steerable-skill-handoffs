@@ -1,39 +1,74 @@
 # Steerable skill handoffs
 
-A plunger clears a red block off a green target. Both sides earn the same reward. If the next request is to deliver blue, one side leaves a clear path. If the next request is to deliver yellow, the other side does. Can one policy learn to supply either execution **from the same start**?
+[Read the working paper](output/pdf/steerable-skills.pdf) · [LaTeX source](manuscript/steerable-skills.tex) · [Continuous expert distributions](experiments/continuous-designs/successful-experts.pdf)
 
-**[Read the manuscript from the beginning →](manuscript/README.md)**
+Skill A clears the red block from the target. B delivers blue and C delivers yellow. Red's final position determines which route is open. Each reset samples two continuous coordinates, the blue block's position and the claw's position. Yellow mirrors blue. We measure clearance among all attempts, and rightward placement among clearances. Direction is undefined wherever no attempts clear.
 
-![A shared starting state, two successful red clearances and their consequences for the two successors](manuscript/figures/handoffs.png)
+## Run the claw
 
-## Reading the research
-
-| Section | Question |
-| --- | --- |
-| [The tabletop and the sampling argument](manuscript/README.md) | Which actions and handoffs are possible? Why can two policies that go right 50% of the time have radically different steering performance? |
-| [What to optimize](manuscript/objectives.md) | How do finite-budget availability, Lucas’s useful variance, entropy, mean waiting time and target-to-policy KL value the same policy? What changes with three outcomes or continuously many? |
-| [Learning the policy](manuscript/experiments.md) | What did the grid and continuous behavior-cloning studies establish? What can we do if we already have a diffusion policy? |
-| [Experiment results and figure index](experiments/README.md) | Where are the final atlases, per-checkpoint scores, exact counts and method comparisons? |
-| [Reproduction guide](docs/study-reproduction.md) | How do I run the environment, recreate the figures, download the banks and weights, or reconstruct a training run? |
-
-The physical handoffs in the figure are from the **mirrored environment**. The measured learning curves and policy heatmaps come from the **original one-cube benchmark**. Both share the two reset coordinates and the left/right clearance labels. The [geometry audit](manuscript/mirrored-audit.json) records why adding a physical second cube changes some historical trajectories.
-
-## Run the simulator
-
-From the checkout root, with Python 3.12 managed by uv:
+From the repository root, install the locked Python 3.12 environment. The successors extra loads the two frozen delivery policies.
 
 ```sh
-uv sync --locked
-uv run plunger-bc mirrored-starts
-uv run plunger-bc demo --mirrored
-uv run python manuscript/make_figures.py
-uv run plunger-bc verify
+uv sync --locked --extra successors
+uv run --extra successors pytest -q
+uv run plunger-bc demo --output outputs/expert.gif
 ```
 
-The first two demos write screenshots and an animated Task A rollout under `outputs/`. The manuscript script replays all four A→B/C cases and renders the analytical heatmaps and sampling curves. The verifier checks the released grid benchmark against the saved measurements. [Watch two clearances from one reset](figures/environment/mirrored-clearing.gif) · [Environment API](docs/environment.md) · [Download research data](https://github.com/jsull1313/steerable-skill-handoffs/releases/tag/v0.1.0)
+[MirroredPlungerEnv](src/plunger_bc/mirrored.py) implements resets and handoffs. The [expert controller](src/plunger_bc/mirrored_expert.py) accepts a requested side, or samples a full trajectory given a clearance probability and a rightward probability conditional on clearance. A failed demonstration leaves red in the target through the deadline. The [frozen B and C policies](studies/successors/skills) act from the physical state left by A.
 
-## Where the evidence ends
+## Clone an expert and measure its outcome maps
 
-The **original sparse study** is complete for two direction laws and eight masks. On the **revised** seven-mask roster, three masks carry forward by exact demonstration identity and four need new fits. The experiment that targets a locally fair policy with both a biased expert and entire regions missing is open. On **continuous starts**, the uniform-density 50%- and 90%-right baselines and their fitted surfaces are complete. The three paired nonuniform-density designs are specified for follow-up. [Sparse follow-up matrix](experiments/sparse-starts/follow-up.csv) · [Continuous results](studies/continuous_uniform/README.md) · [Paired continuous designs](experiments/continuous-designs)
+This example uses expert 05, whose direction preference varies with claw position. Both fits see the same recorded trajectories. The plain fit samples episodes uniformly. The local fit samples successful demonstrations with weights derived from the area closest to each example of the requested side, separately within each blue-position band. It targets a fair direction at a uniform start. A region with few examples can draw on distant demonstrations, and a band missing either side cannot be balanced this way.
 
-The repository retains the `plunger_bc` Python package and CLI used by the original experiments. The simulator and learning code live in [src](src/plunger_bc), study-specific runners in [studies](studies), and the compact measurement archives in [outputs](outputs). The [release](https://github.com/jsull1313/steerable-skill-handoffs/releases/tag/v0.1.0) hosts the larger downloadable artifacts.
+```sh
+uv run python -m studies.atlas_bc.run collect outputs/ramp.npz --expert 5 --episodes 1000
+uv run python -m studies.atlas_bc.run train outputs/ramp.npz outputs/plain.pt --sampling plain
+uv run python -m studies.atlas_bc.run train outputs/ramp.npz outputs/balanced.pt --sampling local
+uv run python -m studies.atlas_bc.run evaluate outputs/plain.pt outputs/plain --starts 4096
+uv run python -m studies.atlas_bc.run evaluate outputs/balanced.pt outputs/balanced --starts 4096
+```
+
+Use `--clearance 0.2` or `--clearance gaussian` during collection to include physical failures. The plain fit imitates those failures too. For known expert probabilities, `--sampling propensity` weights each observed successful side by the inverse of its joint probability at that layout. This option requires both sides to have support. Each evaluation saves the held-out starting coordinates and terminal outcomes in `outcomes.npz`, the fitted surfaces in `surfaces.npz`, a heatmap in `rollouts-and-surfaces.png`, and denominators and fitting diagnostics in `summary.json`. Evaluations with the same seed share initial layouts and diffusion noise. The [fitter](studies/atlas_bc/surfaces.py) smooths the two fields separately in each feasible band. Its mesh is for estimating and drawing surfaces over continuous resets.
+
+To fit maps to a saved sample without running the policy again, use the command below. The input arrays are `starts` (one blue/claw pair per rollout) and `outcomes` (−1 for failure, 0 for left, 1 for right). Optionally pass `--expert ID` to display the analytic source map.
+
+```sh
+uv run python -m studies.atlas_bc.run fit-maps outputs/plain/outcomes.npz outputs/refit
+```
+
+To see the effect of upsampling on two existing checkpoints trained on the 90/10 collection, evaluate the included pair with identical draws.
+
+```sh
+uv run python -m studies.atlas_bc.run evaluate models/clearance-right90-plain.pt outputs/right90-plain --expert 2
+uv run python -m studies.atlas_bc.run evaluate models/clearance-right90-rebalanced.pt outputs/right90-rebalanced --expert 2
+```
+
+The [atlas study](studies/atlas_bc/README.md) specifies the fifteen expert laws, large-scale BC training, checkpoint schedule, and repeated-rollout evaluation. Its million-layout paired demonstration bank is stored with the cluster run. Set `PLUNGER_PAIRED_BANK` to that bank for the full-scale protocol. The companion [upsampling study](studies/atlas_bc/fair.py) trains width-128 policies from those same selected demonstrations, focuses one quarter of each batch on the first loaded motion, and evaluates both raw and moving-average weights at 200,000 updates. The local commands above collect their own data and use uniform times in both fits to isolate the effect of changing episode weights.
+
+## Reproduce the paper figures
+
+| Paper content | Command from the repository root |
+| --- | --- |
+| Claw rollouts, layouts and fitted clearance/direction surfaces (Figures 1–3) | `uv run --extra successors python -m manuscript.claw_figures` |
+| Fit Figure 3 again from measured rollout counts | `uv run python -m manuscript.refit_clearance` (R with mgcv) |
+| Policy maps and four-candidate availability (Figure 4) | `uv run python -m manuscript.theory_figure` |
+| Crossed clearance and direction maps with handoff scores | `uv run python -m manuscript.clearance_direction_table` |
+| Typeset the paper with its appendices | `tectonic manuscript/steerable-skills.tex --outdir output/pdf` |
+
+The [Skill A checkpoints](models), frozen B/C policies, and [Figure 3 measurements and fitted grids](manuscript/data) are included. Figure 3 uses 256 attempts at each of 512 layouts and a fixed held-out set of 102 layouts. The [LaTeX sections](manuscript/sections) give the assumptions behind the analytic tables.
+
+## Learn a steerer
+
+The [eight-expert study](studies/handoff_steering/expert_suite.py) compares a steerer supervised by full A→B/C rollouts with one trained using an endpoint classifier and additional A-only rollouts. Both rank proposed action chunks before executing them. Prepare the three matched banks once, then fit the desired arms. For the fair expert, arm 0 uses full-rollout labels and arm 1 uses the classifier.
+
+```sh
+for split in train extra test; do
+  uv run --extra successors python -m studies.handoff_steering.expert_suite outputs/steering prepare "$split"
+done
+uv run --extra successors python -m studies.handoff_steering.expert_suite outputs/steering fit 0
+uv run --extra successors python -m studies.handoff_steering.expert_suite outputs/steering fit 1
+```
+
+The three small [recorded banks](experiments/handoff-steering/expert-eight/banks) are included. To reproduce the measured fits directly, copy their NPZ files into `outputs/steering/` and run the two fit commands above.
+
+[Study results](experiments/handoff-steering/expert-eight) include measured B/C delivery, learning curves, and classifier and steerer checkpoint comparisons. Each arm reports actual delivery and the oracle on the same proposals. The [learned-policy comparison](studies/handoff_steering/learned_comparison.py) applies the two supervision methods to a frozen diffusion policy.

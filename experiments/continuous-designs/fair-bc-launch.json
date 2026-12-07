@@ -1,0 +1,23 @@
+{
+  "run_directory": "/oscar/scratch/jsulli41/plunger-bc/atlas-fair-bc-20261207a",
+  "banks_directory": "/oscar/scratch/jsulli41/plunger-bc/atlas-native-bc-20261207a/banks",
+  "jobs": {
+    "weights": "10240279",
+    "fits": "10240280",
+    "paired": "10240281",
+    "report": "10240282"
+  },
+  "source_manifest_sha256": "060bc20442338607e11450d9b602b786bf34ca014d7ae5dfc386643fab034c29",
+  "width": 128,
+  "updates": 200000,
+  "seed": 0,
+  "ema_half_life": 1000,
+  "uniform_layouts": 131072,
+  "repeated_layouts": 512,
+  "repeats_per_layout": 256,
+  "primary": "fair_rms_pp",
+  "unsupported_control": {
+    "expert_id": 4,
+    "feasible_request_mass": 0.5
+  }
+}

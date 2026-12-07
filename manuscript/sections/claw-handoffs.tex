@@ -1,0 +1,149 @@
+\section{A claw with two possible handoffs}
+\label{sec:claw}
+
+\subsection{One clearing skill and two delivery skills}
+
+A suction claw travels along a horizontal rail above a tabletop. A tall red
+block sits on a green target at the center. Two smaller cubes, blue and
+yellow, stand on opposite sides. At each decision the controller chooses a
+horizontal displacement and a suction command. The claw can move left or
+right, pick up the block beneath it, carry a held block along the rail, and
+release it. Pickup and release each trigger a downward stroke followed by a
+return to a fixed carrying height. A pickup requires the entire suction cup
+to fit on the block. Carried blocks collide with objects in their path.
+
+\emph{Skill A} clears the red block from the target. It succeeds when red
+has been released entirely to either side and the claw has finished rising.
+Both sides earn the same unit reward. A receives no information about which
+cube will be needed next.
+
+\begin{samepage}
+\emph{Skill B} moves the blue cube onto the target. In the layout of
+Figure~\ref{fig:claw-rollouts}, this is the cube on the left.
+\emph{Skill C} moves the yellow cube, on the right, onto the same target.
+The skills keep their color assignments in reflected layouts. Each successor
+can pick up only its designated cube. It inherits the claw and all three
+blocks where A left them and succeeds when it releases its cube wholly
+inside the target and finishes rising. Each skill has 200 decisions.
+\par\end{samepage}
+
+% The native frames use the frozen ramp A (seeds 0 and 2) and the released B/C weights.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{claw-rollouts.pdf}
+  \caption{Two executions of the same stochastic A policy from one reset.
+  The top row follows the pickup and carry of the first execution. In each
+  lower row, B and C run independently from copies of the A endpoint at
+  left. Delivered frames show the state after release and retraction. Blocked
+  frames show the first obstructed carry. Both blocked runs subsequently
+  reached the 200-decision limit.}
+  \label{fig:claw-rollouts}
+\end{figure}
+
+In the first execution, A leaves red between blue and the target. B can
+grasp blue, but the cube meets red before reaching the target. C can carry
+yellow to the target from the other side. In the second execution, A parks
+red on the right. Now B delivers blue and C encounters the obstruction.
+Changing only A's sampling seed reversed which delivery succeeded.
+
+\subsection{Reducing the termination state to a side}
+
+Let \(G_L\) and \(G_R\) be the successful endpoints where red is wholly
+left and wholly right of the target, respectively. The exact landing
+position and final claw position still vary within either set. Why keep
+only the side? During A the small cubes stay fixed, and the claw cannot
+lift red over either one. On the side where red lands, it therefore lies
+between the target and the small cube. During a delivery the bottom of a
+fully raised cube is \(0.20\) table units above the tabletop, below the
+\(0.25\)-unit top of red. B and C cannot move red out of the way.
+Given the layout, the side of a successful clearance thus determines which
+cube has an open route. A particular delivery controller must still grasp,
+transport, and release that cube.
+
+We record the outcome of an A attempt by a label \(J\in\{L,R,F\}\), with
+\(F\) denoting a failed clearance. Applying this labeling to the kernel
+of Section~\ref{sec:skills-as-options} gives
+\begin{equation}
+  \bigl(\mathbb P_x^A(J=L),\,\mathbb P_x^A(J=R),\,\mathbb P_x^A(J=F)\bigr)
+  =\bigl(K_A(x,G_L),\,K_A(x,G_R),\,1-K_A(x,G_L\cup G_R)\bigr).
+  \label{eq:claw-classes}
+\end{equation}
+Only the two successful classes pass a physical state to B or C. Their
+interpretation depends on where blue starts. With blue on the left, \(R\)
+opens B's route and \(L\) opens C's. With blue on the right, the assignments
+reverse.
+
+\subsection{Representing starting scenes and policies}
+
+Two horizontal coordinates specify every reset in this environment.
+Write \(b\) for the initial center of blue and \(c\) for the initial center
+of the claw, measured on a table with walls at \(-1\) and \(+1\). Yellow
+starts at \(-b\), red at zero, and the empty claw starts raised. Thus the
+continuous family of initial states is indexed by
+\begin{equation}
+  x=(b,c)\in
+  \bigl([-0.95,-0.32]\cup[0.32,0.95]\bigr)\times[-0.93,0.93].
+  \label{eq:claw-domain}
+\end{equation}
+Moving vertically in Figure~\ref{fig:claw-starts} changes the claw's
+horizontal location while keeping the blocks fixed. Reflecting \(b\) changes
+which color starts on the left while keeping the claw fixed.
+
+% Rebuilt with python -m manuscript.claw_figures from the repository root.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{claw-start-space.pdf}
+  \caption{Three simulator resets and their coordinates. Each line joins a
+  screenshot to its point in the continuous start space. The two points at
+  \(b=-0.60\) differ only in claw position. The two at \(c=+0.45\) exchange
+  the blue and yellow positions. The shaded band contains no reset states.}
+  \label{fig:claw-starts}
+\end{figure}
+
+Fix an A policy and execute it repeatedly at each \(x\). Two scalar
+functions summarize its clearance outcomes across this plane,
+\begin{equation}
+  a(x)=\mathbb P_x^A(J\ne F),\qquad
+  q(x)=\mathbb P_x^A(J=R\mid J\ne F)
+       =\frac{K_A(x,G_R)}{a(x)}\quad\text{for }a(x)>0 .
+  \label{eq:claw-surfaces}
+\end{equation}
+Together the two surfaces describe the termination kernel induced by the
+policy and dynamics after grouping endpoints into left, right, and failure.
+Each layout maps to a point in the probability simplex \(\Delta^2\), the
+triangle whose vertices represent the three certain outcomes. Its coordinates
+are the probabilities \(\bigl(a(x)(1-q(x)),\,a(x)q(x),\,1-a(x)\bigr)\).
+At \(a(x)=0\) the point is the failure vertex \((0,0,1)\) and \(q(x)\) is
+undefined. Different action policies can induce the same kernel on these
+three outcomes. The reset distribution \(\rho\) enters when averaging over layouts.
+
+% Fit and split: manuscript/data/start-surface-grids.npz.
+% Counts: manuscript/data/clearance-rollouts.npz.
+Figure~\ref{fig:claw-surfaces} shows a diffusion policy cloned from
+demonstrations in which clearance direction varied with initial claw
+position. We used 256 unsteered attempts at each of 512 continuous starts.
+We fitted two binomial smoothing models separately on each blue-position
+band, using 410 layouts across the bands and reserving 102 for evaluation.
+The direction fit uses right clearances out of successful attempts. The
+success fit uses clearances out of all attempts. The smooth surfaces
+estimate these probabilities between sampled starting states.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{claw-policy-surfaces.pdf}
+  \caption{Two fitted probability surfaces for the A policy in
+  Figure~\ref{fig:claw-rollouts}. At left, blue denotes predominantly left
+  clearances, off-white an even split, and red predominantly right clearances.
+  At right, the success scale spans 99--100\%. Circles mark the three resets
+  in Figure~\ref{fig:claw-starts}. Gray marks the excluded band in both panels.}
+  \label{fig:claw-surfaces}
+\end{figure}
+\FloatBarrier
+
+Hold blue at \(-0.60\) and move the claw from \(-0.45\) to \(+0.45\).
+The fitted rightward share rises from about \(11\%\) to \(89\%\), while
+the estimated clearance rate exceeds \(99.9\%\) at both points. With blue
+on the left, those rightward clearances open B's route. Now fix the claw
+at \(+0.45\) and reflect blue to \(+0.60\). About \(89\%\) of clearances
+still finish on the right, but this time they open C's route to deliver
+yellow.

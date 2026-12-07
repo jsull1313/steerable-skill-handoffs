@@ -7,15 +7,38 @@ from .policy import DiffusionPolicy
 
 
 def fit_checkpoints(
-    data, ids, updates, *, hidden=128, denoising_seed=None, resume=None, save_state=None
+    data,
+    ids,
+    updates,
+    *,
+    hidden=128,
+    denoising_seed=None,
+    resume=None,
+    save_state=None,
+    episode_weights=None,
 ):
     """Yield the live diffusion policy at each requested optimizer step."""
+    if episode_weights is not None:
+        episode_weights = np.asarray(episode_weights, dtype=float)
+        if (
+            episode_weights.shape != (len(ids),)
+            or not np.isfinite(episode_weights).all()
+            or np.any(episode_weights < 0)
+            or episode_weights.sum() <= 0
+        ):
+            raise ValueError("Expected a nonnegative sampling weight for each selected episode")
+        episode_weights = episode_weights / episode_weights.sum()
     milestones = set(updates)
     if not milestones or min(milestones) < 1:
         raise ValueError("Training checkpoints must have positive step numbers")
     torch.manual_seed(633023)
     rng = np.random.default_rng(633024)
-    model = DiffusionPolicy(condition=False, hidden=hidden)
+    model = DiffusionPolicy(
+        condition=False,
+        hidden=hidden,
+        obs_dim=data["obs"].shape[1],
+        start_dim=data["episode_start"].shape[1],
+    )
     opt = torch.optim.Adam(model.parameters(), lr=0.0003)
     start_step = 0
     if denoising_seed is not None:
@@ -31,7 +54,7 @@ def fit_checkpoints(
     ends = np.r_[0, data["duration"].cumsum()]
     obs, starts, actions = (torch.from_numpy(data[k]) for k in ("obs", "episode_start", "actions"))
     for step in range(start_step + 1, max(milestones) + 1):
-        ep = rng.choice(ids, size=256)
+        ep = rng.choice(ids, size=256, p=episode_weights)
         anchors = rng.integers(ends[ep], ends[ep + 1])
         rows = anchors[:, None] + np.arange(model.chunk)
         mask = rows < ends[ep + 1, None]

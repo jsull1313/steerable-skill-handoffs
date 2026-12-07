@@ -1,0 +1,44 @@
+\section{Learning a policy that is easier to steer}
+\label{sec:learning-a-steerable-policy}
+
+We now turn to the policy that supplies the steerer with proposals. In the
+claw, the target at every layout is equal mass on the two successful sides
+and zero mass on failure. We will measure both the unsteered outcome maps
+and delivery with a steerer trained under the protocol of Section~\ref{sec:learning-to-steer}.
+
+% The longer objective comparison, including the direction of KL and its
+% clearance/mix decomposition, is drafted in sections/training-objectives.tex.
+\subsection{Learning a policy from scratch}
+
+\subsubsection{Labeled expert trajectories}
+Start with demonstrations whose terminal outcomes are labeled left, right,
+or failure. We will compare ordinary behavior cloning with training that
+uses the labels to balance successful left and right demonstrations within
+similar starts. A globally balanced bank can still be locally biased, as
+Figure~\ref{fig:theory-policy-maps} illustrates. We will vary the number
+of demonstrations, measure both \(a(x)\) and \(q(x)\) on fresh layouts,
+and test whether better local coverage translates into better B and C
+delivery at a fixed proposal budget.
+
+\subsubsection{Unlabeled expert trajectories}
+Use the same demonstrations with the outcome tags withheld. What information
+in a trajectory identifies which handoff it makes available? We will compare
+ordinary cloning with an approach that groups demonstrations by their
+observed endpoints and uses those groups to balance training. Any successor
+executions used to interpret a group will be counted separately. Held-out
+outcome labels will let us check whether the groups separate left, right,
+and failure. The final comparison will use the same start layouts and
+delivery tests as the labeled experiment.
+
+\subsection{Adapting a pre-existing policy}
+First measure where the checkpoint fails to clear or rarely clears to one
+side. For the binary target and
+\(a(x)>0\), the target-to-policy KL loss at a start is
+\[
+ -\log a(x) + D_{\mathrm{KL}}\!\left((1/2,1/2)\,\Vert\,(1-q(x),q(x))\right).
+\]
+We will test whether fine-tuning on additional rollouts improves a rare
+handoff while preserving clearance and routes the checkpoint already serves.
+Before-and-after maps will show where \(a\) and \(q\) change. Comparing
+B and C delivery with and without steering will show whether those changes
+help execution.

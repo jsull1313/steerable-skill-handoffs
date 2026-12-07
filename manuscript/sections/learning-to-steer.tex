@@ -1,0 +1,56 @@
+\section{Learning to steer a fixed skill}
+\label{sec:learning-to-steer}
+
+The oracle in Section~\ref{sec:handoff-objectives} sees how every candidate
+ends. Our first experiment will give the steerer only a request, the current
+scene and candidate actions. Can it choose a motion that leaves the requested
+cube accessible before any candidate has been executed?
+
+\subsection{An expert with a prescribed outcome distribution}
+At layout \(x\), a stochastic expert will draw one branch per ordinary
+rollout with probabilities \(a(x)(1-q(x))\), \(a(x)q(x)\), and \(1-a(x)\)
+for left, right, and failure. This lets us set the outcome law directly
+before evaluating learned motor policies in Section~\ref{sec:learning-a-steerable-policy}.
+The two clearing branches will use the same expert controller with
+different destinations. A failure branch can return
+red to the target and leave it there through the deadline. We will record
+the physical outcome and check the realized maps against the prescribed
+ones. The branch identity and the expert's random draw will be hidden from
+the steerer.
+
+We will start with five cells of Table~\ref{tab:clearance-direction}.
+At full clearance, fair, 90/10, and smooth directions compare balanced,
+rare, and state-dependent handoffs. With fair directions, uniform \(20\%\)
+and Gaussian clearance isolate the effect of concentrating failures at
+particular starts. All five will use the same uniform distribution of
+layouts, the same B and C controllers, and equally likely requests.
+
+\subsection{Learning a steerer from full rollouts}
+Training labels will come from executing A to termination and running B
+and C from separate copies of each successful endpoint. A failed clearance
+gives both requests a zero. Where the expert branches first propose
+different motions from the same state, a network will learn to score an
+action chunk for each request using its observed delivery outcome. At
+inference it will rank fresh chunks there. The executor will retain the
+chosen proposal's branch for the rest of A. The steerer will see neither
+its endpoint nor the outcomes of the other candidates.
+
+On held-out layouts we will compare unsteered execution, learned selection,
+and an oracle scoring the same proposals. We will plot actual B and C
+delivery rates against proposals per decision and show a rollout where the
+choice changes the handoff. A separate whole-trajectory oracle curve will
+connect back to \(J_n\), whose budget counts complete A rollouts.
+
+\subsection{Learning a classifier and a steerer}
+How many downstream executions can we save? We will train an endpoint
+classifier on a subset of the B and C deliveries. Its two outputs estimate
+each successor's chance of delivery from a successful A endpoint. The
+classifier will score additional A-only rollouts, with zero assigned to
+failed clearances. Those scores will supervise the same action-chunk
+steerer. Only the steerer is needed during execution.
+
+We will compare both methods at matched numbers of B and C executions
+and report the extra A-only rollouts. Learning curves across the five maps
+will show how delivery changes with the label budget. We will also check
+classifier predictions on rare endpoints and report clearance separately
+from delivery, so a missed grasp and a poor choice of side remain distinguishable.

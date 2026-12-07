@@ -17,6 +17,12 @@ class MirroredScene:
     def __post_init__(self):
         Scene(self.blue, self.plunger)  # Both versions use the same feasible bands.
 
+    @classmethod
+    def sample_uniform(cls, rng: np.random.Generator):
+        """Draw blue uniformly across its two bands and the plunger independently."""
+        blue = rng.choice((-1, 1)) * rng.uniform(0.32, 0.95)
+        return cls(float(blue), float(rng.uniform(-0.93, 0.93)))
+
     @property
     def yellow(self):
         return -self.blue

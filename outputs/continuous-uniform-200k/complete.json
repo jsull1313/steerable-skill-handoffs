@@ -1,8 +1,0 @@
-{
-  "fits": 24,
-  "checkpoints": 192,
-  "trials": 12582912,
-  "transitions": 517885205,
-  "scores_sha256": "8cc83beb6837069100421a0ffe4f6c73d816ffcd1e0c463b1ef352fea8659086",
-  "outcomes_sha256": "0b907128476e30c3a725671c17418e6e97660c5450f02d6dcbacc4531d0c01c1"
-}

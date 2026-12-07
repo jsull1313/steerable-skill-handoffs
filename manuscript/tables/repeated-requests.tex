@@ -1,0 +1,38 @@
+% From the repository root: tectonic manuscript/tables/repeated-requests.tex --outdir output/pdf
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs}
+\pagestyle{empty}
+\begin{document}
+
+\section*{Eight candidate trajectories per request}
+Each round begins at a fresh, uniformly sampled claw layout. Independently
+request B or C by a fair coin, then sample eight independent trajectories of
+A from that layout. A always clears, and an oracle selects a compatible
+trajectory if there is one. An open route guarantees delivery. Repeat the
+whole round \(N\) times, with a fresh request and fresh candidates each time.
+
+Let \(p\) be the probability of clearing right at every start. Half the
+requests require a left clearance and half require a right clearance.
+The one-round and full-run success probabilities are
+\[
+  s_8(p)=1-\tfrac12\bigl[p^8+(1-p)^8\bigr],
+  \qquad
+  \Pr(\text{all \(N\) requests completed})=s_8(p)^N .
+\]
+
+\begin{center}
+{\large\bfseries Probability of completing every request (\%)}\par
+\medskip
+\renewcommand{\arraystretch}{1.24}
+\input{eight-candidates}
+\end{center}
+
+For example, eight requests use 64 candidate trajectories in total. The
+50/50 policy completes all eight requests with probability
+\((255/256)^8\approx96.92\%\). The always-right policy opens one route per
+layout and must get a matching request eight times in a row, an event of
+probability \((1/2)^8\approx0.39\%\). A B specialist has the same streak
+probability, since it succeeds exactly when every request is B.
+
+\end{document}

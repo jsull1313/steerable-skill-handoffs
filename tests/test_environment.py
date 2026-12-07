@@ -1,12 +1,8 @@
-from pathlib import Path
-
 import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
 
 from plunger_bc import PlungerEnv, Scene
-from plunger_bc.datasets import demo_rng
-from plunger_bc.environment import PLUNGER, PURPLE
 from plunger_bc.expert import expert_episode
 
 
@@ -21,21 +17,6 @@ def test_both_outcomes_at_edges(purple, plunger, side):
     with PlungerEnv() as env:
         expert_episode(env, Scene(purple, plunger), side, np.random.default_rng(72))
         assert env.success() and env.red_clear_side() == ("left" if side < 0 else "right")
-
-
-def test_archived_episode_matches_all_features_actions_and_terminal_state():
-    row, col, rep = 29, 31, 11
-    with (
-        np.load(Path(__file__).parent / "fixtures/right-wall-episode.npz") as archived,
-        PlungerEnv() as env,
-    ):
-        results = expert_episode(
-            env, Scene(PURPLE[row], PLUNGER[col]), 1, demo_rng(row, col, 1, rep)
-        )
-        for expected, actual in zip(
-            ("obs", "actions", "descriptor", "final"), results, strict=True
-        ):
-            np.testing.assert_array_equal(archived[expected], actual)
 
 
 def test_cup_coverage_and_flush_landing():

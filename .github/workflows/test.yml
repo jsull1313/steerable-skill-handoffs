@@ -1,4 +1,4 @@
-name: Verify benchmark
+name: Verify tabletop and learning code
 on:
   push:
   pull_request:
@@ -13,7 +13,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           version: "0.13.1"
-      - run: uv sync --locked
-      - run: uv run --locked ruff check src tests
-      - run: uv run --locked ruff format --check src tests
-      - run: uv run --locked pytest -q
+      - run: uv sync --locked --extra successors
+      - run: uv run --locked --extra successors ruff check src studies manuscript tests
+      - run: uv run --locked --extra successors ruff format --check src studies manuscript tests
+      - run: uv run --locked --extra successors pytest -q

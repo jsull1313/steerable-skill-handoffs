@@ -1,8 +1,0 @@
-{
-  "scenes": 868,
-  "repeats": 32,
-  "noise_seed": 842913,
-  "positions": "All within-band cell centers. Each coordinate is halfway between adjacent training positions.",
-  "controls": "Equal weight per cell, then one quarter per corner, using the 32 saved on-grid rollouts for each corner. Separate midpoint noise.",
-  "intervals": "95% normal Monte Carlo intervals for midpoint minus corner. Fixed scenes and weights; delta method for the ratio."
-}

@@ -5,9 +5,6 @@ from dataclasses import dataclass
 import gymnasium as gym
 import numpy as np
 
-PURPLE_BAND = np.arange(320, 951, 45)
-PURPLE = np.r_[-PURPLE_BAND[::-1], PURPLE_BAND] / 1000
-PLUNGER = np.arange(-930, 931, 60) / 1000
 UNIT = 0.8  # Half-table width in simulator coordinates.
 
 
@@ -17,6 +14,12 @@ class Scene:
 
     purple: float
     plunger: float
+
+    @classmethod
+    def sample_uniform(cls, rng):
+        return cls(
+            float(rng.choice((-1, 1)) * rng.uniform(0.32, 0.95)), float(rng.uniform(-0.93, 0.93))
+        )
 
     def __post_init__(self):
         if not 0.32 <= abs(self.purple) <= 0.95 or not -0.93 <= self.plunger <= 0.93:
@@ -76,7 +79,7 @@ class PlungerEnv(gym.Env):
             raise ValueError("Supported reset option: scene")
         scene = (options or {}).get("scene")
         if scene is None:
-            scene = self.scene_type(self.np_random.choice(PURPLE), self.np_random.choice(PLUNGER))
+            scene = self.scene_type.sample_uniform(self.np_random)
         if not isinstance(scene, self.scene_type):
             raise TypeError(f"Expected a {self.scene_type.__name__}")
         self.state = self._initial_state(scene)

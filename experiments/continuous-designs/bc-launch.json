@@ -1,0 +1,170 @@
+{
+  "run_directory": "/oscar/scratch/jsulli41/plunger-bc/atlas-native-bc-20261207a",
+  "jobs": {
+    "banks": "10239976",
+    "train32": "10239977",
+    "eval32": "10239978",
+    "train1152": "10239979",
+    "eval1152": "10239980"
+  },
+  "partition": "batch",
+  "backend": "PyTorch CPU",
+  "source_manifest_sha256": "307d951b225140805bbfb0b78338ef873dce3621e87623cce1bb90e98305afc6",
+  "expert_ids": [
+    1,
+    2,
+    17,
+    3,
+    4,
+    5,
+    13,
+    10,
+    11,
+    12,
+    16,
+    18,
+    19,
+    20,
+    21
+  ],
+  "episodes_per_bank": 1000000,
+  "training_seeds_per_width": 1,
+  "saved_updates": {
+    "32": [
+      1000,
+      10000,
+      50000
+    ],
+    "1152": [
+      1000,
+      10000,
+      50000,
+      250000,
+      500000,
+      1000000
+    ]
+  },
+  "automatic_evaluation_updates": {
+    "32": 50000,
+    "1152": 1000000
+  },
+  "surface": {
+    "uniform_starts": 131072,
+    "rollouts_per_start": 1
+  },
+  "repeated": {
+    "uniform_starts": 512,
+    "rollouts_per_start": 256
+  },
+  "verified_banks": {
+    "master": "0aeceb2d208a565469fc00a6bf02a6b9bdf1c72dceda8424cc1ee00b4be8f371",
+    "experts": {
+      "1": {
+        "name": "Fair expert",
+        "episodes": 1000000,
+        "right": 499929,
+        "expected_right": 500000.0,
+        "sha256": "d81fd137154ad3a574bb8e307811203c3112c5d832f192d673501e286531b315"
+      },
+      "2": {
+        "name": "90% right",
+        "episodes": 1000000,
+        "right": 899340,
+        "expected_right": 900000.0000000001,
+        "sha256": "3c047a6c0a5cd1f6077d309a5b45b4c658f5cba1475029c12f70661fc0fe0f99"
+      },
+      "17": {
+        "name": "99% right",
+        "episodes": 1000000,
+        "right": 990067,
+        "expected_right": 990000.0000000001,
+        "sha256": "2982a0981ed08d9459de1cf69a38a4e26f499009b9954f0e0a8338856c89873b"
+      },
+      "3": {
+        "name": "90% B-compatible",
+        "episodes": 1000000,
+        "right": 500454,
+        "expected_right": 500102.4,
+        "sha256": "387492e246e5ffb635f082ff235c5c7d2d10562965b199f20ae49d56ac3cf102"
+      },
+      "4": {
+        "name": "B specialist",
+        "episodes": 1000000,
+        "right": 500128,
+        "expected_right": 500128.0,
+        "sha256": "c96e164fd891dfd0974904b785b6adde3539f1bea1e10f6ae7d4fe1d1c0f897d"
+      },
+      "5": {
+        "name": "Claw ramp",
+        "episodes": 1000000,
+        "right": 499930,
+        "expected_right": 500039.7687251738,
+        "sha256": "13360175124552b7c78532d7fdc5070b2327b557eecbec33e99e8b799b4b52b0"
+      },
+      "13": {
+        "name": "One diagonal wave",
+        "episodes": 1000000,
+        "right": 499860,
+        "expected_right": 500414.4872787937,
+        "sha256": "60c368624699a4633b5cfd312584b14cf4d0bc2c563de18fe48a52b559ad9607"
+      },
+      "10": {
+        "name": "Right-only pocket",
+        "episodes": 1000000,
+        "right": 562812,
+        "expected_right": 562693.5,
+        "sha256": "98fd0caf10e1bc96ef67660d4547d315ae7d3374e95e733c714af426b07bde2a"
+      },
+      "11": {
+        "name": "Fragmented pockets",
+        "episodes": 1000000,
+        "right": 562634,
+        "expected_right": 562704.0,
+        "sha256": "f362da578e5d9274f3c0252159e9ac595aec03516f046a1ead2562aefb8cc217"
+      },
+      "12": {
+        "name": "Opposed pockets",
+        "episodes": 1000000,
+        "right": 500188,
+        "expected_right": 500166.0,
+        "sha256": "bdaaa66c4010e3d1f14e60be20689320e3ad99b9493fefff95f14bd31b732c82"
+      },
+      "16": {
+        "name": "Fine checkerboard",
+        "episodes": 1000000,
+        "right": 500638,
+        "expected_right": 500638.0,
+        "sha256": "01a0d7042885b800dbd5780735b5da574d1b691ec0aa74afcd9255f35f6327a3"
+      },
+      "18": {
+        "name": "Fine speckles A",
+        "episodes": 1000000,
+        "right": 499211,
+        "expected_right": 500069.5079361881,
+        "sha256": "39ac4fd5bb851c8fd66af5ef50727af265079cc0b9103a3b74b8cf868d41f138"
+      },
+      "19": {
+        "name": "Small patches B",
+        "episodes": 1000000,
+        "right": 500706,
+        "expected_right": 500449.6767811638,
+        "sha256": "0de4d667c7b89e3b742e00638790176b117df61f530425e6f32f4179d547a040"
+      },
+      "20": {
+        "name": "Medium hills B",
+        "episodes": 1000000,
+        "right": 500621,
+        "expected_right": 500534.3984889871,
+        "sha256": "db97b19882b3a1297a0cd79e72cf00809043e824f39f6ab6d587088c6a8a04b4"
+      },
+      "21": {
+        "name": "Broad hills B",
+        "episodes": 1000000,
+        "right": 498922,
+        "expected_right": 499426.2131458614,
+        "sha256": "1ec91eca9ad342de7ad50f87bc5ffa0a383ea23bc2a17bc29812004a1900ce9d"
+      }
+    },
+    "distinct_training_starts": 1000000
+  }
+}

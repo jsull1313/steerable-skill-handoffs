@@ -2,8 +2,14 @@ import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
 
-from plunger_bc import MirroredPlungerEnv, MirroredScene, PlungerEnv, Scene
-from plunger_bc.expert import expert_episode
+from plunger_bc import (
+    MirroredPlungerEnv,
+    MirroredScene,
+    PlungerEnv,
+    Scene,
+    mirrored_expert_episode,
+    sample_mirrored_expert_episode,
+)
 
 
 def move_to(env, x):
@@ -64,9 +70,10 @@ def test_carried_red_cannot_cross_either_cube(direction):
 def test_actual_handoff(blue, task, cube, clear_route):
     scene = MirroredScene(blue, 0.63)
     cube_side = np.sign(scene.blue if cube == "blue" else scene.yellow)
-    park_side = -cube_side if clear_route else cube_side
     with MirroredPlungerEnv() as env:
-        expert_episode(env, scene, park_side, np.random.default_rng(7))
+        mirrored_expert_episode(
+            env, scene, task if clear_route else cube_side, np.random.default_rng(7)
+        )
         physical = env.raw_observation()[:-2]
         obs, info = env.begin_handoff(task)
         np.testing.assert_array_equal(env.raw_observation()[:-2], physical)
@@ -84,3 +91,77 @@ def test_actual_handoff(blue, task, cube, clear_route):
         obs, info = env.reset(options={"scene": scene})
         assert info["task"] == "A" and not info["success"]
         np.testing.assert_array_equal(obs[-2:], [0, 0])
+
+
+@pytest.mark.parametrize("side", ["left", "right"])
+@pytest.mark.parametrize("succeed", [True, False])
+def test_mirrored_demonstration_replay_and_variation(side, succeed):
+    scene = MirroredScene.sample_uniform(np.random.default_rng(42))
+    with MirroredPlungerEnv() as env:
+
+        def demonstrate(seed):
+            return mirrored_expert_episode(
+                env, scene, side, np.random.default_rng(seed), succeed=succeed
+            )
+
+        obs, actions, start, final = demonstrate(91)
+        expected_side = side if succeed else "overlap_or_margin"
+        assert env.red_clear_side() == expected_side
+        first_landing = env.state.red_x
+        assert obs.shape == (len(actions), 33) and start.shape == (30,)
+        np.testing.assert_array_equal(obs[:, -2:], 0)
+
+        current, _ = env.reset(options={"scene": scene})
+        np.testing.assert_array_equal(start, env.descriptor())
+        events = []
+        for step, (before, action) in enumerate(zip(obs, actions, strict=True), start=1):
+            np.testing.assert_array_equal(before, current)
+            current, reward, done, trunc, info = env.step(action)
+            assert (done or trunc) == (step == len(actions))
+            assert reward == int(succeed and step == len(actions))
+            events.append(info["event"])
+        np.testing.assert_array_equal(current, final)
+        assert info["success"] == succeed and env.red_clear_side() == expected_side
+        assert events.index("picked_up") < events.index("released")
+        if not succeed:
+            assert len(actions) == env.max_steps and info["horizon_reached"]
+            edge = env.target[int(side == "right")]
+            red_x, _, red_w, _ = env.box("red")
+            assert red_x < edge < red_x + red_w
+            assert env.state.holding is None
+            with pytest.raises(RuntimeError, match="successful Task A"):
+                env.begin_handoff("B")
+
+        np.testing.assert_array_equal(demonstrate(91)[1], actions)
+        demonstrate(92)
+        assert env.red_clear_side() == expected_side and env.state.red_x != first_landing
+
+
+@pytest.mark.parametrize("succeed", [False, True])
+@pytest.mark.parametrize("right", [False, True])
+def test_prescribed_expert_distribution_at_probability_limits(succeed, right):
+    scene = MirroredScene(-0.32, 0.93)
+    with MirroredPlungerEnv() as env:
+        sample_mirrored_expert_episode(
+            env,
+            scene,
+            np.random.default_rng(99),
+            p_clear=float(succeed),
+            p_right_given_clear=float(right if succeed else not right),
+            p_right_given_failure=float(right if not succeed else not right),
+        )
+        assert env.success() == succeed
+        assert (center(env, "red") > sum(env.target) / 2) == right
+
+
+@pytest.mark.parametrize("value", [-0.1, 1.1, np.nan])
+def test_invalid_expert_probabilities(value):
+    with MirroredPlungerEnv() as env, pytest.raises(ValueError, match="probabilities"):
+        sample_mirrored_expert_episode(
+            env,
+            MirroredScene(0.32, -0.93),
+            np.random.default_rng(11),
+            p_clear=1.0,
+            p_right_given_clear=0.5,
+            p_right_given_failure=value,
+        )
