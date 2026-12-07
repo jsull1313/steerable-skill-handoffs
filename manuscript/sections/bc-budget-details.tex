@@ -1,23 +1,18 @@
 \section{Cloning error by expert and demonstration budget}
 \label{app:bc-budgets}
+\begingroup\small
 
-Each column of Table~\ref{tab:bc-expert-errors} uses a prefix of the
-same million layouts and each expert's original direction draw at those
-layouts. The episode weights are the areas of the nearest-demonstration
-(Voronoi) cells within each band and direction, after rescaling both
-coordinates to a unit square. Each represented group receives one quarter
-of the mass for the fourteen experts. The B specialist's two available
-groups each receive half. We evaluated raw weights and EMA weights with a
-1,000-update half-life using shared layouts and rollout noise.
-The four-candidate availability reported in Section~\ref{sec:labeled-bc}
-is the mean, over layouts and requests, of the fraction of four-rollout
-subsets containing at least one compatible clearance.
+Banks are nested prefixes of the same layouts and expert draws. Within
+each band--side pair, episode weights follow Voronoi cell area in
+unit-square coordinates. Each pair receives equal mass, one quarter for
+the fourteen experts and one half for the B specialist. All checkpoints
+share evaluation layouts and noise. The EMA half-life is 1,000 updates.
 
 \begin{table}[htbp]
   \centering\small
-  \caption{EMA direction error from 50/50, in percentage points. The
-  fourteen experts above the rule supplied both directions in each blue
-  band. The last row gives the control trained on its available routes.}
+  \caption{EMA direction error from 50/50 (pp) by training expert. The
+  final two rows compare all 15 clones under \(J_4\) and mean reciprocal
+  waiting time, using unrounded scores.}
   \label{tab:bc-expert-errors}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
     \toprule
@@ -26,10 +21,18 @@ subsets containing at least one compatible clearance.
     Source expert & 1,000 & 10,000 & 100,000 & 1,000,000 \\
     \midrule
     \input{tables/bc-expert-errors}\\
+    \midrule
+    \input{tables/reciprocal-rank-comparison}\\
     \bottomrule
   \end{tabular*}
 \end{table}
 \FloatBarrier
+
+We averaged first-hit credit over both requests and all orderings of
+the 256 candidates at each layout. A pool with no hit earns zero, and a
+hit in the first four counts toward \(J_4\). Extrapolation beyond 256
+using the measured hit rates in \eqref{eq:reciprocal-wait} gave the
+same rankings within every budget.
 
 \paragraph{Estimating direction error from repeated rollouts.}
 At layout \(i\), let \(g_i\) of the 256 rollouts clear and let
@@ -41,16 +44,17 @@ had at least two clearances for every evaluated checkpoint. We estimate
  \left[(\hat q_i-1/2)^2-\frac{\hat q_i(1-\hat q_i)}{g_i-1}\right],
  \qquad \widehat{\mathrm{RMS}}_{\rm pp}=100\sqrt{\max(0,\widehat D)} .
 \]
-The subtracted term estimates the binomial sampling variance conditional
-on the number of clearances. Each layout receives equal weight. The 2 pp threshold applies to the RMS
-across starts and allows larger errors at individual starts.
+The subtraction corrects for binomial variance conditional on the number
+of clearances. The 2 pp RMS threshold weights starts equally and allows
+larger errors at individual starts.
 
 \paragraph{Fitting the expert labels.}
 Within each band, we fit a Gaussian kernel average of the observed binary
 directions on a \(128\times256\) grid. We chose the bandwidth separately
 in each bank and band by Brier score on a held-out fifth of the labels,
 including a constant fit as a candidate, then refit on all labels.
-For the diagonal-wave expert, the two bands independently selected the
-same bandwidth at each budget. The widths were \(0.064\), \(0.040\), \(0.025\), and
-\(0.016\) in starting-coordinate units as the bank grew. We scored each
-fit against the known expert law on the equal-area grid.
+Both bands of the diagonal-wave expert selected widths of \(0.064\),
+\(0.040\), \(0.025\), and \(0.016\) as the bank grew. We scored each fit
+against the known law on the equal-area grid.
+
+\endgroup

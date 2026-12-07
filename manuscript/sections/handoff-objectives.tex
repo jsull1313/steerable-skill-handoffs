@@ -127,6 +127,45 @@ Appendix~\ref{app:request-budgets} varies \(n\) at \(N=8\) and varies
 \FloatBarrier
 
 \Needspace{6\baselineskip}
+\paragraph{Mean reciprocal waiting time.}
+Draw a layout \(X\) and a request \(D\) once. Keep both fixed and sample
+independent candidates until the first compatible trajectory appears on
+draw \(T\). Give the policy credit \(1\) for a first-draw hit, \(1/2\) for a
+second-draw hit, and \(1/t\) for a hit on draw \(t\). A request that can
+never be served has \(T=\infty\) and earns zero. The expected credit per
+request is the same for any number \(N\) of independent requests.
+
+For a one-draw hit probability \(p=m_D(X)\), the first hit occurs on draw
+\(t\) with probability \(p(1-p)^{t-1}\). Summing its discounted credit gives
+\begin{equation}
+ \mathbb E[1/T]=\mathbb E_{X,D}\!\left[u(m_D(X))\right],\qquad
+ u(p)=\sum_{t=1}^{\infty}\frac{p(1-p)^{t-1}}{t}
+     =\frac{-p\log p}{1-p}\quad (0<p<1),
+ \label{eq:reciprocal-wait}
+\end{equation}
+with \(u(0)=0\) and \(u(1)=1\). Since \(J_n=\Pr(T\le n)\), the same
+score is a weighted average over all candidate budgets
+(Appendix~\ref{app:binary-optimality}),
+\begin{equation}
+ \mathbb E[1/T]=\sum_{n=1}^{\infty}\frac{J_n}{n(n+1)} .
+ \label{eq:reciprocal-budgets}
+\end{equation}
+One candidate receives half the weight, two receive one sixth, and all
+larger budgets share the remaining third. For the 50/50, 90/10, 99/1 and
+100/0 policies in Table~\ref{tab:oracle-budget}, the scores are
+\(0.6931\), \(0.6020\), \(0.5208\) and \(0.5000\). The B specialist also
+earns \(0.5\) because it serves every B request on the first draw and earns zero
+on every C request, even though its mean waiting time is infinite.
+Expected credit reaches its maximum of \(\log 2\) exactly when the policy
+clears perfectly and splits fairly at \(\rho\)-almost every start.
+
+The eight fixed policies in Section~\ref{sec:learning-to-steer} have the
+same ordering under \(\mathbb E[1/T]\) and \(J_4\), including ties. Some
+learned policies change order in close comparisons
+(Appendix~\ref{app:bc-budgets}). We report \(J_4\) when the selector
+actually receives four candidates.
+
+\Needspace{6\baselineskip}
 \paragraph{Availability of both successors from a single pool.}
 One can also ask whether a single pool gives the selector a choice of
 either cube at the same start. Both options remain open exactly when one
@@ -149,25 +188,6 @@ request \(d\). If B and C each get an \emph{independently sampled} pool of
 the two rates after pooling starts can hide specialization: the always-right
 policy serves B on half the layouts and C on the other half, yet no layout
 allows it to serve both.
-
-\Needspace{6\baselineskip}
-\paragraph{Sampling until the first compatible trajectory.}
-An alternative to choosing a budget is to count the draws until the first
-hit, including that draw. Conditional on \(X=x,D=d\), this count \(T\)
-is geometric with mean \(1/m_d(x)\), interpreted as \(+\infty\) when
-\(m_d(x)=0\). The start and request remain fixed throughout the retries.
-Since the two requests need opposite sides, averaging gives
-\begin{equation}
-  \mathbb E[T]=\mathbb E_{X\sim\rho}\!\left[
-    \tfrac12\!\left(\frac{1}{m_R(X)}+\frac{1}{m_L(X)}\right)\right].
-  \label{eq:mean-wait}
-\end{equation}
-For an even split of successes, the mean wait at \(x\) is \(2/a(x)\).
-Under perfect clearance the four policies in Table~\ref{tab:oracle-budget} require,
-respectively, \(2\), \(5.56\), \(50.51\), and infinitely many draws on
-average. For the 99/1 policy the rare request alone costs 100 draws in
-expectation. Averaging the one-draw hit probability first would give
-\(1/(1/2)=2\) for every policy and erase that cost.
 
 \subsection{What a pooled 50/50 split can hide}
 

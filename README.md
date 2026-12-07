@@ -55,6 +55,7 @@ The [atlas study](studies/atlas_bc/README.md) specifies the fifteen expert laws,
 | Crossed clearance and direction maps with handoff scores | `uv run python -m manuscript.clearance_direction_table` |
 | Eight expert maps, steerer learning curves, and checkpoint result tables | `uv run python -m manuscript.steering_results` |
 | Upsampling budget tables, learned direction maps, and fits to expert demonstrations | `uv run python -m manuscript.upsampling_results` |
+| Compare four-candidate and mean reciprocal waiting-time rankings | `uv run python -m manuscript.reciprocal_wait` |
 | Typeset the paper with its appendices | `tectonic manuscript/steerable-skills.tex --outdir output/pdf` |
 
 The [Skill A checkpoints](models), frozen B/C policies, and [Figure 3 measurements and fitted grids](manuscript/data) are included. Figure 3 uses 256 attempts at each of 512 layouts and a fixed held-out set of 102 layouts. The [LaTeX sections](manuscript/sections) give the assumptions behind the analytic tables.

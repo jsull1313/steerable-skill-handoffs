@@ -19,6 +19,15 @@ The width matches the average clearance rate of the uniform \(20\%\) row.
 Clearance reaches \(100\%\) at each rectangle's center, drops to \(2.05\%\)
 at the midpoint of an edge, and reaches \(0.042\%\) at a corner.
 
+We also report the mean number of draws a request consumes. A geometric
+wait with hit probability \(m_d(x)\) has mean \(1/m_d(x)\), giving
+\begin{equation}
+  \mathbb E[T]=\mathbb E_{X\sim\rho}\!\left[
+    \tfrac12\!\left(\frac{1}{m_R(X)}+\frac{1}{m_L(X)}\right)\right],
+  \qquad 1/0=+\infty .
+  \label{eq:mean-wait}
+\end{equation}
+
 \begin{table}[htbp]
   \centering
   \caption{Handoff performance under uniform starts and equally likely B and
@@ -39,8 +48,9 @@ The smooth preference raises the wait to \(274.45\) draws because one
 direction is also rare among successes near the top and bottom edges.
 
 The full-clearance, even-split cell attains the largest possible
-\(R_{n,N}=(1-2^{-n})^N\) and the smallest possible \(\mathbb E[T]=2\).
-Either optimum requires \(a(x)=1\) and \(q(x)=1/2\) at \(\rho\)-almost
+\(R_{n,N}=(1-2^{-n})^N\), the maximum reciprocal score
+\(\mathbb E[1/T]=\log 2\), and the minimum mean wait \(\mathbb E[T]=2\).
+Each optimum requires \(a(x)=1\) and \(q(x)=1/2\) at \(\rho\)-almost
 every start, except that every direction mix ties for \(R_{1,N}\) under
 perfect clearance (Appendix~\ref{app:binary-optimality}).
 

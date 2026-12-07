@@ -32,6 +32,18 @@ pointwise conditions hold \(\rho\)-almost everywhere. Independence of the
 equality conditions since \(u\mapsto u^N\) is strictly increasing on
 \([0,1]\).
 
+\paragraph{Mean reciprocal waiting time.}
+For any finite first hit \(T=t\), telescoping gives
+\(\sum_{n=t}^{\infty}1/[n(n+1)]=1/t\). When \(T=\infty\) every
+indicator \(\mathbf 1_{\{T\le n\}}\) vanishes. Taking expectations of
+the nonnegative sum and using \(\Pr(T\le n)=J_n\) proves
+\eqref{eq:reciprocal-budgets}. Its weights are positive and sum to one.
+The fair, full-clearance policy maximizes every \(J_n\) and therefore
+maximizes their weighted average, with score \(u(1/2)=\log 2\).
+Any policy attaining this score must attain every termwise bound since
+all gaps are nonnegative. Equality at \(n=2\) alone forces
+\(a(x)=1\) and \(q(x)=1/2\) for \(\rho\)-almost every start.
+
 \paragraph{Expected draws until the first compatible trajectory.}
 Draw a start and a request once and hold both fixed through the retries.
 The event \(T>k\) means that all of the first \(k\) candidates missed, so
