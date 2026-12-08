@@ -1,0 +1,52 @@
+{
+  "4-adaptive": {
+    "checkpoint_sha256": "6377e3510318a0401d4aaa4cf9a713c92e51e7b9e25b0134f82833cf2d0c1450",
+    "replayed": 192,
+    "native": 3
+  },
+  "4-splice-adaptive": {
+    "checkpoint_sha256": "2ab77c25577e431032a61a96c0c79f12a3cb70f1cc615240f6d46e1231eacf6c",
+    "replayed": 192,
+    "native": 3
+  },
+  "4-splice-nearest": {
+    "checkpoint_sha256": "610b40b537dfd2af04aa44010b44b3147f28e8279879a5b2cae0885066c185eb",
+    "replayed": 192,
+    "native": 3
+  },
+  "11-adaptive": {
+    "checkpoint_sha256": "32c9824e59b4e3aaaa27836840296f149fafa5b3a9643b97d3d573f0b9d91108",
+    "replayed": 192,
+    "native": 3
+  },
+  "11-splice-adaptive": {
+    "checkpoint_sha256": "1ea19b98aa025c3ce67bc578cf34e74a5c7bae04edfdd91d83ad137bda4b78da",
+    "replayed": 192,
+    "native": 3
+  },
+  "11-splice-nearest": {
+    "checkpoint_sha256": "115a32b4277a36d06f6419abdd3dbad8bfd6008381f364600568e9a9c48c2db0",
+    "replayed": 192,
+    "native": 3
+  },
+  "17-adaptive": {
+    "checkpoint_sha256": "b76a5255858f51bdf39ad64a519a51881f1e35910c6a37752ced8f9f53252a38",
+    "replayed": 192,
+    "native": 3
+  },
+  "17-old-bank-learned": {
+    "checkpoint_sha256": "0b6f177cdc6fb7df5cf9857bf58a9599e7307b1ee35af913e996b24eb2246237",
+    "replayed": 192,
+    "native": 3
+  },
+  "17-splice-adaptive": {
+    "checkpoint_sha256": "7b4f9ddff414da39313dcd1ba7d89cf1a8661baf5afc659861cd5ba49121f010",
+    "replayed": 192,
+    "native": 3
+  },
+  "17-splice-nearest": {
+    "checkpoint_sha256": "7b2d4adfffef22b64def87525ac89de95163a5b674e199add1b4d565107017fb",
+    "replayed": 192,
+    "native": 3
+  }
+}

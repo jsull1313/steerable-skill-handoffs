@@ -159,11 +159,11 @@ on every C request, even though its mean waiting time is infinite.
 Expected credit reaches its maximum of \(\log 2\) exactly when the policy
 clears perfectly and splits fairly at \(\rho\)-almost every start.
 
-The eight fixed policies in Section~\ref{sec:learning-to-steer} have the
-same ordering under \(\mathbb E[1/T]\) and \(J_4\), including ties. Some
-learned policies change order in close comparisons
-(Appendix~\ref{app:bc-budgets}). We report \(J_4\) when the selector
-actually receives four candidates.
+Some learned policies change order in close comparisons between
+\(\mathbb E[1/T]\) and \(J_4\) (Appendix~\ref{app:bc-budgets}).
+Section~\ref{sec:learning-to-steer} uses \(J_4\) to compare the
+availability of four complete trajectories with delivery under a
+steerer that ranks four action chunks at each planning step.
 
 \Needspace{6\baselineskip}
 \paragraph{Availability of both successors from a single pool.}

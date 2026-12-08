@@ -87,6 +87,7 @@ def run_batch(
     collect=False,
     tasks=(0, 1),
     future_seed=None,
+    selector=None,
 ):
     envs = [MirroredPlungerEnv(render_mode=None) for _ in starts]
     obs = np.stack(
@@ -100,6 +101,7 @@ def run_batch(
     alive = np.ones(n, bool)
     first = np.full(n, -1, dtype=np.int16)
     draws = np.zeros(n, dtype=np.int16)
+    previous_action = np.zeros((n, 2), dtype=np.float32)
     logs, ids, first_flags = [], [], []
     for tick in range(MirroredPlungerEnv.max_steps // actor.chunk):
         if not alive.any():
@@ -127,7 +129,18 @@ def run_batch(
                 axis=1,
             )
             rows = np.flatnonzero(select)
-            if forced is None:
+            if selector is not None:
+                choice = selector(
+                    starts[rows],
+                    reset[rows],
+                    obs[rows],
+                    previous_action[rows],
+                    tick * actor.chunk,
+                    candidates[rows],
+                    task,
+                    offset + rows,
+                )
+            elif forced is None:
                 x = features(
                     np.repeat(starts[rows], k, axis=0),
                     np.repeat(obs[rows], k, axis=0),
@@ -140,6 +153,8 @@ def run_batch(
             chunk[rows] = candidates[rows, choice]
             draws[rows] += k - 1
         draws[alive] += 1
+        if selector is not None:
+            previous_action[alive] = chunk[alive, -1]
         for row in np.flatnonzero(alive):
             for action in chunk[row]:
                 obs[row], _, done, _, _ = envs[row].step(action)
@@ -176,7 +191,7 @@ def run_panel(actor, successors, starts, seed, **kwargs):
     return {key: np.concatenate([chunk[key] for chunk in chunks]) for key in chunks[0]}
 
 
-def fit(x, y, seed, weights=None, *, checkpoints=(), on_checkpoint=None):
+def fit(x, y, seed, weights=None, *, checkpoints=(), on_checkpoint=None, updates=650):
     torch.manual_seed(seed)
     x, y = torch.as_tensor(x), torch.as_tensor(y, dtype=torch.float32)
     model = ChunkScorer(x)
@@ -184,7 +199,7 @@ def fit(x, y, seed, weights=None, *, checkpoints=(), on_checkpoint=None):
     gen = torch.Generator().manual_seed(seed + 1)
     if on_checkpoint is not None and 0 in checkpoints:
         on_checkpoint(0, model)
-    for step in range(1, 651):
+    for step in range(1, updates + 1):
         if weights is None:
             ids = torch.randint(len(x), (256,), generator=gen)
         else:

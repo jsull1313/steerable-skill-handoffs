@@ -1,0 +1,106 @@
+{
+  "training": {
+    "training_layouts": 4096,
+    "layout_seed": 3078101,
+    "noise_seed": 3078102,
+    "fit_seed": 731,
+    "updates": 650,
+    "chunks": 37335,
+    "A_steps": 142862,
+    "A_failures": 2,
+    "successor_runs": 8188,
+    "delivered": [
+      2042,
+      2052
+    ],
+    "actor_B_C_sha256": [
+      "fcda02afe6a5a9586ed7fa4ee369897c316c3719da9e497aaa2149dfdbb4b401",
+      "a0b8a410de554950d34aa0f82f529819d5aa0b6e120c48497052e3032c548ae7",
+      "805d3d4a3be1e5b2091d89acfc2f6888856aa4d9ce3bd6e8629e22a9c514b0ce"
+    ],
+    "critic_sha256": "738237300d9857303e001d16231c1a304e60a574a79dc034e2fa3fd5411899ae",
+    "bank_sha256": "b015afe6b794b5ee469f2d7ae435872b097e96494172dfbdd9cb5bccce082a34"
+  },
+  "test_layouts": 4096,
+  "test_layout_seed": 3078103,
+  "test_noise_seed": 3078104,
+  "reference_noise_seed": 3078105,
+  "native_rollouts": 131072,
+  "native_repeats": 32,
+  "native_clearance": 0.9992523193359375,
+  "proposals_per_plan": 4,
+  "ideal_J4": 0.9375,
+  "per_request": {
+    "B": {
+      "attempts": 4096,
+      "unsteered_delivered": 2017,
+      "steered_delivered": 3861,
+      "steered_A_cleared": 4086,
+      "steered_requested_side": 3861,
+      "native_J4": 0.9372870355082037,
+      "steered_mean_proposed_chunks": 38.166015625
+    },
+    "C": {
+      "attempts": 4096,
+      "unsteered_delivered": 2079,
+      "steered_delivered": 3886,
+      "steered_A_cleared": 4084,
+      "steered_requested_side": 3886,
+      "native_J4": 0.937810084392815,
+      "steered_mean_proposed_chunks": 38.0302734375
+    }
+  },
+  "estimates": {
+    "unsteered": {
+      "mean": 0.5,
+      "lower95": 0.5,
+      "upper95": 0.5
+    },
+    "steered": {
+      "mean": 0.9456787109375,
+      "lower95": 0.9407958984375,
+      "upper95": 0.9503173828125
+    },
+    "J4": {
+      "mean": 0.9375485599504646,
+      "lower95": 0.9370137210629083,
+      "upper95": 0.9380663804508903
+    },
+    "steered_minus_unsteered": {
+      "mean": 0.4456787109375,
+      "lower95": 0.4407958984375,
+      "upper95": 0.4503173828125
+    },
+    "steered_minus_J4": {
+      "mean": 0.008130150986990776,
+      "lower95": 0.0032336004000484628,
+      "upper95": 0.01286619387956571
+    }
+  },
+  "noninferiority_margin": 0.01,
+  "meets_margin": true,
+  "bootstrap_seed": 3078106,
+  "bootstrap_resamples": 10000,
+  "numpy": "2.5.4",
+  "torch": "2.15.0",
+  "data_sha256": {
+    "native.npz": "8bd444f95f78e26df3775d14d391b9c5cdccd020816db1ec3cbee780451cabed",
+    "steered-B.npz": "72e185d4466b793f5eadaeac19a3ff418d6b91f6e2f8ced0305dbfb9b2b1a771",
+    "steered-C.npz": "1d0ac4e816f9c72e8a06d2e1950cddd677103ef2d16401a0ca78055de572a10e",
+    "training.npz": "b015afe6b794b5ee469f2d7ae435872b097e96494172dfbdd9cb5bccce082a34",
+    "unsteered.npz": "5cb7bf6dd1ac8fe2d118dc9c3acca792a0286d4fc0e8e68d3636fb89a5f8c378"
+  },
+  "source_sha256": {
+    "studies/handoff_steering/fair_rollout_critic.py": "de69cd1f8358d5db17b6c7af716a8bc3d3f3c01797e9fa4d4bd2eebb0f3ed039",
+    "studies/handoff_steering/fair_rollout_report.py": "4502cffe737b3223f069d51f67cef2108c1a077f5c24881abaf54f3c0b9e8a14",
+    "studies/handoff_steering/learned_comparison.py": "514015e7fa31f7541ee2e4e7782be9fceee8c8b1de78dd6a5cb63bccb8c9296b",
+    "studies/handoff_steering/direct.py": "dcafd19289460769cff0076b4c1db55cfd4d8471134942e911657760c435d0de",
+    "studies/handoff_steering/rollouts.py": "c1b9be74873e6c75f5c5ecf57f37216f7859869ca8b22cae8ceab2f6a8c2b586",
+    "src/plunger_bc/rollout_evaluation.py": "89115386dea8967d5aa4a1c8ce9163ac27389bf2809bfc9d1ed345068e48e1c1",
+    "src/plunger_bc/batched.py": "471e242a9fe13a586b9bb6a971a4deba8488f8bf87438439fe9d9517900a659b",
+    "src/plunger_bc/environment.py": "1cde407a4ef123e30dce1057fc5f6e868ca1a9d4fe4b26788f96df5fb619ca19",
+    "src/plunger_bc/mirrored.py": "ef40621a708f1bd6c476528e918c2d99f7a7ac1692e06290b8e2b0a45af42d8d",
+    "src/plunger_bc/policy.py": "e56b1650352555f27ce42d969b94cbbec4e357fdb751f2ae0d8eadf67cf38455",
+    "src/plunger_bc/successors.py": "1ed7d4084d75c34ef7f9b1fb04b41655bd00cc89d45b68ebafa2642eca3575cf"
+  }
+}

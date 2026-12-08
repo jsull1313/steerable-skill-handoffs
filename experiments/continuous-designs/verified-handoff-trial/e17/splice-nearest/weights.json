@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "blue_positive": false,
+      "right": false,
+      "demonstrations": 1251,
+      "target_mass": 0.25,
+      "transport_rms": 0.0215569666011352,
+      "maximum_transport_radius": 0.07935868859200723,
+      "largest_cell_area": 0.00535525709264403,
+      "conditional_ess": 571.4838740041694
+    },
+    {
+      "blue_positive": false,
+      "right": true,
+      "demonstrations": 4968,
+      "target_mass": 0.25,
+      "transport_rms": 0.008067063744710373,
+      "maximum_transport_radius": 0.038594091172833175,
+      "largest_cell_area": 0.0012571422733051564,
+      "conditional_ess": 3819.7282110020524
+    },
+    {
+      "blue_positive": true,
+      "right": false,
+      "demonstrations": 880,
+      "target_mass": 0.25,
+      "transport_rms": 0.022770737605537307,
+      "maximum_transport_radius": 0.0834709611676417,
+      "largest_cell_area": 0.006461953272915112,
+      "conditional_ess": 497.880950254287
+    },
+    {
+      "blue_positive": true,
+      "right": true,
+      "demonstrations": 4948,
+      "target_mass": 0.25,
+      "transport_rms": 0.008092005225935932,
+      "maximum_transport_radius": 0.027109150907608157,
+      "largest_cell_area": 0.0007880524333998364,
+      "conditional_ess": 3859.3966563806284
+    }
+  ],
+  "ess": 3738.9733734888
+}

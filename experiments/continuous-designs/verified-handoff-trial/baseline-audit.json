@@ -1,0 +1,19 @@
+{
+  "checkpoints": [
+    {
+      "expert": 4,
+      "baseline_sha256": "9434281b17244b25623997ef6d1c5122a7b8b2896f69252f58043c54e88e6952",
+      "individually_reproduced_outcomes": 1536
+    },
+    {
+      "expert": 17,
+      "baseline_sha256": "d26e47e9686017ea63f7e6c6a01aebb7d7a98da422ea2c6a1adbe520ce5b2174",
+      "individually_reproduced_outcomes": 1536
+    },
+    {
+      "expert": 11,
+      "baseline_sha256": "82a00862ad2f18e5d6189252dfc1436e0ee8b76be1ccaf94d7a1839a5e48e6e7",
+      "individually_reproduced_outcomes": 1536
+    }
+  ]
+}

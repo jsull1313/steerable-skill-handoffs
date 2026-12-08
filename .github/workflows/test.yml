@@ -13,7 +13,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           version: "0.13.1"
-      - run: uv sync --locked --extra successors
-      - run: uv run --locked --extra successors ruff check src studies manuscript tests
-      - run: uv run --locked --extra successors ruff format --check src studies manuscript tests
-      - run: uv run --locked --extra successors pytest -q
+      - run: uv sync --locked --extra successors --extra atlas
+      - run: uv run --locked --extra successors --extra atlas ruff check src studies manuscript tests
+      - run: uv run --locked --extra successors --extra atlas ruff format --check src studies manuscript tests
+      - run: uv run --locked --extra successors --extra atlas pytest -q

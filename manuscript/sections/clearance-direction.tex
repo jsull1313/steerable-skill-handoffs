@@ -55,8 +55,9 @@ every start, except that every direction mix ties for \(R_{1,N}\) under
 perfect clearance (Appendix~\ref{app:binary-optimality}).
 
 \paragraph{From availability to execution.}
-Section~\ref{sec:learning-to-steer} tests how much of this oracle
-availability a learned steerer can recover from a fixed skill's proposals.
+Section~\ref{sec:learning-to-steer} measures how often a steerer delivers
+the requested cube when it can choose among a frozen diffusion policy's
+action chunks at each planning step.
 Section~\ref{sec:learning-a-steerable-policy} then asks how to train or
 adapt the skill so that it proposes useful alternatives in the first place.
 Sections~\ref{sec:generalizing-outcomes} and~\ref{sec:3d-handoffs} outline

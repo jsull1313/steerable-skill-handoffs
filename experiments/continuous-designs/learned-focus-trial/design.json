@@ -1,0 +1,155 @@
+{
+  "remote_run": "/oscar/scratch/jsulli41/plunger-bc/atlas-learned-focus-20261207-Te5ORm",
+  "prior_trial": "../verified-handoff-trial",
+  "cases": {
+    "4": 1000000,
+    "17": 10000,
+    "11": 10000
+  },
+  "seed": 0,
+  "updates": 200000,
+  "hidden_width": 128,
+  "ema_half_life": 1000,
+  "layouts": 512,
+  "rollouts_per_layout": 256,
+  "layout_seed": 871332,
+  "noise_seed": 871334,
+  "primary_metric": "J4: oracle endpoint availability for a uniform B or C request",
+  "arms": [
+    "adaptive",
+    "splice-nearest",
+    "splice-adaptive"
+  ],
+  "full_method": "splice-adaptive",
+  "fixed_bank_control": {
+    "expert": 17,
+    "source": "previous splice-adaptive augmented bank and identical episode weights",
+    "changes": "learned focus and importance-corrected uniform-time objective"
+  },
+  "recipient_budgets": {
+    "4": 8192,
+    "17": 2048,
+    "11": 2048
+  },
+  "max_proposals_per_recipient": 6,
+  "focus": "two cross-fitted classifiers on disjoint starts and donor lineages; earliest maximum-gain complete four-action chunk; 25% focused proposal with mixture importance correction",
+  "jobs": [
+    {
+      "stage": "prepare",
+      "index": 0,
+      "job_id": 10244828
+    },
+    {
+      "stage": "fit",
+      "index": 0,
+      "job_id": 10244829
+    },
+    {
+      "stage": "eval",
+      "index": 0,
+      "job_id": 10244830
+    },
+    {
+      "stage": "fit",
+      "index": 1,
+      "job_id": 10244831
+    },
+    {
+      "stage": "eval",
+      "index": 1,
+      "job_id": 10244832
+    },
+    {
+      "stage": "fit",
+      "index": 2,
+      "job_id": 10244833
+    },
+    {
+      "stage": "eval",
+      "index": 2,
+      "job_id": 10244834
+    },
+    {
+      "stage": "prepare",
+      "index": 1,
+      "job_id": 10244835
+    },
+    {
+      "stage": "fit",
+      "index": 3,
+      "job_id": 10244836
+    },
+    {
+      "stage": "eval",
+      "index": 3,
+      "job_id": 10244837
+    },
+    {
+      "stage": "fit",
+      "index": 4,
+      "job_id": 10244838
+    },
+    {
+      "stage": "eval",
+      "index": 4,
+      "job_id": 10244839
+    },
+    {
+      "stage": "fit",
+      "index": 5,
+      "job_id": 10244840
+    },
+    {
+      "stage": "eval",
+      "index": 5,
+      "job_id": 10244841
+    },
+    {
+      "stage": "prepare",
+      "index": 2,
+      "job_id": 10244842
+    },
+    {
+      "stage": "fit",
+      "index": 6,
+      "job_id": 10244843
+    },
+    {
+      "stage": "eval",
+      "index": 6,
+      "job_id": 10244844
+    },
+    {
+      "stage": "fit",
+      "index": 7,
+      "job_id": 10244845
+    },
+    {
+      "stage": "eval",
+      "index": 7,
+      "job_id": 10244846
+    },
+    {
+      "stage": "fit",
+      "index": 8,
+      "job_id": 10244847
+    },
+    {
+      "stage": "eval",
+      "index": 8,
+      "job_id": 10244848
+    },
+    {
+      "stage": "control17",
+      "index": 0,
+      "job_id": 10244870
+    },
+    {
+      "stage": "focus_audit",
+      "index": 0,
+      "job_id": 10244889
+    }
+  ],
+  "scipy_version": "1.17.1",
+  "source_manifest": "source.sha256"
+}

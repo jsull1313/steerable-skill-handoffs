@@ -12,85 +12,237 @@ that target when its expert favors particular handoffs.
 
 \subsubsection{Labeled expert trajectories}
 \label{sec:labeled-bc}
-Ordinary behavior cloning rarely sees a left trajectory from a 99\%-right
-expert. Can we use endpoint labels to train a clone that clears to either
-side with equal probability at the same start?
+In the first bank of 50 demonstrations from the 90\% B-compatible expert,
+the expert parked red on the right 25 times and on the left 25 times.
+Yet 48 clearances opened the blue cube's route and only two opened
+the yellow cube's. The expert favored blue, so swapping the cubes
+reversed its preferred clearance side. A clone can learn this rule and
+still give the steerer little choice when yellow is requested. Given
+the starting layout, actions, and ending label of each demonstration,
+how can we train one policy to offer both routes from the same layout?
 
-We trained diffusion policies from scratch on successful demonstrations
-from 15 experts. To select a trajectory, draw a uniform layout and a fair
-side, then take the nearest demonstration on that side in the same blue
-band. The clone sees the example at its recorded start. This gives more
-weight to trajectories whose route is rare among nearby starts.
-Each expert supplied four nested banks. We held width (128), optimizer
-updates (200,000), and training seed fixed across budgets.
+\paragraph{What makes a policy steerable here?}
+The clearance policy generates four independent candidates from a fixed
+layout \(x\). Only the steerer knows whether B (blue) or C (yellow) is
+requested. Let \(m_L(x)\) and \(m_R(x)\) be the probabilities that one
+candidate successfully clears red to the left or right. Their sum
+\(a(x)\) is the clearance probability. Since B and C are equally likely
+and require opposite sides, the chance that the pool contains the requested
+route is
+\[
+ J_4(x)=1-\tfrac12\big[(1-m_L(x))^4+(1-m_R(x))^4\big].
+\]
+Each fourth power is the chance that all four candidates miss one side.
+By convexity of \(m\mapsto(1-m)^4\), splitting the successful mass
+equally minimizes the average miss probability. Then
+\(J_4(x)=1-(1-a(x)/2)^4\), which rises with clearance. Averaged over
+layouts, \(J_4\) is \(93.75\%\) for an always-successful, locally fair
+policy and \(50\%\) for a perfect B specialist. Figure~\ref{fig:bc-steerability}
+reports both single-rollout clearance success and \(J_4\) beneath each
+map. The colors show which side the policy chooses when it clears.
 
-We measured the root-mean-square (RMS) deviation of the clone's rightward share \(q(x)\)
-from 50\%, in percentage points (pp), over uniform starts. Each of 512
-held-out layouts received 256 rollouts. Table~\ref{tab:bc-budgets}
-summarizes the final weights and their exponential moving average (EMA).
-Twelve of fourteen EMA policies came within 2 pp RMS at 100,000
-demonstrations. All fourteen did at one million. The B specialist, which
-supplied only one route in each band, stayed at 50.00 pp throughout.
-Appendix~\ref{app:bc-budgets} gives the per-expert results and estimator.
+\paragraph{What should the clone imitate?}
+Let \(B_x\) be the expert's distribution over successful trajectories
+from \(x\), and let \(p_E(y\mid x)\) be the probability of ending on side
+\(y\in\{L,R\}\). If the expert can take either route, we can keep the
+way it executes each one and change how often we imitate it. The resulting
+target distribution \(Q_x^\star\) over trajectories \(\tau\) is
+\[
+ Q_x^\star(d\tau)
+ =\tfrac12 B_x(d\tau\mid Y=L)+\tfrac12 B_x(d\tau\mid Y=R)
+ =\frac{B_x(d\tau)}{2p_E(Y(\tau)\mid x)} .
+\]
+At a 90/10 layout, each rare-route trajectory receives nine times the
+weight of a common one. Among distributions with fair endings,
+\(Q_x^\star\) minimizes \(D_{\mathrm{KL}}(Q_x\Vert B_x)\)
+(Appendix~\ref{app:trajectory-cloning}). Each continuous start occurs
+only once in the bank, so its local odds must be inferred. Where
+\(p_E(y\mid x)=0\), no finite weight can supply the missing route.
 
-\begin{table}[htbp]
-  \centering\small
-  \caption{Direction error after local upsampling. Medians and counts cover
-  the 14 experts with both directions represented in both blue bands.}
-  \label{tab:bc-budgets}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
-    \toprule
-    Demonstrations & Median raw (pp) & Median EMA (pp) & EMA within 2 pp \\
-    \midrule
-    \input{tables/bc-budgets}\\
-    \bottomrule
-  \end{tabular*}
-\end{table}
-\FloatBarrier
-
-The 99\%-right expert supplied 9, 93, 999, and 9,933 left demonstrations
-across the four budgets. With nine, the clone cleared red on \(97.10\%\)
-of attempts, yet even an oracle with four candidates could serve only
-\(58.23\%\) of B/C requests. At one million demonstrations, its direction
-error fell to 1.84 pp and four-candidate availability reached \(93.68\%\),
-close to the \(93.75\%\) ideal. Figure~\ref{fig:bc-upsampling-maps}
-compares this case with a locally variable expert that supplied 496 left
-demonstrations in its smallest bank.
-
-\begin{figure}[!htb]
+% Rebuild with python -m manuscript.labeled_bc_figure --demos 50 --with-success.
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=\linewidth]{bc-upsampling-maps.pdf}
-  \caption{Direction maps of EMA clones trained on two source experts.
-  Color gives right share among clearances,
-  fitted from one rollout at each of 131,072 fresh starts. Blue
-  position increases rightward and claw position upward. Gray marks excluded
-  starts. Rings mark the nine left demonstrations. Numbers give RMS error
-  from 50/50 on the separate repeated-rollout panel.}
-  \label{fig:bc-upsampling-maps}
+  \includegraphics[width=\linewidth]{bc-steerability-50-with-success.pdf}
+  \caption{Each row begins with a known expert law and compares four clones
+  trained on the same 50 original demonstrations within a replicate.
+  All methods share the width-128 MLP, initialization within each replicate,
+  and 25,000 updates. Color gives rightward probability among successful
+  clears. Each learned map averages three fits evaluated at 10,240 fresh starts each.
+  Success is the fraction of individual rollouts that clear red. \(J_4\)
+  is the chance that four candidates from one layout include a clearance
+  compatible with an equally likely B or C request. We estimated both
+  rates from 32 rollouts at each of 192 separate test layouts per fit,
+  averaging \(J_4\) over both requests and all four-candidate subsets
+  (Equation~\eqref{eq:clone-direct-coverage}), then averaged across fits.
+  Source experts always clear, and their \(J_4\) uses the known law at
+  the same test layouts.}
+  \label{fig:bc-steerability}
 \end{figure}
-\FloatBarrier
 
-\paragraph{How much of the expert's distribution is visible in the bank?}
-The diagonal-wave expert has a smooth rightward preference that varies
-with both blue and claw position. We fit its direction law to the recorded
-left/right labels before upsampling (Figure~\ref{fig:bc-expert-bank-fits}).
-With the claw centered and blue at \(b=0.4775\), the expert parks right
-on \(10\%\) of draws. At this trough the 1,000-demo fit estimates \(30\%\).
-The million-demo fit estimates \(10\%\) and tracks the neighboring peak.
-Across all starts, RMS error against the expert law fell from 12.71 to
-1.39 pp. The study uses one nested bank per expert and one training seed.
-A matched ordinary-cloning comparison and delivery with learned steering
-remain open.
+\paragraph{Vanilla behavior cloning.}
+Draw one of the 50 demonstrations uniformly, draw a time uniformly
+within it, and train a diffusion policy to denoise the recorded four-action
+chunk from the initial and current observations. This trains the policy to
+reproduce the expert's choices, including its preferences. The first row
+is a control in which imitation and steerability have the same target.
+There the vanilla clone reaches \(87.8\%\), compared with \(93.75\%\) for
+its expert. In the fourth row, faithfully reproducing the B specialist
+leaves only half of requests serviceable.
 
-\begin{figure}[!htb]
-  \centering
-  \includegraphics[width=\linewidth]{bc-expert-bank-fits.pdf}
-  \caption{The diagonal-wave expert's known rightward probability and
-  four fits to its demonstrations. Numbers beneath the fitted maps give RMS error
-  against the known law. The curves below follow the marked slice through
-  the positive blue band with the claw centered.}
-  \label{fig:bc-expert-bank-fits}
-\end{figure}
+\paragraph{Global upsampling.}
+Draw left or right with equal probability, then draw uniformly from all
+demonstrations ending on that side. If \(n_y\) demonstrations end on
+\(y\), each is sampled with probability \(1/(2n_y)\). For the expert
+that prefers right at every layout, this gives half the training draws
+to scarce leftward examples and raises \(J_4\) from \(57.8\%\) to
+\(74.6\%\). In the first 90\% B-compatible bank, the 25/25 split gives
+every demonstration weight \(1/50\), exactly as in vanilla BC. Across
+the three banks, vanilla and global upsampling give \(J_4=57.0\%\) and
+\(56.9\%\), respectively.
+
+\paragraph{Starting-state upsampling.}
+Index the recorded episodes by \(i\). Episode \(i\) has start
+\(x_i=(b_i,c_i)\), ending \(y_i\in\{L,R\}\), and \(T_i\) action times.
+Let \(\ell_{it}(\theta)\) be the expected denoising loss on the four-action
+window beginning at \(t\), masking positions beyond the end of the
+episode. Choosing an episode with probability \(\alpha_i\) and a time
+uniformly within it gives the training objective
+\[
+ \mathcal L(\theta;\alpha)
+ =\sum_i\alpha_i\,\frac{1}{T_i}\sum_{t=0}^{T_i-1}\ell_{it}(\theta).
+\]
+The starting-state sampler computes \(\alpha_i\) by asking which
+demonstration would be selected for a fresh layout and a fair draw of
+the desired clearance side.
+
+Let \(g=\operatorname{sign}(b)\) identify the blue-position band.
+Within each band, rescale its blue interval and the claw interval
+\([-0.93,0.93]\) affinely to \([0,1]\), giving coordinates \(u\in[0,1]^2\).
+For each observed pair \((g,y)\), let \(S_{gy}\) be the set of distinct
+recorded starts in these coordinates. Given a uniform query \(u\) in the
+square, select the nearest \(s\in S_{gy}\) in Euclidean distance. The
+queries selecting \(s\) form its clipped Voronoi cell
+\[
+ V_{gy}(s)=\{u\in[0,1]^2:\ \|u-s\|_2\leq\|u-s'\|_2
+                      \text{ for every }s'\in S_{gy}\}.
+\]
+Write \(K\) for the number of observed band--side pairs and \(n_{gy}(s)\)
+for the number of episodes at that site in that pair. Since the square
+has unit area and coincident episodes split their cell equally, the exact
+episode probability is
+\[
+ \alpha_i^{\rm local}=
+ \frac{\operatorname{area}\!\left(V_{g_i y_i}(u_i)\right)}
+      {K\,n_{g_i y_i}(u_i)} .
+\]
+We compute the clipped cell areas once and train each selected trajectory
+at its recorded start. With all four pairs present, each receives \(1/4\)
+of the training mass. When a pair is empty, we condition the query law
+on the observed pairs. In the first 90\% B-compatible bank, both
+yellow-compatible demonstrations cleared left with blue on the left.
+None cleared right with blue on the right. With \(K=3\), the two rare
+demonstrations share \(1/3\) of training draws in proportion to their
+cell areas, up from \(2/50=4\%\) under global upsampling. The other two
+banks contain all four pairs. Across the three fits \(J_4\) averages
+\(62.0\%\). For the 100\% specialist, \(K=2\) in every bank, each
+sampled clearance serves B, and \(J_4=50.0\%\). For the claw ramp,
+starting-state upsampling reaches \(88.4\%\), compared with \(71.9\%\)
+for global upsampling.
+
+\Needspace{5\baselineskip}
+\paragraph{Donor-diverse behavior cloning.}
+A rightward carry recorded with blue on the left may open yellow's route
+from a start with blue on the right. Donor-diverse BC tests such transfers,
+then computes episode and window probabilities for the augmented bank.
+
+\emph{1. Propose a splice and verify its endpoint.}
+For a recipient episode \(i\), seek the side opposite \(y_i\). At each
+candidate cut \(t\), form a history vector \(h_{it}\) from the current
+observation, its change since the previous step, the preceding action,
+and a reset indicator. Retrieve up to 16 nearest donor cuts \((j,s)\)
+from trajectories with the desired ending. Let \(d_h\) and \(d_a\) be
+the root-mean-square coordinate distances between the two histories and
+between the two next actions, respectively, after scaling by coordinate
+standard deviations (unit scale for constant coordinates). The score is
+\[
+ S(i,t;j,s)=-\tfrac12 d_h^2+
+             \log\!\left(1-\exp(-d_a^2/2)\right).
+\]
+The score favors similar histories followed by different actions.
+Discard equal-action pairs (\(S=-\infty\)). Sort first by exact history
+match, then by decreasing score bin \(\lfloor S/0.05\rfloor\). Within a
+bin prefer donors proposed fewer times for earlier recipients, then
+higher \(S\). This tie-break gives the method its name.
+
+From \(x_i\), the simulator executes the concatenated actions
+\((a_{i,0:t},a_{j,s:T_j})\), using half-open indices and the original
+episode deadline. We try at most six proposals per recipient and stop
+on the first successful clearance to the requested side after the cut.
+Accepted replays contribute their executed actions, resulting observations,
+and terminal labels to the original bank. During bank construction we
+truncated each replay log at a common simulator-step budget, the smallest
+total cost among the score-based, donor-diverse and uniform-prefix orderings.
+
+\emph{2. Assign episode weights on the augmented bank.}
+Draw \(M=65{,}536\) unlabeled deployment starts. For each start \(z\)
+and side \(y\), find up to 12 nearest episodes ending on \(y\) in
+standardized initial-observation coordinates. Group trajectories connected
+through a shared start or splice ancestry into lineages. Within the
+retrieved neighbors keep the nearest representative of each lineage.
+Let \(d_i\) be its distance from \(z\). The allocation among these
+representatives solves
+\[
+ w(z,y)=\underset{w_i\geq0,\ \sum_iw_i=1}{\arg\min}
+ \left\{\left(\sum_i w_i d_i\right)^2+\lambda_y^2\sum_i w_i^2\right\}.
+\]
+The first term penalizes drawing training data far from the query. The
+second penalizes concentrating weight on a single lineage. They correspond
+to squared bias for a locally Lipschitz expected loss and to variance
+across independent lineages in the bound of
+Equation~\eqref{eq:clone-local-risk}. At \(\lambda_y=0\) we select a
+nearest episode. For each side we choose a distance multiplier from
+\(\{0,0.25,1,4,16\}\) by four-fold cross-validation grouped by lineage,
+minimizing squared prediction error for per-episode denoising losses from
+a fixed, randomly initialized probe. For each query batch, multiply the
+chosen value by the median distance to the last retrieved neighbor
+(before lineage grouping) to obtain \(\lambda_y\).
+With \(w_i=0\) off the retained set, the training probability of augmented
+episode \(i\) is
+\[
+ \alpha_i^{\rm donor}=\frac{1}{2M}
+       \sum_{m=1}^M\sum_{y\in\{L,R\}}w_i(z_m,y).
+\]
+Thus each side receives half the episode mass. A verified splice can
+place a previously missing side at the recipient start itself.
+
+\emph{3. Sample informative action windows.}
+For each complete, nonoverlapping four-action chunk \(U_{it}\), let
+\(H_{it}\) contain the initial and current observations and the preceding
+chunk. Fit two ending classifiers on the other half of a two-fold
+lineage split. Choose the earliest chunk maximizing the increase in log
+probability assigned to the recorded side,
+\[
+ t_i^\star=\min\arg\max_t\log_2
+ \frac{\widehat p_{\rm after}(y_i\mid H_{it},U_{it})}
+      {\widehat p_{\rm before}(y_i\mid H_{it})}.
+\]
+After drawing \(i\sim\alpha^{\rm donor}\), sample a window start with
+\(\nu_i(t)=3/(4T_i)+\tfrac14\mathbf 1\{t=t_i^\star\}\) and use the
+corrected loss \(\ell_{it}(\theta)/(T_i\nu_i(t))\). Its expectation
+over \(t\) equals the uniform-time mean in \(\mathcal L\). An episode
+without a complete chunk or independent classifier support uses uniform
+times. The unlabeled starts and simulator replays are additional training
+resources for this method.
+
+The adjacent B-compatible rows show what happens when the alternative
+route disappears from the demonstrations. With a 90\% specialist,
+donor-diverse BC reaches \(91.9\%\). With the 100\% specialist, it adds
+42--47 verified trajectories per bank, clears on \(98.0\%\) of attempts,
+and offers the requested route in \(92.6\%\) of four-candidate pools.
+This last number measures what a selector could choose from the learned
+policy's proposals. It includes the joint effects of verified splicing,
+local weighting, and action sampling. Appendix~\ref{app:bc-budgets}
+reports how starting-state upsampling changes with larger original banks.
 \FloatBarrier
 
 \subsubsection{Unlabeled expert trajectories}

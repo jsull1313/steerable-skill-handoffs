@@ -1,0 +1,159 @@
+{
+  "remote_run": "/oscar/scratch/jsulli41/plunger-bc/atlas-verified-handoff-20261207-IpPdSx",
+  "control_million": "atlas-fair-bc-20261207a",
+  "control_10k": "atlas-fair-n10000-20261207a",
+  "expert_banks": "atlas-native-bc-20261207a",
+  "cases": {
+    "4": 1000000,
+    "17": 10000,
+    "11": 10000
+  },
+  "compared_arms": [
+    "archived-nearest",
+    "adaptive",
+    "splice-nearest",
+    "splice-adaptive"
+  ],
+  "training": {
+    "width": 128,
+    "updates": 200000,
+    "seed": 0,
+    "batch_size": 256,
+    "ordinary_chunks": 192,
+    "focused_chunks": 64,
+    "ema_half_life": 1000
+  },
+  "acquisition": {
+    "recipient_limits": {
+      "4": 8192,
+      "17": 2048,
+      "11": 2048
+    },
+    "max_attempts_per_recipient": 6,
+    "reset_selection": "half uniformly at random, half by same-band distance to an opposite direction; ties randomized",
+    "start_label_access": "selected bank only",
+    "acceptance": "requires executed opposite outcome after donation",
+    "lineage": "connected components of shared recipient and donor episode IDs"
+  },
+  "evaluation": {
+    "starts": 512,
+    "repeats": 256,
+    "layout_seed": 871332,
+    "noise_seed": 871334,
+    "baseline_audit_job": 10243844
+  },
+  "scipy_version": "1.17.1",
+  "source_sha256": {
+    "studies/atlas_bc/verified_splices.py": "34a184de98b8302ab64609827896138f5f27dae1c7692b12d5d557a27274ba3e",
+    "studies/atlas_bc/verified_trial.py": "556bd4e9227a3c6444ebdefd2311248a15f94d2bb50d3563c2202ee4cf4f628a",
+    "studies/atlas_bc/verified_job.sh": "e1f82d19fa25c30dd7f3f6e6dabb0e113c50c85309c6d0f7ef5717af7f32109f",
+    "studies/atlas_bc/fair_training.py": "a0151a07924bd5871ff88d6566d66159ca9f6d18cfe56707a93721b3e49dc762"
+  },
+  "slurm_jobs": [
+    {
+      "stage": "prepare",
+      "index": 0,
+      "id": 10243804
+    },
+    {
+      "stage": "fit",
+      "index": 0,
+      "id": 10243805
+    },
+    {
+      "stage": "eval",
+      "index": 0,
+      "id": 10243806
+    },
+    {
+      "stage": "fit",
+      "index": 1,
+      "id": 10243807
+    },
+    {
+      "stage": "eval",
+      "index": 1,
+      "id": 10243808
+    },
+    {
+      "stage": "fit",
+      "index": 2,
+      "id": 10243809
+    },
+    {
+      "stage": "eval",
+      "index": 2,
+      "id": 10243810
+    },
+    {
+      "stage": "prepare",
+      "index": 1,
+      "id": 10243811
+    },
+    {
+      "stage": "fit",
+      "index": 3,
+      "id": 10243812
+    },
+    {
+      "stage": "eval",
+      "index": 3,
+      "id": 10243813
+    },
+    {
+      "stage": "fit",
+      "index": 4,
+      "id": 10243814
+    },
+    {
+      "stage": "eval",
+      "index": 4,
+      "id": 10243815
+    },
+    {
+      "stage": "fit",
+      "index": 5,
+      "id": 10243816
+    },
+    {
+      "stage": "eval",
+      "index": 5,
+      "id": 10243817
+    },
+    {
+      "stage": "prepare",
+      "index": 2,
+      "id": 10243818
+    },
+    {
+      "stage": "fit",
+      "index": 6,
+      "id": 10243819
+    },
+    {
+      "stage": "eval",
+      "index": 6,
+      "id": 10243820
+    },
+    {
+      "stage": "fit",
+      "index": 7,
+      "id": 10243821
+    },
+    {
+      "stage": "eval",
+      "index": 7,
+      "id": 10243822
+    },
+    {
+      "stage": "fit",
+      "index": 8,
+      "id": 10243823
+    },
+    {
+      "stage": "eval",
+      "index": 8,
+      "id": 10243824
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "seed": 7,
+  "design_files": {
+    "right90": {
+      "old_design": "a732d76ee505a2ee3ed6b1078fad7df3b81410d02d439b12cc603a1351579796",
+      "new_design": "786cfb0e67a77c9854eda4be37d927ad0d8cceef3c15edef93e21a0de16382c5"
+    },
+    "ramp": {
+      "old_design": "8b7d15ad22037b7a92f72e9e0aff5a91a88a07995c8b422be0c1a2ed36a287cd",
+      "new_design": "769d09f23fff8b9053f40f6f02fa5afb4aa906bb0365e06514917226c1b7fb52"
+    },
+    "specialist": {
+      "old_design": "7f89750cc1092dd9b5a3f2352bac81208d1af9c9418057d2aa127dae4c6b5c6f",
+      "new_design": "caf9c72647a40f2e3b0f4ffeb8c4ea87c7695a9d22629c56a7371a59ee59ad9f"
+    }
+  },
+  "layouts": 128,
+  "repeats": 64,
+  "bootstrap_draws": 2000,
+  "interval_unit": "paired held-out layout, conditional on the single training seed"
+}

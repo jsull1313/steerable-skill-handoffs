@@ -1,0 +1,58 @@
+{
+  "oscar_time": "2026-12-08T01:59:03-05:00",
+  "prepared_banks": 75,
+  "failed_tasks_at_check": 0,
+  "models": {
+    "mlp-small": {
+      "job_id": 10258559,
+      "running_workers": 8,
+      "checkpoint_observed": true,
+      "methods_with_validated_rollout_panels": 4
+    },
+    "mlp-standard": {
+      "job_id": 10258560,
+      "running_workers": 10,
+      "checkpoint_observed": true,
+      "methods_with_validated_rollout_panels": 4
+    },
+    "ddpm-act-small": {
+      "job_id": 10258561,
+      "running_workers": 10,
+      "checkpoint_observed": true,
+      "methods_with_validated_rollout_panels": 4
+    },
+    "ddpm-act-standard": {
+      "job_id": 10258562,
+      "running_workers": 10,
+      "checkpoint_observed": true,
+      "methods_with_validated_rollout_panels": 4
+    },
+    "temporal-unet-small": {
+      "job_id": 10258563,
+      "running_workers": 9,
+      "checkpoint_observed": true,
+      "methods_with_validated_rollout_panels": 3
+    },
+    "temporal-unet-standard": {
+      "job_id": 10258564,
+      "running_workers": 2,
+      "checkpoint_observed": true,
+      "methods_with_validated_rollout_panels": 0
+    }
+  },
+  "checks": {
+    "surface_trials": 10240,
+    "repeated_panel": [
+      192,
+      32
+    ],
+    "fitted_grid_per_field": [
+      2,
+      256,
+      128
+    ],
+    "standard_unet": "Production EMA checkpoint present. First evaluation still pending at last successful read."
+  },
+  "concurrency": "Workers release in waves. Per-array throttle adjusted to eight during startup.",
+  "report_job": 10258716
+}

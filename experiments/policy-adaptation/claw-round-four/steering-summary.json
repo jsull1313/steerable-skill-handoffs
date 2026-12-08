@@ -1,0 +1,3110 @@
+{
+  "continue_p25": {
+    "adaptive_minus_control": {
+      "ordinary": {
+        "delta": 0.328125,
+        "layout_interval": [
+          0.3111979166666667,
+          0.3450520833333333
+        ],
+        "by_fit": [
+          0.3046875,
+          0.359375,
+          0.3203125
+        ]
+      },
+      "matched_fixed_or_pickup": {
+        "delta": 0.10546875,
+        "layout_interval": [
+          0.07616373697916667,
+          0.13671875
+        ],
+        "by_fit": [
+          0.0810546875,
+          0.115234375,
+          0.1201171875
+        ]
+      },
+      "matched_yoked": {
+        "delta": 0.27115885416666663,
+        "layout_interval": [
+          0.251953125,
+          0.2897135416666667
+        ],
+        "by_fit": [
+          0.24609375,
+          0.2900390625,
+          0.27734375
+        ]
+      },
+      "yoked_four": {
+        "delta": 0.2861328125,
+        "layout_interval": [
+          0.2685546875,
+          0.3043619791666667
+        ],
+        "by_fit": [
+          0.2587890625,
+          0.3134765625,
+          0.2861328125
+        ]
+      },
+      "pickup_four": {
+        "delta": 0.18294270833333334,
+        "layout_interval": [
+          0.15885416666666669,
+          0.20865885416666666
+        ],
+        "by_fit": [
+          0.1650390625,
+          0.197265625,
+          0.1865234375
+        ]
+      }
+    },
+    "fits": [
+      {
+        "seed": 0,
+        "control": "pickup",
+        "target": 26.37890625,
+        "metrics": {
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.65625,
+              "compatible": 0.65625,
+              "fire_rate": 1.0,
+              "motor_draws": 12.392578125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.997746407345403,
+              "end_to_end_ms_per_episode": 9.541650113533251
+            },
+            "test_C": {
+              "delivery": 0.62109375,
+              "compatible": 0.62109375,
+              "fire_rate": 1.0,
+              "motor_draws": 12.46484375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.096608561463654,
+              "end_to_end_ms_per_episode": 9.814122247917112
+            },
+            "latency_B": {
+              "delivery": 0.75,
+              "compatible": 0.75,
+              "fire_rate": 1.0,
+              "motor_draws": 12.5625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.456078436225653,
+              "end_to_end_ms_per_episode": 62.50053970143199
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 1.0,
+              "motor_draws": 12.375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.168743535876274,
+              "end_to_end_ms_per_episode": 86.63646294735372
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.56640625,
+              "compatible": 0.56640625,
+              "fire_rate": 0.71875,
+              "motor_draws": 11.623046875,
+              "critic_candidates": 2.875,
+              "a_ms_per_episode": 3.0124752229312435,
+              "end_to_end_ms_per_episode": 10.113261341757607
+            },
+            "test_C": {
+              "delivery": 0.5234375,
+              "compatible": 0.5234375,
+              "fire_rate": 0.748046875,
+              "motor_draws": 11.666015625,
+              "critic_candidates": 2.9921875,
+              "a_ms_per_episode": 3.008092760865111,
+              "end_to_end_ms_per_episode": 10.350888107495848
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.6875,
+              "motor_draws": 11.5,
+              "critic_candidates": 2.75,
+              "a_ms_per_episode": 16.758595360442996,
+              "end_to_end_ms_per_episode": 66.88888208009303
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.875,
+              "motor_draws": 12.0,
+              "critic_candidates": 3.5,
+              "a_ms_per_episode": 16.984081594273448,
+              "end_to_end_ms_per_episode": 86.48924762383103
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.73828125,
+              "compatible": 0.73828125,
+              "fire_rate": 1.0,
+              "motor_draws": 27.126953125,
+              "critic_candidates": 18.353515625,
+              "a_ms_per_episode": 4.398659446451347,
+              "end_to_end_ms_per_episode": 10.33526429819176
+            },
+            "test_C": {
+              "delivery": 0.70703125,
+              "compatible": 0.70703125,
+              "fire_rate": 1.0,
+              "motor_draws": 27.09375,
+              "critic_candidates": 18.63671875,
+              "a_ms_per_episode": 4.113432391022798,
+              "end_to_end_ms_per_episode": 10.27816041460028
+            },
+            "latency_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 1.0,
+              "motor_draws": 26.75,
+              "critic_candidates": 18.1875,
+              "a_ms_per_episode": 18.36211676709354,
+              "end_to_end_ms_per_episode": 53.17369685508311
+            },
+            "latency_C": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 1.0,
+              "motor_draws": 26.9375,
+              "critic_candidates": 18.1875,
+              "a_ms_per_episode": 18.76090746372938,
+              "end_to_end_ms_per_episode": 78.02241086028516
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.587890625,
+              "compatible": 0.587890625,
+              "fire_rate": 0.71875,
+              "motor_draws": 27.712890625,
+              "critic_candidates": 18.978515625,
+              "a_ms_per_episode": 4.063096828758717,
+              "end_to_end_ms_per_episode": 11.049142463889439
+            },
+            "test_C": {
+              "delivery": 0.52734375,
+              "compatible": 0.52734375,
+              "fire_rate": 0.748046875,
+              "motor_draws": 28.6640625,
+              "critic_candidates": 19.955078125,
+              "a_ms_per_episode": 4.186105303233489,
+              "end_to_end_ms_per_episode": 11.506225484481547
+            },
+            "latency_B": {
+              "delivery": 0.75,
+              "compatible": 0.75,
+              "fire_rate": 0.6875,
+              "motor_draws": 27.25,
+              "critic_candidates": 18.375,
+              "a_ms_per_episode": 17.84778106957674,
+              "end_to_end_ms_per_episode": 63.08575673028827
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.875,
+              "motor_draws": 32.0,
+              "critic_candidates": 23.5,
+              "a_ms_per_episode": 18.177499063313007,
+              "end_to_end_ms_per_episode": 82.70146907307208
+            }
+          },
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.822265625,
+              "compatible": 0.822265625,
+              "fire_rate": 0.880859375,
+              "motor_draws": 27.32421875,
+              "critic_candidates": 23.890625,
+              "a_ms_per_episode": 3.93870104016969,
+              "end_to_end_ms_per_episode": 9.328313419246115
+            },
+            "test_C": {
+              "delivery": 0.78515625,
+              "compatible": 0.78515625,
+              "fire_rate": 0.8828125,
+              "motor_draws": 27.4375,
+              "critic_candidates": 23.9765625,
+              "a_ms_per_episode": 3.992016092524864,
+              "end_to_end_ms_per_episode": 9.610891414922662
+            },
+            "latency_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 0.875,
+              "motor_draws": 27.75,
+              "critic_candidates": 24.25,
+              "a_ms_per_episode": 25.784319499507546,
+              "end_to_end_ms_per_episode": 61.67003000155091
+            },
+            "latency_C": {
+              "delivery": 0.75,
+              "compatible": 0.75,
+              "fire_rate": 0.9375,
+              "motor_draws": 26.9375,
+              "critic_candidates": 23.5,
+              "a_ms_per_episode": 25.033008074387908,
+              "end_to_end_ms_per_episode": 69.49830683879554
+            }
+          },
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.51953125,
+              "compatible": 0.51953125,
+              "fire_rate": 0.0,
+              "motor_draws": 9.40625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.5674944699858315,
+              "end_to_end_ms_per_episode": 9.992609266191721
+            },
+            "test_C": {
+              "delivery": 0.478515625,
+              "compatible": 0.478515625,
+              "fire_rate": 0.0,
+              "motor_draws": 9.40625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.5728635082487017,
+              "end_to_end_ms_per_episode": 10.206206650764216
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.0,
+              "motor_draws": 9.5625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 15.732222935184836,
+              "end_to_end_ms_per_episode": 65.56580774486065
+            },
+            "latency_C": {
+              "delivery": 0.3125,
+              "compatible": 0.3125,
+              "fire_rate": 0.0,
+              "motor_draws": 9.5625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 15.725156525149941,
+              "end_to_end_ms_per_episode": 94.6058772969991
+            }
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "control": "pickup",
+        "target": 26.91796875,
+        "metrics": {
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.861328125,
+              "compatible": 0.861328125,
+              "fire_rate": 0.869140625,
+              "motor_draws": 27.76953125,
+              "critic_candidates": 24.40625,
+              "a_ms_per_episode": 4.1630807318142615,
+              "end_to_end_ms_per_episode": 9.453614104131702
+            },
+            "test_C": {
+              "delivery": 0.8515625,
+              "compatible": 0.8515625,
+              "fire_rate": 0.859375,
+              "motor_draws": 28.158203125,
+              "critic_candidates": 24.71875,
+              "a_ms_per_episode": 4.314441270253155,
+              "end_to_end_ms_per_episode": 9.59340084955329
+            },
+            "latency_B": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 0.875,
+              "motor_draws": 27.25,
+              "critic_candidates": 23.5,
+              "a_ms_per_episode": 27.283366536721587,
+              "end_to_end_ms_per_episode": 69.17257187888026
+            },
+            "latency_C": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 0.8125,
+              "motor_draws": 27.75,
+              "critic_candidates": 25.0,
+              "a_ms_per_episode": 27.467842679470778,
+              "end_to_end_ms_per_episode": 67.8868698887527
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.751953125,
+              "compatible": 0.751953125,
+              "fire_rate": 1.0,
+              "motor_draws": 27.06640625,
+              "critic_candidates": 18.4140625,
+              "a_ms_per_episode": 4.448408770258538,
+              "end_to_end_ms_per_episode": 10.774874222988728
+            },
+            "test_C": {
+              "delivery": 0.73046875,
+              "compatible": 0.73046875,
+              "fire_rate": 1.0,
+              "motor_draws": 27.5625,
+              "critic_candidates": 18.5546875,
+              "a_ms_per_episode": 4.8621607857057825,
+              "end_to_end_ms_per_episode": 11.061348734074272
+            },
+            "latency_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 1.0,
+              "motor_draws": 26.125,
+              "critic_candidates": 18.25,
+              "a_ms_per_episode": 17.63591868802905,
+              "end_to_end_ms_per_episode": 54.31741988286376
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 28.1875,
+              "critic_candidates": 17.75,
+              "a_ms_per_episode": 21.661546546965837,
+              "end_to_end_ms_per_episode": 63.88739566318691
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.59375,
+              "compatible": 0.59375,
+              "fire_rate": 0.716796875,
+              "motor_draws": 27.97265625,
+              "critic_candidates": 19.228515625,
+              "a_ms_per_episode": 4.183229320915416,
+              "end_to_end_ms_per_episode": 11.41058922803495
+            },
+            "test_C": {
+              "delivery": 0.5390625,
+              "compatible": 0.5390625,
+              "fire_rate": 0.708984375,
+              "motor_draws": 28.212890625,
+              "critic_candidates": 19.345703125,
+              "a_ms_per_episode": 4.390699832583778,
+              "end_to_end_ms_per_episode": 12.398587983625475
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5,
+              "motor_draws": 22.0625,
+              "critic_candidates": 13.75,
+              "a_ms_per_episode": 17.797440057620406,
+              "end_to_end_ms_per_episode": 72.43345421738923
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.875,
+              "motor_draws": 30.6875,
+              "critic_candidates": 22.5,
+              "a_ms_per_episode": 18.66923156194389,
+              "end_to_end_ms_per_episode": 84.52002727426589
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.568359375,
+              "compatible": 0.568359375,
+              "fire_rate": 0.716796875,
+              "motor_draws": 11.76953125,
+              "critic_candidates": 2.8671875,
+              "a_ms_per_episode": 3.0333180620800704,
+              "end_to_end_ms_per_episode": 10.144168525584973
+            },
+            "test_C": {
+              "delivery": 0.517578125,
+              "compatible": 0.517578125,
+              "fire_rate": 0.708984375,
+              "motor_draws": 11.76953125,
+              "critic_candidates": 2.8359375,
+              "a_ms_per_episode": 3.273093607276678,
+              "end_to_end_ms_per_episode": 11.080341617343947
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5,
+              "motor_draws": 10.375,
+              "critic_candidates": 2.0,
+              "a_ms_per_episode": 17.465169774368405,
+              "end_to_end_ms_per_episode": 73.16944329068065
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.875,
+              "motor_draws": 11.5,
+              "critic_candidates": 3.5,
+              "a_ms_per_episode": 17.65482360497117,
+              "end_to_end_ms_per_episode": 88.86586129665375
+            }
+          },
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.681640625,
+              "compatible": 0.681640625,
+              "fire_rate": 1.0,
+              "motor_draws": 12.5390625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.3097381456173025,
+              "end_to_end_ms_per_episode": 10.3450015958515
+            },
+            "test_C": {
+              "delivery": 0.63671875,
+              "compatible": 0.63671875,
+              "fire_rate": 1.0,
+              "motor_draws": 12.740234375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.309459272713866,
+              "end_to_end_ms_per_episode": 9.926875311066397
+            },
+            "latency_B": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 1.0,
+              "motor_draws": 11.875,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.634371830150485,
+              "end_to_end_ms_per_episode": 59.46888355538249
+            },
+            "latency_C": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.9375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.272250028327107,
+              "end_to_end_ms_per_episode": 77.66317203640938
+            }
+          },
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.5234375,
+              "compatible": 0.5234375,
+              "fire_rate": 0.0,
+              "motor_draws": 9.564453125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.871661781682633,
+              "end_to_end_ms_per_episode": 11.085180820373353
+            },
+            "test_C": {
+              "delivery": 0.470703125,
+              "compatible": 0.470703125,
+              "fire_rate": 0.0,
+              "motor_draws": 9.564453125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.8181933739688247,
+              "end_to_end_ms_per_episode": 11.349171538313385
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.0,
+              "motor_draws": 8.875,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.842383563518524,
+              "end_to_end_ms_per_episode": 66.7773790191859
+            },
+            "latency_C": {
+              "delivery": 0.3125,
+              "compatible": 0.3125,
+              "fire_rate": 0.0,
+              "motor_draws": 8.875,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.691869029775262,
+              "end_to_end_ms_per_episode": 92.73612010292709
+            }
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "control": "pickup",
+        "target": 27.7734375,
+        "metrics": {
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.51953125,
+              "compatible": 0.51953125,
+              "fire_rate": 0.0,
+              "motor_draws": 9.4921875,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.8069701365893707,
+              "end_to_end_ms_per_episode": 10.436983495310415
+            },
+            "test_C": {
+              "delivery": 0.474609375,
+              "compatible": 0.474609375,
+              "fire_rate": 0.0,
+              "motor_draws": 9.4921875,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.743484546954278,
+              "end_to_end_ms_per_episode": 10.64996664354112
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.0,
+              "motor_draws": 9.3125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 16.629525227472186,
+              "end_to_end_ms_per_episode": 78.33136641420424
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.0,
+              "motor_draws": 9.3125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 16.668929951265454,
+              "end_to_end_ms_per_episode": 87.49614143744111
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.705078125,
+              "compatible": 0.705078125,
+              "fire_rate": 0.998046875,
+              "motor_draws": 28.109375,
+              "critic_candidates": 19.33984375,
+              "a_ms_per_episode": 4.9466816781205125,
+              "end_to_end_ms_per_episode": 11.72631315421313
+            },
+            "test_C": {
+              "delivery": 0.689453125,
+              "compatible": 0.689453125,
+              "fire_rate": 0.998046875,
+              "motor_draws": 28.22265625,
+              "critic_candidates": 19.59375,
+              "a_ms_per_episode": 4.575914521410596,
+              "end_to_end_ms_per_episode": 11.141566159494687
+            },
+            "latency_B": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 1.0,
+              "motor_draws": 27.75,
+              "critic_candidates": 19.5,
+              "a_ms_per_episode": 18.296215683221817,
+              "end_to_end_ms_per_episode": 57.84723628312349
+            },
+            "latency_C": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 1.0,
+              "motor_draws": 27.375,
+              "critic_candidates": 19.1875,
+              "a_ms_per_episode": 18.100289860740304,
+              "end_to_end_ms_per_episode": 57.40102659910917
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.541015625,
+              "compatible": 0.541015625,
+              "fire_rate": 0.599609375,
+              "motor_draws": 11.232421875,
+              "critic_candidates": 2.3984375,
+              "a_ms_per_episode": 3.160487860441208,
+              "end_to_end_ms_per_episode": 11.091912871052045
+            },
+            "test_C": {
+              "delivery": 0.521484375,
+              "compatible": 0.521484375,
+              "fire_rate": 0.61328125,
+              "motor_draws": 11.345703125,
+              "critic_candidates": 2.453125,
+              "a_ms_per_episode": 3.3425625442760065,
+              "end_to_end_ms_per_episode": 11.695112334564328
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.6875,
+              "motor_draws": 11.375,
+              "critic_candidates": 2.75,
+              "a_ms_per_episode": 17.45617692358792,
+              "end_to_end_ms_per_episode": 78.18644074723125
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.75,
+              "motor_draws": 11.5625,
+              "critic_candidates": 3.0,
+              "a_ms_per_episode": 16.85583731159568,
+              "end_to_end_ms_per_episode": 80.81520162522793
+            }
+          },
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.814453125,
+              "compatible": 0.814453125,
+              "fire_rate": 0.775390625,
+              "motor_draws": 28.7890625,
+              "critic_candidates": 25.625,
+              "a_ms_per_episode": 4.194477740384173,
+              "end_to_end_ms_per_episode": 9.663611745054368
+            },
+            "test_C": {
+              "delivery": 0.8203125,
+              "compatible": 0.8203125,
+              "fire_rate": 0.76953125,
+              "motor_draws": 28.779296875,
+              "critic_candidates": 25.734375,
+              "a_ms_per_episode": 4.582290603138972,
+              "end_to_end_ms_per_episode": 10.429944093630183
+            },
+            "latency_B": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 0.625,
+              "motor_draws": 31.0625,
+              "critic_candidates": 29.0,
+              "a_ms_per_episode": 31.738639576360583,
+              "end_to_end_ms_per_episode": 74.657934717834
+            },
+            "latency_C": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 0.6875,
+              "motor_draws": 30.4375,
+              "critic_candidates": 28.25,
+              "a_ms_per_episode": 30.86331090889871,
+              "end_to_end_ms_per_episode": 66.5745921432972
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.546875,
+              "compatible": 0.546875,
+              "fire_rate": 0.599609375,
+              "motor_draws": 27.537109375,
+              "critic_candidates": 18.541015625,
+              "a_ms_per_episode": 4.470977335586213,
+              "end_to_end_ms_per_episode": 12.260123919986654
+            },
+            "test_C": {
+              "delivery": 0.533203125,
+              "compatible": 0.533203125,
+              "fire_rate": 0.61328125,
+              "motor_draws": 28.03515625,
+              "critic_candidates": 19.1328125,
+              "a_ms_per_episode": 4.247598561050836,
+              "end_to_end_ms_per_episode": 11.686674544762354
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.6875,
+              "motor_draws": 33.0,
+              "critic_candidates": 21.8125,
+              "a_ms_per_episode": 23.998183431103826,
+              "end_to_end_ms_per_episode": 79.33881436474621
+            },
+            "latency_C": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.75,
+              "motor_draws": 31.1875,
+              "critic_candidates": 22.6875,
+              "a_ms_per_episode": 18.990611424669623,
+              "end_to_end_ms_per_episode": 79.19765007682145
+            }
+          },
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.640625,
+              "compatible": 0.640625,
+              "fire_rate": 0.998046875,
+              "motor_draws": 12.583984375,
+              "critic_candidates": 3.9921875,
+              "a_ms_per_episode": 3.6109218272031285,
+              "end_to_end_ms_per_episode": 11.012780880264472
+            },
+            "test_C": {
+              "delivery": 0.62109375,
+              "compatible": 0.62109375,
+              "fire_rate": 0.998046875,
+              "motor_draws": 12.3984375,
+              "critic_candidates": 3.9921875,
+              "a_ms_per_episode": 3.3167437213705853,
+              "end_to_end_ms_per_episode": 10.331423305615317
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 1.0,
+              "motor_draws": 12.3125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.520605120807886,
+              "end_to_end_ms_per_episode": 78.21581023745239
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 12.25,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.469511134549975,
+              "end_to_end_ms_per_episode": 66.75855768844485
+            }
+          }
+        }
+      }
+    ]
+  },
+  "continue_p100": {
+    "adaptive_minus_control": {
+      "ordinary": {
+        "delta": 0.37467447916666663,
+        "layout_interval": [
+          0.35807291666666663,
+          0.3899739583333333
+        ],
+        "by_fit": [
+          0.376953125,
+          0.3720703125,
+          0.375
+        ]
+      },
+      "matched_fixed_or_pickup": {
+        "delta": 0.15071614583333334,
+        "layout_interval": [
+          0.12141927083333333,
+          0.18001302083333331
+        ],
+        "by_fit": [
+          0.15234375,
+          0.1201171875,
+          0.1796875
+        ]
+      },
+      "matched_yoked": {
+        "delta": 0.3225911458333333,
+        "layout_interval": [
+          0.3037109375,
+          0.341796875
+        ],
+        "by_fit": [
+          0.32421875,
+          0.3173828125,
+          0.326171875
+        ]
+      },
+      "yoked_four": {
+        "delta": 0.3330078125,
+        "layout_interval": [
+          0.3141276041666667,
+          0.3518880208333333
+        ],
+        "by_fit": [
+          0.3359375,
+          0.326171875,
+          0.3369140625
+        ]
+      },
+      "pickup_four": {
+        "delta": 0.22884114583333331,
+        "layout_interval": [
+          0.205078125,
+          0.2529378255208334
+        ],
+        "by_fit": [
+          0.2373046875,
+          0.2080078125,
+          0.2412109375
+        ]
+      }
+    },
+    "fits": [
+      {
+        "seed": 0,
+        "control": "pickup",
+        "target": 27.16015625,
+        "metrics": {
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.65625,
+              "compatible": 0.65625,
+              "fire_rate": 1.0,
+              "motor_draws": 12.40625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.0821899490547366,
+              "end_to_end_ms_per_episode": 9.831447903707158
+            },
+            "test_C": {
+              "delivery": 0.62109375,
+              "compatible": 0.62109375,
+              "fire_rate": 1.0,
+              "motor_draws": 12.400390625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.094812716881279,
+              "end_to_end_ms_per_episode": 10.038930202426855
+            },
+            "latency_B": {
+              "delivery": 0.75,
+              "compatible": 0.75,
+              "fire_rate": 1.0,
+              "motor_draws": 12.5625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.98474881798029,
+              "end_to_end_ms_per_episode": 65.80662121996284
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 1.0,
+              "motor_draws": 12.375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.35651004128158,
+              "end_to_end_ms_per_episode": 87.60001347400248
+            }
+          },
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.51953125,
+              "compatible": 0.51953125,
+              "fire_rate": 0.0,
+              "motor_draws": 9.40625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.649787209520582,
+              "end_to_end_ms_per_episode": 10.2787116120453
+            },
+            "test_C": {
+              "delivery": 0.478515625,
+              "compatible": 0.478515625,
+              "fire_rate": 0.0,
+              "motor_draws": 9.40625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.6670266743167304,
+              "end_to_end_ms_per_episode": 10.573188614216633
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.0,
+              "motor_draws": 9.5625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 16.133069060742855,
+              "end_to_end_ms_per_episode": 69.54943365417421
+            },
+            "latency_C": {
+              "delivery": 0.3125,
+              "compatible": 0.3125,
+              "fire_rate": 0.0,
+              "motor_draws": 9.5625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 16.187447123229504,
+              "end_to_end_ms_per_episode": 96.057667164132
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.560546875,
+              "compatible": 0.560546875,
+              "fire_rate": 0.7265625,
+              "motor_draws": 11.5859375,
+              "critic_candidates": 2.90625,
+              "a_ms_per_episode": 3.0587068977183662,
+              "end_to_end_ms_per_episode": 10.468944572494365
+            },
+            "test_C": {
+              "delivery": 0.51953125,
+              "compatible": 0.51953125,
+              "fire_rate": 0.7109375,
+              "motor_draws": 11.556640625,
+              "critic_candidates": 2.84375,
+              "a_ms_per_episode": 3.0235190788516775,
+              "end_to_end_ms_per_episode": 10.636226739734411
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.6875,
+              "motor_draws": 11.625,
+              "critic_candidates": 2.75,
+              "a_ms_per_episode": 17.3768256790936,
+              "end_to_end_ms_per_episode": 70.32370707020164
+            },
+            "latency_C": {
+              "delivery": 0.375,
+              "compatible": 0.375,
+              "fire_rate": 0.875,
+              "motor_draws": 12.0,
+              "critic_candidates": 3.5,
+              "a_ms_per_episode": 17.434431239962578,
+              "end_to_end_ms_per_episode": 93.6487449798733
+            }
+          },
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.8828125,
+              "compatible": 0.8828125,
+              "fire_rate": 0.814453125,
+              "motor_draws": 28.841796875,
+              "critic_candidates": 25.859375,
+              "a_ms_per_episode": 4.191171807178762,
+              "end_to_end_ms_per_episode": 9.299171841121279
+            },
+            "test_C": {
+              "delivery": 0.869140625,
+              "compatible": 0.869140625,
+              "fire_rate": 0.822265625,
+              "motor_draws": 28.708984375,
+              "critic_candidates": 25.6875,
+              "a_ms_per_episode": 4.206137215078343,
+              "end_to_end_ms_per_episode": 9.431008642422967
+            },
+            "latency_B": {
+              "delivery": 0.9375,
+              "compatible": 0.9375,
+              "fire_rate": 0.6875,
+              "motor_draws": 30.8125,
+              "critic_candidates": 28.25,
+              "a_ms_per_episode": 28.606493026018143,
+              "end_to_end_ms_per_episode": 60.91825570911169
+            },
+            "latency_C": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 0.8125,
+              "motor_draws": 29.5,
+              "critic_candidates": 26.5,
+              "a_ms_per_episode": 27.704460779204965,
+              "end_to_end_ms_per_episode": 63.27080447226763
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.73828125,
+              "compatible": 0.73828125,
+              "fire_rate": 1.0,
+              "motor_draws": 27.92578125,
+              "critic_candidates": 19.2265625,
+              "a_ms_per_episode": 4.474849498365074,
+              "end_to_end_ms_per_episode": 10.598204244161025
+            },
+            "test_C": {
+              "delivery": 0.708984375,
+              "compatible": 0.708984375,
+              "fire_rate": 1.0,
+              "motor_draws": 28.001953125,
+              "critic_candidates": 19.509765625,
+              "a_ms_per_episode": 4.29276952490909,
+              "end_to_end_ms_per_episode": 10.651299569872208
+            },
+            "latency_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 1.0,
+              "motor_draws": 27.4375,
+              "critic_candidates": 18.875,
+              "a_ms_per_episode": 18.971119774505496,
+              "end_to_end_ms_per_episode": 55.71181955747306
+            },
+            "latency_C": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 1.0,
+              "motor_draws": 27.6875,
+              "critic_candidates": 18.875,
+              "a_ms_per_episode": 19.33782105334103,
+              "end_to_end_ms_per_episode": 79.91751120425761
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.58984375,
+              "compatible": 0.58984375,
+              "fire_rate": 0.7265625,
+              "motor_draws": 29.16796875,
+              "critic_candidates": 20.41015625,
+              "a_ms_per_episode": 4.252167971571907,
+              "end_to_end_ms_per_episode": 11.482616784633137
+            },
+            "test_C": {
+              "delivery": 0.513671875,
+              "compatible": 0.513671875,
+              "fire_rate": 0.7109375,
+              "motor_draws": 28.83203125,
+              "critic_candidates": 20.087890625,
+              "a_ms_per_episode": 4.275897248589899,
+              "end_to_end_ms_per_episode": 11.893666836840566
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 0.6875,
+              "motor_draws": 27.4375,
+              "critic_candidates": 18.75,
+              "a_ms_per_episode": 18.219379242509604,
+              "end_to_end_ms_per_episode": 76.60636957734823
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.875,
+              "motor_draws": 33.0625,
+              "critic_candidates": 24.375,
+              "a_ms_per_episode": 19.239083165302873,
+              "end_to_end_ms_per_episode": 89.83774902299047
+            }
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "control": "pickup",
+        "target": 27.91796875,
+        "metrics": {
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.5234375,
+              "compatible": 0.5234375,
+              "fire_rate": 0.0,
+              "motor_draws": 9.564453125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.73043066408718,
+              "end_to_end_ms_per_episode": 10.326761708711274
+            },
+            "test_C": {
+              "delivery": 0.470703125,
+              "compatible": 0.470703125,
+              "fire_rate": 0.0,
+              "motor_draws": 9.564453125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.700506280234549,
+              "end_to_end_ms_per_episode": 10.543092605075799
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.0,
+              "motor_draws": 8.875,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 16.13249583169818,
+              "end_to_end_ms_per_episode": 71.06580282561481
+            },
+            "latency_C": {
+              "delivery": 0.3125,
+              "compatible": 0.3125,
+              "fire_rate": 0.0,
+              "motor_draws": 8.875,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 15.724984696134925,
+              "end_to_end_ms_per_episode": 100.57191667146981
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.625,
+              "motor_draws": 11.55859375,
+              "critic_candidates": 2.5,
+              "a_ms_per_episode": 3.344800279592164,
+              "end_to_end_ms_per_episode": 11.22594870685134
+            },
+            "test_C": {
+              "delivery": 0.5234375,
+              "compatible": 0.5234375,
+              "fire_rate": 0.6796875,
+              "motor_draws": 11.623046875,
+              "critic_candidates": 2.71875,
+              "a_ms_per_episode": 3.0843778658891097,
+              "end_to_end_ms_per_episode": 10.629470758431125
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5,
+              "motor_draws": 10.375,
+              "critic_candidates": 2.0,
+              "a_ms_per_episode": 15.810437966138124,
+              "end_to_end_ms_per_episode": 68.95759259350598
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.875,
+              "motor_draws": 11.5,
+              "critic_candidates": 3.5,
+              "a_ms_per_episode": 16.365163726732135,
+              "end_to_end_ms_per_episode": 89.76742625236511
+            }
+          },
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.880859375,
+              "compatible": 0.880859375,
+              "fire_rate": 0.76953125,
+              "motor_draws": 29.44921875,
+              "critic_candidates": 26.6875,
+              "a_ms_per_episode": 4.366497101727873,
+              "end_to_end_ms_per_episode": 9.64312697033165
+            },
+            "test_C": {
+              "delivery": 0.857421875,
+              "compatible": 0.857421875,
+              "fire_rate": 0.759765625,
+              "motor_draws": 29.791015625,
+              "critic_candidates": 26.90625,
+              "a_ms_per_episode": 4.765658035466913,
+              "end_to_end_ms_per_episode": 10.423064966744278
+            },
+            "latency_B": {
+              "delivery": 0.9375,
+              "compatible": 0.9375,
+              "fire_rate": 0.75,
+              "motor_draws": 28.125,
+              "critic_candidates": 25.75,
+              "a_ms_per_episode": 29.00533634237945,
+              "end_to_end_ms_per_episode": 62.73355497978628
+            },
+            "latency_C": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 0.75,
+              "motor_draws": 28.4375,
+              "critic_candidates": 26.0,
+              "a_ms_per_episode": 27.622888330370188,
+              "end_to_end_ms_per_episode": 70.53600158542395
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.759765625,
+              "compatible": 0.759765625,
+              "fire_rate": 1.0,
+              "motor_draws": 28.142578125,
+              "critic_candidates": 19.453125,
+              "a_ms_per_episode": 4.447536506631877,
+              "end_to_end_ms_per_episode": 10.24943698575953
+            },
+            "test_C": {
+              "delivery": 0.73828125,
+              "compatible": 0.73828125,
+              "fire_rate": 1.0,
+              "motor_draws": 28.5234375,
+              "critic_candidates": 19.6484375,
+              "a_ms_per_episode": 4.8231843175017275,
+              "end_to_end_ms_per_episode": 11.032442504074425
+            },
+            "latency_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 1.0,
+              "motor_draws": 27.125,
+              "critic_candidates": 19.25,
+              "a_ms_per_episode": 19.97285382822156,
+              "end_to_end_ms_per_episode": 58.79233032464981
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 29.125,
+              "critic_candidates": 18.75,
+              "a_ms_per_episode": 24.36237852089107,
+              "end_to_end_ms_per_episode": 71.61229965277016
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.56640625,
+              "compatible": 0.56640625,
+              "fire_rate": 0.625,
+              "motor_draws": 28.1640625,
+              "critic_candidates": 19.140625,
+              "a_ms_per_episode": 4.520740629232023,
+              "end_to_end_ms_per_episode": 12.334048900811467
+            },
+            "test_C": {
+              "delivery": 0.537109375,
+              "compatible": 0.537109375,
+              "fire_rate": 0.6796875,
+              "motor_draws": 29.900390625,
+              "critic_candidates": 20.96484375,
+              "a_ms_per_episode": 4.333312950620893,
+              "end_to_end_ms_per_episode": 11.65951244183816
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5,
+              "motor_draws": 23.875,
+              "critic_candidates": 15.5625,
+              "a_ms_per_episode": 17.133507411926985,
+              "end_to_end_ms_per_episode": 71.83229876682162
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.875,
+              "motor_draws": 34.6875,
+              "critic_candidates": 26.6875,
+              "a_ms_per_episode": 19.30245035327971,
+              "end_to_end_ms_per_episode": 88.90892518684268
+            }
+          },
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.68359375,
+              "compatible": 0.68359375,
+              "fire_rate": 1.0,
+              "motor_draws": 12.517578125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.436496728681959,
+              "end_to_end_ms_per_episode": 10.419351383461617
+            },
+            "test_C": {
+              "delivery": 0.638671875,
+              "compatible": 0.638671875,
+              "fire_rate": 1.0,
+              "motor_draws": 12.720703125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.5656697073136456,
+              "end_to_end_ms_per_episode": 10.615883678838145
+            },
+            "latency_B": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 1.0,
+              "motor_draws": 11.875,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.685451613739133,
+              "end_to_end_ms_per_episode": 59.56424097530544
+            },
+            "latency_C": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.875,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.67614816688001,
+              "end_to_end_ms_per_episode": 79.10264632664621
+            }
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "control": "pickup",
+        "target": 26.27734375,
+        "metrics": {
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.88671875,
+              "compatible": 0.88671875,
+              "fire_rate": 0.890625,
+              "motor_draws": 27.5703125,
+              "critic_candidates": 23.8828125,
+              "a_ms_per_episode": 4.259583023667801,
+              "end_to_end_ms_per_episode": 9.28899544669548
+            },
+            "test_C": {
+              "delivery": 0.857421875,
+              "compatible": 0.857421875,
+              "fire_rate": 0.8828125,
+              "motor_draws": 27.5703125,
+              "critic_candidates": 23.9296875,
+              "a_ms_per_episode": 4.420406992721837,
+              "end_to_end_ms_per_episode": 9.589221575879492
+            },
+            "latency_B": {
+              "delivery": 0.75,
+              "compatible": 0.75,
+              "fire_rate": 0.6875,
+              "motor_draws": 30.3125,
+              "critic_candidates": 28.0,
+              "a_ms_per_episode": 29.61739501915872,
+              "end_to_end_ms_per_episode": 77.00969511643052
+            },
+            "latency_C": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 0.6875,
+              "motor_draws": 28.6875,
+              "critic_candidates": 26.25,
+              "a_ms_per_episode": 28.507892275229096,
+              "end_to_end_ms_per_episode": 69.65387309901416
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.576171875,
+              "compatible": 0.576171875,
+              "fire_rate": 0.736328125,
+              "motor_draws": 26.998046875,
+              "critic_candidates": 18.23046875,
+              "a_ms_per_episode": 4.469872779736761,
+              "end_to_end_ms_per_episode": 12.32353783416329
+            },
+            "test_C": {
+              "delivery": 0.515625,
+              "compatible": 0.515625,
+              "fire_rate": 0.74609375,
+              "motor_draws": 27.33203125,
+              "critic_candidates": 18.572265625,
+              "a_ms_per_episode": 4.390061934827827,
+              "end_to_end_ms_per_episode": 12.105406953196507
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.75,
+              "motor_draws": 29.625,
+              "critic_candidates": 18.375,
+              "a_ms_per_episode": 22.416156949475408,
+              "end_to_end_ms_per_episode": 75.92872413806617
+            },
+            "latency_C": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 0.9375,
+              "motor_draws": 31.75,
+              "critic_candidates": 23.125,
+              "a_ms_per_episode": 19.02879192493856,
+              "end_to_end_ms_per_episode": 73.18085362203419
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.548828125,
+              "compatible": 0.548828125,
+              "fire_rate": 0.736328125,
+              "motor_draws": 11.7265625,
+              "critic_candidates": 2.9453125,
+              "a_ms_per_episode": 3.364952193805948,
+              "end_to_end_ms_per_episode": 11.228719085920602
+            },
+            "test_C": {
+              "delivery": 0.521484375,
+              "compatible": 0.521484375,
+              "fire_rate": 0.74609375,
+              "motor_draws": 11.650390625,
+              "critic_candidates": 2.984375,
+              "a_ms_per_episode": 3.3987496135523543,
+              "end_to_end_ms_per_episode": 11.724216186848935
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.75,
+              "motor_draws": 11.5625,
+              "critic_candidates": 3.0,
+              "a_ms_per_episode": 17.631569877266884,
+              "end_to_end_ms_per_episode": 78.28268688172102
+            },
+            "latency_C": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.9375,
+              "motor_draws": 11.9375,
+              "critic_candidates": 3.75,
+              "a_ms_per_episode": 16.913114115595818,
+              "end_to_end_ms_per_episode": 76.11750508658588
+            }
+          },
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.51953125,
+              "compatible": 0.51953125,
+              "fire_rate": 0.0,
+              "motor_draws": 9.4921875,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.7683457810780965,
+              "end_to_end_ms_per_episode": 10.294408282788936
+            },
+            "test_C": {
+              "delivery": 0.474609375,
+              "compatible": 0.474609375,
+              "fire_rate": 0.0,
+              "motor_draws": 9.4921875,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.942958955827635,
+              "end_to_end_ms_per_episode": 11.36521920125233
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.0,
+              "motor_draws": 9.3125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 17.057265853509307,
+              "end_to_end_ms_per_episode": 79.4948076363653
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.0,
+              "motor_draws": 9.3125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 17.478051129728556,
+              "end_to_end_ms_per_episode": 91.12625336274505
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.701171875,
+              "compatible": 0.701171875,
+              "fire_rate": 0.998046875,
+              "motor_draws": 27.015625,
+              "critic_candidates": 18.1953125,
+              "a_ms_per_episode": 4.75622830708744,
+              "end_to_end_ms_per_episode": 11.314297189528588
+            },
+            "test_C": {
+              "delivery": 0.68359375,
+              "compatible": 0.68359375,
+              "fire_rate": 0.998046875,
+              "motor_draws": 27.08984375,
+              "critic_candidates": 18.46875,
+              "a_ms_per_episode": 4.428947257110849,
+              "end_to_end_ms_per_episode": 10.813693414092995
+            },
+            "latency_B": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 1.0,
+              "motor_draws": 26.125,
+              "critic_candidates": 17.875,
+              "a_ms_per_episode": 20.26260388083756,
+              "end_to_end_ms_per_episode": 61.835434986278415
+            },
+            "latency_C": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 1.0,
+              "motor_draws": 26.0625,
+              "critic_candidates": 17.875,
+              "a_ms_per_episode": 19.284390844404697,
+              "end_to_end_ms_per_episode": 60.08506543003023
+            }
+          },
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.640625,
+              "compatible": 0.640625,
+              "fire_rate": 0.998046875,
+              "motor_draws": 12.5703125,
+              "critic_candidates": 3.9921875,
+              "a_ms_per_episode": 3.568566018657293,
+              "end_to_end_ms_per_episode": 11.019718331226613
+            },
+            "test_C": {
+              "delivery": 0.62109375,
+              "compatible": 0.62109375,
+              "fire_rate": 0.998046875,
+              "motor_draws": 12.408203125,
+              "critic_candidates": 3.9921875,
+              "a_ms_per_episode": 3.320279938634485,
+              "end_to_end_ms_per_episode": 10.414063886855729
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 1.0,
+              "motor_draws": 12.375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.7452121861279,
+              "end_to_end_ms_per_episode": 78.28113343566656
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 12.25,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 17.47504179365933,
+              "end_to_end_ms_per_episode": 67.07899831235409
+            }
+          }
+        }
+      }
+    ]
+  },
+  "continue_adaptive_quarter_minus_full": {
+    "delta": -0.04654947916666666,
+    "layout_interval": [
+      -0.058276367187500004,
+      -0.035481770833333336
+    ],
+    "by_fit": [
+      -0.072265625,
+      -0.0126953125,
+      -0.0546875
+    ]
+  },
+  "expert04_p25": {
+    "adaptive_minus_control": {
+      "ordinary": {
+        "delta": 0.35123697916666663,
+        "layout_interval": [
+          0.33365885416666663,
+          0.36848958333333326
+        ],
+        "by_fit": [
+          0.3818359375,
+          0.3681640625,
+          0.3037109375
+        ]
+      },
+      "matched_fixed_or_pickup": {
+        "delta": 0.19498697916666666,
+        "layout_interval": [
+          0.15819498697916667,
+          0.23209635416666663
+        ],
+        "by_fit": [
+          0.21875,
+          0.2109375,
+          0.1552734375
+        ]
+      },
+      "matched_yoked": {
+        "delta": 0.30403645833333337,
+        "layout_interval": [
+          0.28255208333333337,
+          0.3251953125
+        ],
+        "by_fit": [
+          0.3310546875,
+          0.3203125,
+          0.2607421875
+        ]
+      },
+      "yoked_four": {
+        "delta": 0.31868489583333337,
+        "layout_interval": [
+          0.2998046875,
+          0.3382161458333333
+        ],
+        "by_fit": [
+          0.341796875,
+          0.3388671875,
+          0.275390625
+        ]
+      },
+      "pickup_four": {
+        "delta": 0.24055989583333331,
+        "layout_interval": [
+          0.21126302083333334,
+          0.2705078125
+        ],
+        "by_fit": [
+          0.2646484375,
+          0.2568359375,
+          0.2001953125
+        ]
+      }
+    },
+    "fits": [
+      {
+        "seed": 0,
+        "control": "pickup",
+        "target": 26.30078125,
+        "metrics": {
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.599609375,
+              "compatible": 0.599609375,
+              "fire_rate": 1.0,
+              "motor_draws": 11.837890625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.913383432314731,
+              "end_to_end_ms_per_episode": 10.07827482681023
+            },
+            "test_C": {
+              "delivery": 0.634765625,
+              "compatible": 0.634765625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.583984375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.7862846036441624,
+              "end_to_end_ms_per_episode": 9.70880537352059
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 11.75,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.537135699763894,
+              "end_to_end_ms_per_episode": 68.911278154701
+            },
+            "latency_C": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.5,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.193575924262404,
+              "end_to_end_ms_per_episode": 70.23390429094434
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.533203125,
+              "compatible": 0.533203125,
+              "fire_rate": 0.69140625,
+              "motor_draws": 10.84765625,
+              "critic_candidates": 2.765625,
+              "a_ms_per_episode": 2.794952117255889,
+              "end_to_end_ms_per_episode": 10.360516942455433
+            },
+            "test_C": {
+              "delivery": 0.546875,
+              "compatible": 0.546875,
+              "fire_rate": 0.669921875,
+              "motor_draws": 10.685546875,
+              "critic_candidates": 2.6796875,
+              "a_ms_per_episode": 2.813324630551506,
+              "end_to_end_ms_per_episode": 10.282606381224468
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5625,
+              "motor_draws": 10.5,
+              "critic_candidates": 2.25,
+              "a_ms_per_episode": 15.769693069159985,
+              "end_to_end_ms_per_episode": 68.1195396464318
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.75,
+              "motor_draws": 10.75,
+              "critic_candidates": 3.0,
+              "a_ms_per_episode": 15.557441860437393,
+              "end_to_end_ms_per_episode": 80.90532571077347
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.654296875,
+              "compatible": 0.654296875,
+              "fire_rate": 1.0,
+              "motor_draws": 27.115234375,
+              "critic_candidates": 18.9296875,
+              "a_ms_per_episode": 4.27974721242208,
+              "end_to_end_ms_per_episode": 11.00406983459834
+            },
+            "test_C": {
+              "delivery": 0.671875,
+              "compatible": 0.671875,
+              "fire_rate": 1.0,
+              "motor_draws": 26.529296875,
+              "critic_candidates": 18.96875,
+              "a_ms_per_episode": 3.84444443625398,
+              "end_to_end_ms_per_episode": 10.45862626779126
+            },
+            "latency_B": {
+              "delivery": 0.75,
+              "compatible": 0.75,
+              "fire_rate": 1.0,
+              "motor_draws": 26.625,
+              "critic_candidates": 18.8125,
+              "a_ms_per_episode": 17.72669958882034,
+              "end_to_end_ms_per_episode": 65.30607701279223
+            },
+            "latency_C": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 25.9375,
+              "critic_candidates": 18.5,
+              "a_ms_per_episode": 17.153395107015967,
+              "end_to_end_ms_per_episode": 72.56458164192736
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.546875,
+              "compatible": 0.546875,
+              "fire_rate": 0.69140625,
+              "motor_draws": 29.1953125,
+              "critic_candidates": 21.146484375,
+              "a_ms_per_episode": 3.9774082106305286,
+              "end_to_end_ms_per_episode": 11.490731383673847
+            },
+            "test_C": {
+              "delivery": 0.5546875,
+              "compatible": 0.5546875,
+              "fire_rate": 0.669921875,
+              "motor_draws": 28.6953125,
+              "critic_candidates": 20.701171875,
+              "a_ms_per_episode": 4.018065985292196,
+              "end_to_end_ms_per_episode": 11.464451934443787
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5625,
+              "motor_draws": 25.5625,
+              "critic_candidates": 17.3125,
+              "a_ms_per_episode": 16.927393153309822,
+              "end_to_end_ms_per_episode": 69.54422174021602
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.75,
+              "motor_draws": 30.875,
+              "critic_candidates": 23.1875,
+              "a_ms_per_episode": 16.765384934842587,
+              "end_to_end_ms_per_episode": 82.10068778134882
+            }
+          },
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.86328125,
+              "compatible": 0.86328125,
+              "fire_rate": 0.830078125,
+              "motor_draws": 27.576171875,
+              "critic_candidates": 24.78125,
+              "a_ms_per_episode": 3.8727302016923204,
+              "end_to_end_ms_per_episode": 9.157403721474111
+            },
+            "test_C": {
+              "delivery": 0.900390625,
+              "compatible": 0.900390625,
+              "fire_rate": 0.818359375,
+              "motor_draws": 27.435546875,
+              "critic_candidates": 25.1171875,
+              "a_ms_per_episode": 4.046355512400623,
+              "end_to_end_ms_per_episode": 8.95611169107724
+            },
+            "latency_B": {
+              "delivery": 0.9375,
+              "compatible": 0.9375,
+              "fire_rate": 0.8125,
+              "motor_draws": 28.1875,
+              "critic_candidates": 25.5,
+              "a_ms_per_episode": 26.10414451919496,
+              "end_to_end_ms_per_episode": 57.73866130039096
+            },
+            "latency_C": {
+              "delivery": 0.9375,
+              "compatible": 0.9375,
+              "fire_rate": 0.9375,
+              "motor_draws": 25.875,
+              "critic_candidates": 23.5,
+              "a_ms_per_episode": 23.893172619864345,
+              "end_to_end_ms_per_episode": 52.11429228074849
+            }
+          },
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.482421875,
+              "compatible": 0.482421875,
+              "fire_rate": 0.0,
+              "motor_draws": 8.67578125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.3540511610917747,
+              "end_to_end_ms_per_episode": 10.328351600037422
+            },
+            "test_C": {
+              "delivery": 0.517578125,
+              "compatible": 0.517578125,
+              "fire_rate": 0.0,
+              "motor_draws": 8.67578125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.3486372010665946,
+              "end_to_end_ms_per_episode": 10.061478613351937
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.8125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.753771014511585,
+              "end_to_end_ms_per_episode": 72.48445833101869
+            },
+            "latency_C": {
+              "delivery": 0.375,
+              "compatible": 0.375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.8125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.822256751358509,
+              "end_to_end_ms_per_episode": 90.4412663076073
+            }
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "control": "pickup",
+        "target": 26.1171875,
+        "metrics": {
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.8515625,
+              "compatible": 0.8515625,
+              "fire_rate": 0.84375,
+              "motor_draws": 27.451171875,
+              "critic_candidates": 24.5625,
+              "a_ms_per_episode": 3.8595404403167777,
+              "end_to_end_ms_per_episode": 9.150566780590452
+            },
+            "test_C": {
+              "delivery": 0.884765625,
+              "compatible": 0.884765625,
+              "fire_rate": 0.818359375,
+              "motor_draws": 27.283203125,
+              "critic_candidates": 24.9921875,
+              "a_ms_per_episode": 3.8746102873119526,
+              "end_to_end_ms_per_episode": 8.848046876664739
+            },
+            "latency_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 1.0,
+              "motor_draws": 25.5625,
+              "critic_candidates": 22.25,
+              "a_ms_per_episode": 24.650720646604896,
+              "end_to_end_ms_per_episode": 59.88532351329923
+            },
+            "latency_C": {
+              "delivery": 0.9375,
+              "compatible": 0.9375,
+              "fire_rate": 1.0,
+              "motor_draws": 24.75,
+              "critic_candidates": 22.25,
+              "a_ms_per_episode": 23.293236503377557,
+              "end_to_end_ms_per_episode": 51.71502102166414
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.65625,
+              "compatible": 0.65625,
+              "fire_rate": 1.0,
+              "motor_draws": 26.466796875,
+              "critic_candidates": 18.36328125,
+              "a_ms_per_episode": 4.249613775755279,
+              "end_to_end_ms_per_episode": 10.944823232421186
+            },
+            "test_C": {
+              "delivery": 0.658203125,
+              "compatible": 0.658203125,
+              "fire_rate": 1.0,
+              "motor_draws": 26.328125,
+              "critic_candidates": 18.63671875,
+              "a_ms_per_episode": 3.952731734898407,
+              "end_to_end_ms_per_episode": 10.595021420158446
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 26.1875,
+              "critic_candidates": 18.5,
+              "a_ms_per_episode": 17.548250500112772,
+              "end_to_end_ms_per_episode": 67.18449760228395
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 25.5,
+              "critic_candidates": 18.1875,
+              "a_ms_per_episode": 16.914108069613576,
+              "end_to_end_ms_per_episode": 66.18033885024488
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.54296875,
+              "compatible": 0.54296875,
+              "fire_rate": 0.69921875,
+              "motor_draws": 29.4609375,
+              "critic_candidates": 21.4140625,
+              "a_ms_per_episode": 3.982287729741074,
+              "end_to_end_ms_per_episode": 11.444832176493946
+            },
+            "test_C": {
+              "delivery": 0.552734375,
+              "compatible": 0.552734375,
+              "fire_rate": 0.671875,
+              "motor_draws": 28.865234375,
+              "critic_candidates": 20.775390625,
+              "a_ms_per_episode": 4.092108647455461,
+              "end_to_end_ms_per_episode": 11.432582257839385
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.625,
+              "motor_draws": 29.9375,
+              "critic_candidates": 19.375,
+              "a_ms_per_episode": 21.09260973520577,
+              "end_to_end_ms_per_episode": 64.94485610164702
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.75,
+              "motor_draws": 30.4375,
+              "critic_candidates": 22.875,
+              "a_ms_per_episode": 16.765380743891,
+              "end_to_end_ms_per_episode": 80.49937104806304
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.521484375,
+              "compatible": 0.521484375,
+              "fire_rate": 0.69921875,
+              "motor_draws": 10.8359375,
+              "critic_candidates": 2.796875,
+              "a_ms_per_episode": 2.6925061756628565,
+              "end_to_end_ms_per_episode": 10.269236867316067
+            },
+            "test_C": {
+              "delivery": 0.537109375,
+              "compatible": 0.537109375,
+              "fire_rate": 0.671875,
+              "motor_draws": 10.74609375,
+              "critic_candidates": 2.6875,
+              "a_ms_per_episode": 2.8183037429698743,
+              "end_to_end_ms_per_episode": 10.2826611182536
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.625,
+              "motor_draws": 10.5,
+              "critic_candidates": 2.5,
+              "a_ms_per_episode": 15.84435603581369,
+              "end_to_end_ms_per_episode": 66.0446030087769
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.75,
+              "motor_draws": 10.75,
+              "critic_candidates": 3.0,
+              "a_ms_per_episode": 15.746598364785314,
+              "end_to_end_ms_per_episode": 79.57666460424662
+            }
+          },
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.603515625,
+              "compatible": 0.603515625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.90625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.9797809329465963,
+              "end_to_end_ms_per_episode": 9.988225603592582
+            },
+            "test_C": {
+              "delivery": 0.619140625,
+              "compatible": 0.619140625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.7265625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.9017722263233736,
+              "end_to_end_ms_per_episode": 9.70714699360542
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.51473785750568,
+              "end_to_end_ms_per_episode": 71.25573069788516
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 11.375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.073980601504445,
+              "end_to_end_ms_per_episode": 65.5419216491282
+            }
+          },
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.490234375,
+              "compatible": 0.490234375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.720703125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.400427416432649,
+              "end_to_end_ms_per_episode": 10.255173263431061
+            },
+            "test_C": {
+              "delivery": 0.509765625,
+              "compatible": 0.509765625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.720703125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.373399169300683,
+              "end_to_end_ms_per_episode": 10.093152843182907
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.5625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.602737501263618,
+              "end_to_end_ms_per_episode": 74.84009815379977
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.5625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.519921038299799,
+              "end_to_end_ms_per_episode": 83.32687034271657
+            }
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "control": "pickup",
+        "target": 28.2578125,
+        "metrics": {
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.4765625,
+              "compatible": 0.4765625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.7578125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.238712455437053,
+              "end_to_end_ms_per_episode": 9.584903324139304
+            },
+            "test_C": {
+              "delivery": 0.5234375,
+              "compatible": 0.5234375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.7578125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.2055745212128386,
+              "end_to_end_ms_per_episode": 8.910597134672571
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.498120406642556,
+              "end_to_end_ms_per_episode": 75.77316835522652
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.483839739114046,
+              "end_to_end_ms_per_episode": 83.7352154776454
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.63671875,
+              "compatible": 0.63671875,
+              "fire_rate": 1.0,
+              "motor_draws": 28.615234375,
+              "critic_candidates": 20.470703125,
+              "a_ms_per_episode": 4.076214856468141,
+              "end_to_end_ms_per_episode": 10.136875971511472
+            },
+            "test_C": {
+              "delivery": 0.66015625,
+              "compatible": 0.66015625,
+              "fire_rate": 1.0,
+              "motor_draws": 28.439453125,
+              "critic_candidates": 20.763671875,
+              "a_ms_per_episode": 3.8513104373123497,
+              "end_to_end_ms_per_episode": 10.007716053223703
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 28.625,
+              "critic_candidates": 20.8125,
+              "a_ms_per_episode": 18.17641337402165,
+              "end_to_end_ms_per_episode": 69.43111098371446
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 27.875,
+              "critic_candidates": 20.5,
+              "a_ms_per_episode": 17.284273402765393,
+              "end_to_end_ms_per_episode": 67.01089022681117
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.517578125,
+              "compatible": 0.517578125,
+              "fire_rate": 0.5625,
+              "motor_draws": 10.427734375,
+              "critic_candidates": 2.25,
+              "a_ms_per_episode": 2.5169975124299526,
+              "end_to_end_ms_per_episode": 9.285382067901082
+            },
+            "test_C": {
+              "delivery": 0.5390625,
+              "compatible": 0.5390625,
+              "fire_rate": 0.5,
+              "motor_draws": 10.333984375,
+              "critic_candidates": 2.0,
+              "a_ms_per_episode": 2.626503694045823,
+              "end_to_end_ms_per_episode": 9.24702595511917
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 0.625,
+              "motor_draws": 10.5625,
+              "critic_candidates": 2.5,
+              "a_ms_per_episode": 15.678846975788474,
+              "end_to_end_ms_per_episode": 72.07931764423847
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.6875,
+              "motor_draws": 10.5,
+              "critic_candidates": 2.75,
+              "a_ms_per_episode": 15.35263704136014,
+              "end_to_end_ms_per_episode": 79.0427210740745
+            }
+          },
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.767578125,
+              "compatible": 0.767578125,
+              "fire_rate": 0.724609375,
+              "motor_draws": 28.646484375,
+              "critic_candidates": 26.09375,
+              "a_ms_per_episode": 3.823167397058569,
+              "end_to_end_ms_per_episode": 9.201322936860379
+            },
+            "test_C": {
+              "delivery": 0.83984375,
+              "compatible": 0.83984375,
+              "fire_rate": 0.716796875,
+              "motor_draws": 28.1640625,
+              "critic_candidates": 26.1328125,
+              "a_ms_per_episode": 3.7322421921999194,
+              "end_to_end_ms_per_episode": 8.688517758855596
+            },
+            "latency_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 0.875,
+              "motor_draws": 27.375,
+              "critic_candidates": 24.5,
+              "a_ms_per_episode": 25.983209256082773,
+              "end_to_end_ms_per_episode": 62.53634300082922
+            },
+            "latency_C": {
+              "delivery": 0.75,
+              "compatible": 0.75,
+              "fire_rate": 0.875,
+              "motor_draws": 26.3125,
+              "critic_candidates": 24.0,
+              "a_ms_per_episode": 24.689953308552504,
+              "end_to_end_ms_per_episode": 68.47525364719331
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.533203125,
+              "compatible": 0.533203125,
+              "fire_rate": 0.5625,
+              "motor_draws": 32.33984375,
+              "critic_candidates": 24.091796875,
+              "a_ms_per_episode": 4.009445590781979,
+              "end_to_end_ms_per_episode": 10.826544887095224
+            },
+            "test_C": {
+              "delivery": 0.552734375,
+              "compatible": 0.552734375,
+              "fire_rate": 0.5,
+              "motor_draws": 29.943359375,
+              "critic_candidates": 21.6015625,
+              "a_ms_per_episode": 3.958937646530103,
+              "end_to_end_ms_per_episode": 10.55366871150909
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 0.625,
+              "motor_draws": 34.9375,
+              "critic_candidates": 26.875,
+              "a_ms_per_episode": 17.285400070250034,
+              "end_to_end_ms_per_episode": 74.18334437534213
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.6875,
+              "motor_draws": 37.125,
+              "critic_candidates": 29.375,
+              "a_ms_per_episode": 17.138547031208873,
+              "end_to_end_ms_per_episode": 80.95746021717787
+            }
+          },
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.58203125,
+              "compatible": 0.58203125,
+              "fire_rate": 1.0,
+              "motor_draws": 11.9375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.848578522389289,
+              "end_to_end_ms_per_episode": 9.44447134679649
+            },
+            "test_C": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.6953125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.6220317886327393,
+              "end_to_end_ms_per_episode": 8.75738698960049
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.6875,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.607403056696057,
+              "end_to_end_ms_per_episode": 72.67098152078688
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 11.375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 15.969677362591028,
+              "end_to_end_ms_per_episode": 65.97843277268112
+            }
+          }
+        }
+      }
+    ]
+  },
+  "expert04_p100": {
+    "adaptive_minus_control": {
+      "ordinary": {
+        "delta": 0.3619791666666667,
+        "layout_interval": [
+          0.3444010416666667,
+          0.3785807291666667
+        ],
+        "by_fit": [
+          0.3974609375,
+          0.3154296875,
+          0.373046875
+        ]
+      },
+      "matched_fixed_or_pickup": {
+        "delta": 0.2060546875,
+        "layout_interval": [
+          0.17122395833333331,
+          0.2412109375
+        ],
+        "by_fit": [
+          0.2353515625,
+          0.1572265625,
+          0.2255859375
+        ]
+      },
+      "matched_yoked": {
+        "delta": 0.3115234375,
+        "layout_interval": [
+          0.2890625,
+          0.33365885416666663
+        ],
+        "by_fit": [
+          0.3525390625,
+          0.2666015625,
+          0.3154296875
+        ]
+      },
+      "yoked_four": {
+        "delta": 0.32389322916666663,
+        "layout_interval": [
+          0.3037109375,
+          0.3447265625
+        ],
+        "by_fit": [
+          0.3564453125,
+          0.2841796875,
+          0.3310546875
+        ]
+      },
+      "pickup_four": {
+        "delta": 0.2516276041666667,
+        "layout_interval": [
+          0.22330729166666669,
+          0.27897135416666663
+        ],
+        "by_fit": [
+          0.28125,
+          0.2041015625,
+          0.26953125
+        ]
+      }
+    },
+    "fits": [
+      {
+        "seed": 0,
+        "control": "pickup",
+        "target": 26.03125,
+        "metrics": {
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.59765625,
+              "compatible": 0.59765625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.923828125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.0891867354512215,
+              "end_to_end_ms_per_episode": 10.350939890486188
+            },
+            "test_C": {
+              "delivery": 0.634765625,
+              "compatible": 0.634765625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.578125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.803083298204001,
+              "end_to_end_ms_per_episode": 9.870947113086004
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 11.8125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.80816407315433,
+              "end_to_end_ms_per_episode": 69.64162085205317
+            },
+            "latency_C": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.5,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.09216071665287,
+              "end_to_end_ms_per_episode": 73.43861134722829
+            }
+          },
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.482421875,
+              "compatible": 0.482421875,
+              "fire_rate": 0.0,
+              "motor_draws": 8.67578125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.3963661733432673,
+              "end_to_end_ms_per_episode": 10.47443024435779
+            },
+            "test_C": {
+              "delivery": 0.517578125,
+              "compatible": 0.517578125,
+              "fire_rate": 0.0,
+              "motor_draws": 8.67578125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.4017699688556604,
+              "end_to_end_ms_per_episode": 10.302890012098942
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.8125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 15.033570816740394,
+              "end_to_end_ms_per_episode": 73.38626449927688
+            },
+            "latency_C": {
+              "delivery": 0.375,
+              "compatible": 0.375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.8125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 15.095751732587814,
+              "end_to_end_ms_per_episode": 94.15064519271255
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.533203125,
+              "compatible": 0.533203125,
+              "fire_rate": 0.701171875,
+              "motor_draws": 10.859375,
+              "critic_candidates": 2.8046875,
+              "a_ms_per_episode": 2.8379142095218413,
+              "end_to_end_ms_per_episode": 10.617539322993252
+            },
+            "test_C": {
+              "delivery": 0.548828125,
+              "compatible": 0.548828125,
+              "fire_rate": 0.673828125,
+              "motor_draws": 10.7265625,
+              "critic_candidates": 2.6953125,
+              "a_ms_per_episode": 2.854776037565898,
+              "end_to_end_ms_per_episode": 10.490445136383642
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5625,
+              "motor_draws": 10.3125,
+              "critic_candidates": 2.25,
+              "a_ms_per_episode": 15.902583254501224,
+              "end_to_end_ms_per_episode": 68.47023242153227
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.8125,
+              "motor_draws": 11.0,
+              "critic_candidates": 3.25,
+              "a_ms_per_episode": 16.185703221708536,
+              "end_to_end_ms_per_episode": 85.22633486427367
+            }
+          },
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 0.82421875,
+              "motor_draws": 27.779296875,
+              "critic_candidates": 25.046875,
+              "a_ms_per_episode": 3.917798836482689,
+              "end_to_end_ms_per_episode": 9.193659345328342
+            },
+            "test_C": {
+              "delivery": 0.919921875,
+              "compatible": 0.919921875,
+              "fire_rate": 0.822265625,
+              "motor_draws": 27.40625,
+              "critic_candidates": 25.1015625,
+              "a_ms_per_episode": 4.052461714309175,
+              "end_to_end_ms_per_episode": 8.908430943847634
+            },
+            "latency_B": {
+              "delivery": 0.9375,
+              "compatible": 0.9375,
+              "fire_rate": 0.875,
+              "motor_draws": 27.4375,
+              "critic_candidates": 24.5,
+              "a_ms_per_episode": 26.327165076509118,
+              "end_to_end_ms_per_episode": 58.409575605764985
+            },
+            "latency_C": {
+              "delivery": 0.9375,
+              "compatible": 0.9375,
+              "fire_rate": 0.875,
+              "motor_draws": 26.625,
+              "critic_candidates": 24.5,
+              "a_ms_per_episode": 24.919936433434486,
+              "end_to_end_ms_per_episode": 55.20070972852409
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.65234375,
+              "compatible": 0.65234375,
+              "fire_rate": 1.0,
+              "motor_draws": 26.521484375,
+              "critic_candidates": 18.333984375,
+              "a_ms_per_episode": 4.361043058452196,
+              "end_to_end_ms_per_episode": 11.172845923283603
+            },
+            "test_C": {
+              "delivery": 0.671875,
+              "compatible": 0.671875,
+              "fire_rate": 1.0,
+              "motor_draws": 26.181640625,
+              "critic_candidates": 18.626953125,
+              "a_ms_per_episode": 3.8481436713482253,
+              "end_to_end_ms_per_episode": 10.623184520227369
+            },
+            "latency_B": {
+              "delivery": 0.75,
+              "compatible": 0.75,
+              "fire_rate": 1.0,
+              "motor_draws": 26.0,
+              "critic_candidates": 18.1875,
+              "a_ms_per_episode": 17.892256611958146,
+              "end_to_end_ms_per_episode": 64.95953327976167
+            },
+            "latency_C": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 25.5625,
+              "critic_candidates": 18.1875,
+              "a_ms_per_episode": 17.14101852849126,
+              "end_to_end_ms_per_episode": 74.69987007789314
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.5390625,
+              "compatible": 0.5390625,
+              "fire_rate": 0.701171875,
+              "motor_draws": 28.65234375,
+              "critic_candidates": 20.5625,
+              "a_ms_per_episode": 4.056223806401249,
+              "end_to_end_ms_per_episode": 11.778455402236432
+            },
+            "test_C": {
+              "delivery": 0.55078125,
+              "compatible": 0.55078125,
+              "fire_rate": 0.673828125,
+              "motor_draws": 28.029296875,
+              "critic_candidates": 19.970703125,
+              "a_ms_per_episode": 4.10853537323419,
+              "end_to_end_ms_per_episode": 11.687982972944155
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5625,
+              "motor_draws": 24.5,
+              "critic_candidates": 16.4375,
+              "a_ms_per_episode": 16.817225608974695,
+              "end_to_end_ms_per_episode": 69.8358912486583
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.8125,
+              "motor_draws": 31.4375,
+              "critic_candidates": 23.8125,
+              "a_ms_per_episode": 17.36662513576448,
+              "end_to_end_ms_per_episode": 86.33822668343782
+            }
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "control": "pickup",
+        "target": 26.609375,
+        "metrics": {
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.490234375,
+              "compatible": 0.490234375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.720703125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.3136037998483516,
+              "end_to_end_ms_per_episode": 9.946840989869088
+            },
+            "test_C": {
+              "delivery": 0.509765625,
+              "compatible": 0.509765625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.720703125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.3108585010049865,
+              "end_to_end_ms_per_episode": 9.777059902262408
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.5625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.216462848708034,
+              "end_to_end_ms_per_episode": 73.96047795191407
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.5625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.214800437912345,
+              "end_to_end_ms_per_episode": 85.82180831581354
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.52734375,
+              "compatible": 0.52734375,
+              "fire_rate": 0.681640625,
+              "motor_draws": 10.82421875,
+              "critic_candidates": 2.7265625,
+              "a_ms_per_episode": 2.6772258715936914,
+              "end_to_end_ms_per_episode": 10.064660193165764
+            },
+            "test_C": {
+              "delivery": 0.53515625,
+              "compatible": 0.53515625,
+              "fire_rate": 0.6640625,
+              "motor_draws": 10.654296875,
+              "critic_candidates": 2.65625,
+              "a_ms_per_episode": 2.5939224069588818,
+              "end_to_end_ms_per_episode": 9.888593405776192
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5625,
+              "motor_draws": 10.3125,
+              "critic_candidates": 2.25,
+              "a_ms_per_episode": 15.219166642054915,
+              "end_to_end_ms_per_episode": 65.53325150161982
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.6875,
+              "motor_draws": 10.5625,
+              "critic_candidates": 2.75,
+              "a_ms_per_episode": 15.212480211630464,
+              "end_to_end_ms_per_episode": 81.24410198070109
+            }
+          },
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.80078125,
+              "compatible": 0.80078125,
+              "fire_rate": 0.810546875,
+              "motor_draws": 27.5859375,
+              "critic_candidates": 24.7578125,
+              "a_ms_per_episode": 3.750322910491377,
+              "end_to_end_ms_per_episode": 9.30413630703697
+            },
+            "test_C": {
+              "delivery": 0.830078125,
+              "compatible": 0.830078125,
+              "fire_rate": 0.814453125,
+              "motor_draws": 27.126953125,
+              "critic_candidates": 24.703125,
+              "a_ms_per_episode": 3.754062418011017,
+              "end_to_end_ms_per_episode": 9.032733680214733
+            },
+            "latency_B": {
+              "delivery": 0.8125,
+              "compatible": 0.8125,
+              "fire_rate": 0.8125,
+              "motor_draws": 27.25,
+              "critic_candidates": 24.5,
+              "a_ms_per_episode": 24.78712354786694,
+              "end_to_end_ms_per_episode": 64.77415631525218
+            },
+            "latency_C": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 0.875,
+              "motor_draws": 26.5625,
+              "critic_candidates": 24.5,
+              "a_ms_per_episode": 23.719769436866045,
+              "end_to_end_ms_per_episode": 57.8079866245389
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.65625,
+              "compatible": 0.65625,
+              "fire_rate": 1.0,
+              "motor_draws": 26.880859375,
+              "critic_candidates": 18.962890625,
+              "a_ms_per_episode": 3.8972507463768125,
+              "end_to_end_ms_per_episode": 10.426479624584317
+            },
+            "test_C": {
+              "delivery": 0.66015625,
+              "compatible": 0.66015625,
+              "fire_rate": 1.0,
+              "motor_draws": 26.873046875,
+              "critic_candidates": 19.255859375,
+              "a_ms_per_episode": 3.7419249492813833,
+              "end_to_end_ms_per_episode": 10.214320704108104
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 26.4375,
+              "critic_candidates": 18.875,
+              "a_ms_per_episode": 16.97110361419618,
+              "end_to_end_ms_per_episode": 66.83170539326966
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 25.25,
+              "critic_candidates": 17.9375,
+              "a_ms_per_episode": 16.495308838784695,
+              "end_to_end_ms_per_episode": 67.3746895045042
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.54296875,
+              "compatible": 0.54296875,
+              "fire_rate": 0.681640625,
+              "motor_draws": 28.802734375,
+              "critic_candidates": 20.716796875,
+              "a_ms_per_episode": 3.8676502445014194,
+              "end_to_end_ms_per_episode": 11.158667453855742
+            },
+            "test_C": {
+              "delivery": 0.5546875,
+              "compatible": 0.5546875,
+              "fire_rate": 0.6640625,
+              "motor_draws": 28.4375,
+              "critic_candidates": 20.4296875,
+              "a_ms_per_episode": 3.808177527389489,
+              "end_to_end_ms_per_episode": 10.986815315845888
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.5625,
+              "motor_draws": 25.375,
+              "critic_candidates": 17.3125,
+              "a_ms_per_episode": 16.25128951855004,
+              "end_to_end_ms_per_episode": 66.43811520189047
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.6875,
+              "motor_draws": 29.0625,
+              "critic_candidates": 21.4375,
+              "a_ms_per_episode": 16.24829601496458,
+              "end_to_end_ms_per_episode": 82.32260961085558
+            }
+          },
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.603515625,
+              "compatible": 0.603515625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.8984375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.8629211883526295,
+              "end_to_end_ms_per_episode": 9.755482577020302
+            },
+            "test_C": {
+              "delivery": 0.619140625,
+              "compatible": 0.619140625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.6484375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.7049655400332995,
+              "end_to_end_ms_per_episode": 9.440872512641363
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.5625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 15.93628735281527,
+              "end_to_end_ms_per_episode": 70.48366405069828
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 11.375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 15.598523197695613,
+              "end_to_end_ms_per_episode": 66.2766876630485
+            }
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "control": "pickup",
+        "target": 26.109375,
+        "metrics": {
+          "adaptive": {
+            "test_B": {
+              "delivery": 0.837890625,
+              "compatible": 0.837890625,
+              "fire_rate": 0.861328125,
+              "motor_draws": 27.40625,
+              "critic_candidates": 24.390625,
+              "a_ms_per_episode": 3.83073918055743,
+              "end_to_end_ms_per_episode": 8.910983262467198
+            },
+            "test_C": {
+              "delivery": 0.908203125,
+              "compatible": 0.908203125,
+              "fire_rate": 0.845703125,
+              "motor_draws": 27.052734375,
+              "critic_candidates": 24.5625,
+              "a_ms_per_episode": 3.859245880448725,
+              "end_to_end_ms_per_episode": 8.439620287390426
+            },
+            "latency_B": {
+              "delivery": 0.875,
+              "compatible": 0.875,
+              "fire_rate": 0.875,
+              "motor_draws": 27.3125,
+              "critic_candidates": 24.5,
+              "a_ms_per_episode": 25.352160912007093,
+              "end_to_end_ms_per_episode": 59.175387024879456
+            },
+            "latency_C": {
+              "delivery": 0.9375,
+              "compatible": 0.9375,
+              "fire_rate": 0.9375,
+              "motor_draws": 25.9375,
+              "critic_candidates": 23.75,
+              "a_ms_per_episode": 23.74818199314177,
+              "end_to_end_ms_per_episode": 51.95940379053354
+            }
+          },
+          "matched_yoked": {
+            "test_B": {
+              "delivery": 0.548828125,
+              "compatible": 0.548828125,
+              "fire_rate": 0.712890625,
+              "motor_draws": 28.212890625,
+              "critic_candidates": 20.068359375,
+              "a_ms_per_episode": 3.9565094193676487,
+              "end_to_end_ms_per_episode": 11.144470612634905
+            },
+            "test_C": {
+              "delivery": 0.56640625,
+              "compatible": 0.56640625,
+              "fire_rate": 0.69140625,
+              "motor_draws": 27.7578125,
+              "critic_candidates": 19.724609375,
+              "a_ms_per_episode": 3.9851718465797603,
+              "end_to_end_ms_per_episode": 10.97793262306368
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.625,
+              "motor_draws": 25.5625,
+              "critic_candidates": 17.5,
+              "a_ms_per_episode": 17.33128586784005,
+              "end_to_end_ms_per_episode": 66.97331229224801
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.75,
+              "motor_draws": 28.6875,
+              "critic_candidates": 21.0625,
+              "a_ms_per_episode": 17.14878319762647,
+              "end_to_end_ms_per_episode": 80.96034731715918
+            }
+          },
+          "yoked_four": {
+            "test_B": {
+              "delivery": 0.529296875,
+              "compatible": 0.529296875,
+              "fire_rate": 0.712890625,
+              "motor_draws": 10.9296875,
+              "critic_candidates": 2.8515625,
+              "a_ms_per_episode": 2.7920210122829303,
+              "end_to_end_ms_per_episode": 10.048531054053456
+            },
+            "test_C": {
+              "delivery": 0.5546875,
+              "compatible": 0.5546875,
+              "fire_rate": 0.69140625,
+              "motor_draws": 10.810546875,
+              "critic_candidates": 2.765625,
+              "a_ms_per_episode": 2.865111076971516,
+              "end_to_end_ms_per_episode": 10.088490926136728
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 0.625,
+              "motor_draws": 10.5625,
+              "critic_candidates": 2.5,
+              "a_ms_per_episode": 16.63250708952546,
+              "end_to_end_ms_per_episode": 66.37177895754576
+            },
+            "latency_C": {
+              "delivery": 0.5,
+              "compatible": 0.5,
+              "fire_rate": 0.75,
+              "motor_draws": 10.6875,
+              "critic_candidates": 3.0,
+              "a_ms_per_episode": 16.53222367167473,
+              "end_to_end_ms_per_episode": 80.46465157531202
+            }
+          },
+          "ordinary": {
+            "test_B": {
+              "delivery": 0.4765625,
+              "compatible": 0.4765625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.7578125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.362320425163489,
+              "end_to_end_ms_per_episode": 9.879267483484
+            },
+            "test_C": {
+              "delivery": 0.5234375,
+              "compatible": 0.5234375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.7578125,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 2.3264332994585857,
+              "end_to_end_ms_per_episode": 9.368852246552706
+            },
+            "latency_B": {
+              "delivery": 0.5625,
+              "compatible": 0.5625,
+              "fire_rate": 0.0,
+              "motor_draws": 8.625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.464560197666287,
+              "end_to_end_ms_per_episode": 72.24767236039042
+            },
+            "latency_C": {
+              "delivery": 0.4375,
+              "compatible": 0.4375,
+              "fire_rate": 0.0,
+              "motor_draws": 8.625,
+              "critic_candidates": 0.0,
+              "a_ms_per_episode": 14.468889450654387,
+              "end_to_end_ms_per_episode": 81.95067755877972
+            }
+          },
+          "matched_fixed_or_pickup": {
+            "test_B": {
+              "delivery": 0.63671875,
+              "compatible": 0.63671875,
+              "fire_rate": 1.0,
+              "motor_draws": 26.6640625,
+              "critic_candidates": 18.607421875,
+              "a_ms_per_episode": 3.9739612038829364,
+              "end_to_end_ms_per_episode": 10.32352985930629
+            },
+            "test_C": {
+              "delivery": 0.658203125,
+              "compatible": 0.658203125,
+              "fire_rate": 1.0,
+              "motor_draws": 26.513671875,
+              "critic_candidates": 18.841796875,
+              "a_ms_per_episode": 3.9147299685282633,
+              "end_to_end_ms_per_episode": 10.403970940387808
+            },
+            "latency_B": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 26.5,
+              "critic_candidates": 18.8125,
+              "a_ms_per_episode": 17.92363775894046,
+              "end_to_end_ms_per_episode": 66.47723424248397
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 25.8125,
+              "critic_candidates": 18.5,
+              "a_ms_per_episode": 17.461014445871115,
+              "end_to_end_ms_per_episode": 67.0640510506928
+            }
+          },
+          "pickup_four": {
+            "test_B": {
+              "delivery": 0.58203125,
+              "compatible": 0.58203125,
+              "fire_rate": 1.0,
+              "motor_draws": 11.927734375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 3.0187760712578893,
+              "end_to_end_ms_per_episode": 9.952376545697916
+            },
+            "test_C": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.693359375,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 2.8836134952143766,
+              "end_to_end_ms_per_episode": 9.549411217449233
+            },
+            "latency_B": {
+              "delivery": 0.625,
+              "compatible": 0.625,
+              "fire_rate": 1.0,
+              "motor_draws": 11.5625,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.795433359220624,
+              "end_to_end_ms_per_episode": 70.70130622014403
+            },
+            "latency_C": {
+              "delivery": 0.6875,
+              "compatible": 0.6875,
+              "fire_rate": 1.0,
+              "motor_draws": 11.3125,
+              "critic_candidates": 4.0,
+              "a_ms_per_episode": 16.379761742427945,
+              "end_to_end_ms_per_episode": 65.50718424841762
+            }
+          }
+        }
+      }
+    ]
+  },
+  "expert04_adaptive_quarter_minus_full": {
+    "delta": -0.0107421875,
+    "layout_interval": [
+      -0.022143554687499997,
+      0.0009765624999999991
+    ],
+    "by_fit": [
+      -0.015625,
+      0.052734375,
+      -0.0693359375
+    ]
+  }
+}

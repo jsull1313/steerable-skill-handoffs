@@ -176,10 +176,21 @@ class DiffusionPolicy(nn.Module):
         return noisy.clamp(-1, 1).reshape(batch, self.chunk, 2)
 
 
+def make_policy(*, architecture="mlp", **config):
+    if architecture == "mlp":
+        return DiffusionPolicy(**config)
+    from plunger_bc.denoisers import ActionChunkTransformer, TemporalUNet
+
+    models = {"ddpm-act": ActionChunkTransformer, "temporal-unet": TemporalUNet}
+    if architecture not in models:
+        raise ValueError(f"Unknown diffusion architecture {architecture!r}")
+    return models[architecture](**config)
+
+
 def load_policy(path, device="cpu"):
     path = Path(path)
     device = checked_device(device)
     payload = torch.load(path, map_location=device, weights_only=True)
-    policy = DiffusionPolicy(**payload["actor_config"]).to(device)
+    policy = make_policy(**payload["actor_config"]).to(device)
     policy.load_state_dict(payload["actor"])
     return policy.eval()

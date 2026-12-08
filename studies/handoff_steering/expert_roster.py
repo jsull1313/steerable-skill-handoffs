@@ -40,6 +40,27 @@ NOISE_SCALES = {
 NOISE_GRID_STEP = 0.005
 
 
+def uniform_four_rollout_scores(policies, probability, bands):
+    """Integrate ideal four-trajectory availability over uniformly sampled reset bands."""
+
+    # The speckled laws interpolate a 0.005 mesh bilinearly. Three Gauss points
+    # integrate the fourth-power terms exactly within each interpolation cell.
+    def axis(lo, hi):
+        edges = np.linspace(lo, hi, round((hi - lo) / NOISE_GRID_STEP) + 1)
+        nodes, weights = np.polynomial.legendre.leggauss(3)
+        x = (edges[1:] + edges[:-1])[:, None] / 2 + np.diff(edges)[:, None] * nodes / 2
+        return x.ravel(), np.tile(weights / (2 * (len(edges) - 1)), len(edges) - 1)
+
+    claw, wy = axis(-0.93, 0.93)
+    scores = dict.fromkeys(policies, 0.0)
+    for limits in bands:
+        blue, wx = axis(*limits)
+        for policy in policies:
+            q = probability(policy, blue, claw[:, None])
+            scores[policy] += (wy @ (1 - 0.5 * (q**4 + (1 - q) ** 4)) @ wx) / len(bands)
+    return scores
+
+
 @lru_cache(maxsize=8)
 def noise_grid(policy, seed):
     """Gaussian-filter one seeded noise image; match the probability histogram over valid starts."""

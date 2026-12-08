@@ -1,0 +1,119 @@
+{
+  "directory": "/oscar/scratch/jsulli41/plunger-bc/claw-lowdata-20261208-767RxP",
+  "prepare": 10258444,
+  "source_manifest_sha256": "3511cf9fd887a51231bb1249f651fc5e8a4e81b29d19544cd0459bec1f7a0b9c",
+  "source_laws": [
+    1,
+    2,
+    3,
+    5,
+    4
+  ],
+  "budgets": [
+    20,
+    50,
+    100,
+    300,
+    1000
+  ],
+  "methods": [
+    "plain",
+    "global",
+    "local",
+    "donor-diverse"
+  ],
+  "widths": {
+    "mlp": [
+      64,
+      128
+    ],
+    "ddpm-act": [
+      20,
+      36
+    ],
+    "temporal-unet": [
+      12,
+      20
+    ]
+  },
+  "bank_replicates": 3,
+  "batch_size": 256,
+  "ema_half_life": 1000,
+  "checkpoints": {
+    "20": [
+      250,
+      1000,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "50": [
+      250,
+      1000,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "100": [
+      250,
+      1000,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "300": [
+      250,
+      1000,
+      5000,
+      10000,
+      25000,
+      50000,
+      100000
+    ],
+    "1000": [
+      250,
+      1000,
+      5000,
+      10000,
+      25000,
+      50000,
+      100000,
+      200000
+    ]
+  },
+  "architecture_sizes": [
+    "small",
+    "standard"
+  ],
+  "distinct_surface_starts": 10240,
+  "repeated_starts": 192,
+  "repeats": 32,
+  "arrays": {
+    "mlp-small": 10258559,
+    "mlp-standard": 10258560,
+    "ddpm-act-small": 10258561,
+    "ddpm-act-standard": 10258562,
+    "temporal-unet-small": 10258563,
+    "temporal-unet-standard": 10258564
+  },
+  "report": 10258716,
+  "report_source_sha256": "eda6a97f9d90698990a94c6319a4b57856a96d4477264d8e3a4f59df46c4e606",
+  "prepare_source_archive": "preparation-source.tar.gz",
+  "capacity_parameters": {
+    "mlp": [
+      9672,
+      27528
+    ],
+    "ddpm-act": [
+      10142,
+      29774
+    ],
+    "temporal-unet": [
+      9014,
+      23662
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "expert": 11,
+  "decision_method": "learned",
+  "demonstrations": 10000,
+  "left": 4318,
+  "attempts": 2401,
+  "accepted": 2033,
+  "distinct_recipients": 2033,
+  "distinct_donors": 277,
+  "accepted_left": 1407,
+  "accepted_right": 626,
+  "attempt_log_sha256": "2f16305a846eef4826345b7288fac4756e2a28439c93e2269fdfd6f9d3be6fff",
+  "source_sha256": "f362da578e5d9274f3c0252159e9ac595aec03516f046a1ead2562aefb8cc217"
+}

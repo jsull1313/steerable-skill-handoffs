@@ -1,0 +1,6 @@
+{
+  "estimator": "Gaussian-weighted outcome counts within band",
+  "sigma_fraction_of_band_axis": 0.06,
+  "layouts": 512,
+  "repeats": 256
+}

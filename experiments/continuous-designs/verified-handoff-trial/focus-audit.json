@@ -1,0 +1,73 @@
+{
+  "e04": {
+    "originals_checked": 0,
+    "originals_moving_first_against_ending": 0,
+    "splices_checked": 8192,
+    "left_splices": 4073,
+    "splices_moving_first_against_ending": 0,
+    "left_splices_first_moving_right": 0,
+    "mismatches_where_first_move_came_from_recipient": 0,
+    "control_evaluation": {
+      "mean_per_start_right_share": 0.521484375,
+      "four_candidate_availability_if_direction_fair_at_measured_clearance": 0.9329773072118281
+    },
+    "splice-adaptive_evaluation": {
+      "mean_per_start_right_share": 0.4974402170893345,
+      "four_candidate_availability_if_direction_fair_at_measured_clearance": 0.9372299169585628
+    }
+  },
+  "e17": {
+    "originals_checked": 10000,
+    "originals_moving_first_against_ending": 0,
+    "splices_checked": 2047,
+    "left_splices": 2038,
+    "splices_moving_first_against_ending": 670,
+    "left_splices_first_moving_right": 670,
+    "mismatches_where_first_move_came_from_recipient": 670,
+    "splice-nearest": {
+      "weighted_right_ending_mass": 0.5,
+      "weighted_focused_chunk_first_motion_right": 0.6622086484407437,
+      "weighted_left_ending_mass_with_right_first_motion": 0.3244172968814874
+    },
+    "splice-adaptive": {
+      "weighted_right_ending_mass": 0.49999999999999994,
+      "weighted_focused_chunk_first_motion_right": 0.64079976468306,
+      "weighted_left_ending_mass_with_right_first_motion": 0.28159952936612015
+    },
+    "control_evaluation": {
+      "mean_per_start_right_share": 0.5562720347423953,
+      "four_candidate_availability_if_direction_fair_at_measured_clearance": 0.9302348565889172
+    },
+    "splice-adaptive_evaluation": {
+      "mean_per_start_right_share": 0.5942887875308346,
+      "four_candidate_availability_if_direction_fair_at_measured_clearance": 0.9370657140935537
+    }
+  },
+  "e11": {
+    "originals_checked": 10000,
+    "originals_moving_first_against_ending": 0,
+    "splices_checked": 2048,
+    "left_splices": 1488,
+    "splices_moving_first_against_ending": 0,
+    "left_splices_first_moving_right": 0,
+    "mismatches_where_first_move_came_from_recipient": 0,
+    "splice-nearest": {
+      "weighted_right_ending_mass": 0.49999999999999994,
+      "weighted_focused_chunk_first_motion_right": 0.49999999999999994,
+      "weighted_left_ending_mass_with_right_first_motion": 0.0
+    },
+    "splice-adaptive": {
+      "weighted_right_ending_mass": 0.5,
+      "weighted_focused_chunk_first_motion_right": 0.5,
+      "weighted_left_ending_mass_with_right_first_motion": 0.0
+    },
+    "control_evaluation": {
+      "mean_per_start_right_share": 0.4936263942845578,
+      "four_candidate_availability_if_direction_fair_at_measured_clearance": 0.9371075043417451
+    },
+    "splice-adaptive_evaluation": {
+      "mean_per_start_right_share": 0.4925236497443702,
+      "four_candidate_availability_if_direction_fair_at_measured_clearance": 0.9372443394721124
+    }
+  }
+}

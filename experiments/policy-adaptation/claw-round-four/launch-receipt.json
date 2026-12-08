@@ -1,0 +1,1578 @@
+{
+  "recorded": "2026-12-08T04:48:40.300494+00:00",
+  "oscar_directory": "/oscar/scratch/jsulli41/plunger-bc/claw-paired-20261207-GSzSYW",
+  "previous_source_snapshot": "/oscar/scratch/jsulli41/plunger-bc/claw-four-20261207-NajFj3/source",
+  "jobs_by_family": {
+    "replication": {
+      "COMPLETED": 6,
+      "RUNNING": 18,
+      "PENDING": 1
+    },
+    "steering": {
+      "COMPLETED": 38,
+      "RUNNING": 14,
+      "PENDING": 9
+    }
+  },
+  "jobs": {
+    "e04b0": {
+      "id": "10253142",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "prepare",
+        "e04",
+        "0"
+      ],
+      "afterok": [],
+      "memory_gib": 13,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "e04b0s20": {
+      "id": "10253143",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "0",
+        "20"
+      ],
+      "afterok": [
+        "10253142"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1830"
+    },
+    "e04b0s21": {
+      "id": "10253144",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "0",
+        "21"
+      ],
+      "afterok": [
+        "10253142"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1855"
+    },
+    "e04b0s22": {
+      "id": "10253145",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "0",
+        "22"
+      ],
+      "afterok": [
+        "10253142"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1856"
+    },
+    "e04b1": {
+      "id": "10253146",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "prepare",
+        "e04",
+        "1"
+      ],
+      "afterok": [],
+      "memory_gib": 13,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "e04b1s20": {
+      "id": "10253147",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "1",
+        "20"
+      ],
+      "afterok": [
+        "10253146"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1845"
+    },
+    "e04b1s21": {
+      "id": "10253148",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "1",
+        "21"
+      ],
+      "afterok": [
+        "10253146"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2347"
+    },
+    "e04b1s22": {
+      "id": "10253149",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "1",
+        "22"
+      ],
+      "afterok": [
+        "10253146"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2347"
+    },
+    "e04b2": {
+      "id": "10253150",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "prepare",
+        "e04",
+        "2"
+      ],
+      "afterok": [],
+      "memory_gib": 13,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "e04b2s20": {
+      "id": "10253151",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "2",
+        "20"
+      ],
+      "afterok": [
+        "10253150"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2336"
+    },
+    "e04b2s21": {
+      "id": "10253152",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "2",
+        "21"
+      ],
+      "afterok": [
+        "10253150"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2339"
+    },
+    "e04b2s22": {
+      "id": "10253153",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e04",
+        "2",
+        "22"
+      ],
+      "afterok": [
+        "10253150"
+      ],
+      "memory_gib": 13,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2339"
+    },
+    "e17b0": {
+      "id": "10253154",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "prepare",
+        "e17",
+        "0"
+      ],
+      "afterok": [],
+      "memory_gib": 13,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "e17b0s20": {
+      "id": "10253155",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "0",
+        "20"
+      ],
+      "afterok": [
+        "10253154"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2336"
+    },
+    "e17b0s21": {
+      "id": "10253156",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "0",
+        "21"
+      ],
+      "afterok": [
+        "10253154"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2336"
+    },
+    "e17b0s22": {
+      "id": "10253157",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "0",
+        "22"
+      ],
+      "afterok": [
+        "10253154"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2336"
+    },
+    "e17b1": {
+      "id": "10253158",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "prepare",
+        "e17",
+        "1"
+      ],
+      "afterok": [],
+      "memory_gib": 13,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "e17b1s20": {
+      "id": "10253159",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "1",
+        "20"
+      ],
+      "afterok": [
+        "10253158"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2336"
+    },
+    "e17b1s21": {
+      "id": "10253160",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "1",
+        "21"
+      ],
+      "afterok": [
+        "10253158"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2336"
+    },
+    "e17b1s22": {
+      "id": "10253161",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "1",
+        "22"
+      ],
+      "afterok": [
+        "10253158"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2336"
+    },
+    "e17b2": {
+      "id": "10253162",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "prepare",
+        "e17",
+        "2"
+      ],
+      "afterok": [],
+      "memory_gib": 13,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "e17b2s20": {
+      "id": "10253163",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "2",
+        "20"
+      ],
+      "afterok": [
+        "10253162"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2336"
+    },
+    "e17b2s21": {
+      "id": "10253164",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "2",
+        "21"
+      ],
+      "afterok": [
+        "10253162"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2339"
+    },
+    "e17b2s22": {
+      "id": "10253165",
+      "family": "replication",
+      "arguments": [
+        "replicate",
+        "pair",
+        "e17",
+        "2",
+        "22"
+      ],
+      "afterok": [
+        "10253162"
+      ],
+      "memory_gib": 4,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node2339"
+    },
+    "con0p25v": {
+      "id": "10253209",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "continue",
+        "0",
+        "25"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con0p25early": {
+      "id": "10253210",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "0",
+        "25",
+        "early"
+      ],
+      "afterok": [
+        "10253209"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con0p25late": {
+      "id": "10253211",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "0",
+        "25",
+        "late"
+      ],
+      "afterok": [
+        "10253209"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con0p25gates": {
+      "id": "10253212",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "0",
+        "25",
+        "gates"
+      ],
+      "afterok": [
+        "10253209"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con0p25": {
+      "id": "10253213",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "continue",
+        "0",
+        "25"
+      ],
+      "afterok": [
+        "10253210",
+        "10253211",
+        "10253212"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1851"
+    },
+    "con0p100v": {
+      "id": "10253214",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "continue",
+        "0",
+        "100"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con0p100early": {
+      "id": "10253215",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "0",
+        "100",
+        "early"
+      ],
+      "afterok": [
+        "10253214"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con0p100late": {
+      "id": "10253216",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "0",
+        "100",
+        "late"
+      ],
+      "afterok": [
+        "10253214"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con0p100gates": {
+      "id": "10253217",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "0",
+        "100",
+        "gates"
+      ],
+      "afterok": [
+        "10253214"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con0p100": {
+      "id": "10253218",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "continue",
+        "0",
+        "100"
+      ],
+      "afterok": [
+        "10253215",
+        "10253216",
+        "10253217"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1855"
+    },
+    "con1p25v": {
+      "id": "10253219",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "continue",
+        "1",
+        "25"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con1p25early": {
+      "id": "10253220",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "1",
+        "25",
+        "early"
+      ],
+      "afterok": [
+        "10253219"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con1p25late": {
+      "id": "10253221",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "1",
+        "25",
+        "late"
+      ],
+      "afterok": [
+        "10253219"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con1p25gates": {
+      "id": "10253222",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "1",
+        "25",
+        "gates"
+      ],
+      "afterok": [
+        "10253219"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con1p25": {
+      "id": "10253223",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "continue",
+        "1",
+        "25"
+      ],
+      "afterok": [
+        "10253220",
+        "10253221",
+        "10253222"
+      ],
+      "memory_gib": 3,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "con1p100v": {
+      "id": "10253224",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "continue",
+        "1",
+        "100"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con1p100early": {
+      "id": "10253226",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "1",
+        "100",
+        "early"
+      ],
+      "afterok": [
+        "10253224"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con1p100late": {
+      "id": "10253227",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "1",
+        "100",
+        "late"
+      ],
+      "afterok": [
+        "10253224"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con1p100gates": {
+      "id": "10253228",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "1",
+        "100",
+        "gates"
+      ],
+      "afterok": [
+        "10253224"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con1p100": {
+      "id": "10253229",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "continue",
+        "1",
+        "100"
+      ],
+      "afterok": [
+        "10253226",
+        "10253227",
+        "10253228"
+      ],
+      "memory_gib": 3,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "con2p25v": {
+      "id": "10253230",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "continue",
+        "2",
+        "25"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con2p25early": {
+      "id": "10253231",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "2",
+        "25",
+        "early"
+      ],
+      "afterok": [
+        "10253230"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con2p25late": {
+      "id": "10253232",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "2",
+        "25",
+        "late"
+      ],
+      "afterok": [
+        "10253230"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con2p25gates": {
+      "id": "10253233",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "2",
+        "25",
+        "gates"
+      ],
+      "afterok": [
+        "10253230"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con2p25": {
+      "id": "10253234",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "continue",
+        "2",
+        "25"
+      ],
+      "afterok": [
+        "10253231",
+        "10253232",
+        "10253233"
+      ],
+      "memory_gib": 3,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "con2p100v": {
+      "id": "10253235",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "continue",
+        "2",
+        "100"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con2p100early": {
+      "id": "10253236",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "2",
+        "100",
+        "early"
+      ],
+      "afterok": [
+        "10253235"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con2p100late": {
+      "id": "10253237",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "2",
+        "100",
+        "late"
+      ],
+      "afterok": [
+        "10253235"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con2p100gates": {
+      "id": "10253238",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "continue",
+        "2",
+        "100",
+        "gates"
+      ],
+      "afterok": [
+        "10253235"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "con2p100": {
+      "id": "10253239",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "continue",
+        "2",
+        "100"
+      ],
+      "afterok": [
+        "10253236",
+        "10253237",
+        "10253238"
+      ],
+      "memory_gib": 3,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "exp0p25v": {
+      "id": "10253240",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "expert04",
+        "0",
+        "25"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp0p25early": {
+      "id": "10253241",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "0",
+        "25",
+        "early"
+      ],
+      "afterok": [
+        "10253240"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp0p25late": {
+      "id": "10253242",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "0",
+        "25",
+        "late"
+      ],
+      "afterok": [
+        "10253240"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp0p25gates": {
+      "id": "10253243",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "0",
+        "25",
+        "gates"
+      ],
+      "afterok": [
+        "10253240"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp0p25": {
+      "id": "10253244",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "expert04",
+        "0",
+        "25"
+      ],
+      "afterok": [
+        "10253241",
+        "10253242",
+        "10253243"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1855"
+    },
+    "exp0p100v": {
+      "id": "10253245",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "expert04",
+        "0",
+        "100"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp0p100early": {
+      "id": "10253246",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "0",
+        "100",
+        "early"
+      ],
+      "afterok": [
+        "10253245"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp0p100late": {
+      "id": "10253247",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "0",
+        "100",
+        "late"
+      ],
+      "afterok": [
+        "10253245"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp0p100gates": {
+      "id": "10253248",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "0",
+        "100",
+        "gates"
+      ],
+      "afterok": [
+        "10253245"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp0p100": {
+      "id": "10253249",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "expert04",
+        "0",
+        "100"
+      ],
+      "afterok": [
+        "10253246",
+        "10253247",
+        "10253248"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1855"
+    },
+    "exp1p25v": {
+      "id": "10253250",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "expert04",
+        "1",
+        "25"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp1p25early": {
+      "id": "10253251",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "1",
+        "25",
+        "early"
+      ],
+      "afterok": [
+        "10253250"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1851"
+    },
+    "exp1p25late": {
+      "id": "10253252",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "1",
+        "25",
+        "late"
+      ],
+      "afterok": [
+        "10253250"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1855"
+    },
+    "exp1p25gates": {
+      "id": "10253253",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "1",
+        "25",
+        "gates"
+      ],
+      "afterok": [
+        "10253250"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp1p25": {
+      "id": "10253254",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "expert04",
+        "1",
+        "25"
+      ],
+      "afterok": [
+        "10253251",
+        "10253252",
+        "10253253"
+      ],
+      "memory_gib": 3,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "exp1p100v": {
+      "id": "10253255",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "expert04",
+        "1",
+        "100"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp1p100early": {
+      "id": "10253256",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "1",
+        "100",
+        "early"
+      ],
+      "afterok": [
+        "10253255"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1856"
+    },
+    "exp1p100late": {
+      "id": "10253257",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "1",
+        "100",
+        "late"
+      ],
+      "afterok": [
+        "10253255"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1856"
+    },
+    "exp1p100gates": {
+      "id": "10253258",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "1",
+        "100",
+        "gates"
+      ],
+      "afterok": [
+        "10253255"
+      ],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp1p100": {
+      "id": "10253259",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "expert04",
+        "1",
+        "100"
+      ],
+      "afterok": [
+        "10253256",
+        "10253257",
+        "10253258"
+      ],
+      "memory_gib": 3,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "exp2p25v": {
+      "id": "10253260",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "expert04",
+        "2",
+        "25"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp2p25early": {
+      "id": "10253261",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "2",
+        "25",
+        "early"
+      ],
+      "afterok": [
+        "10253260"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1840"
+    },
+    "exp2p25late": {
+      "id": "10253262",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "2",
+        "25",
+        "late"
+      ],
+      "afterok": [
+        "10253260"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1856"
+    },
+    "exp2p25gates": {
+      "id": "10253263",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "2",
+        "25",
+        "gates"
+      ],
+      "afterok": [
+        "10253260"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1856"
+    },
+    "exp2p25": {
+      "id": "10253264",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "expert04",
+        "2",
+        "25"
+      ],
+      "afterok": [
+        "10253261",
+        "10253262",
+        "10253263"
+      ],
+      "memory_gib": 3,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "exp2p100v": {
+      "id": "10253265",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "tune",
+        "expert04",
+        "2",
+        "100"
+      ],
+      "afterok": [],
+      "memory_gib": 3,
+      "state": "COMPLETED",
+      "location_or_pending_reason": null
+    },
+    "exp2p100early": {
+      "id": "10253266",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "2",
+        "100",
+        "early"
+      ],
+      "afterok": [
+        "10253265"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1856"
+    },
+    "exp2p100late": {
+      "id": "10253267",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "2",
+        "100",
+        "late"
+      ],
+      "afterok": [
+        "10253265"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1856"
+    },
+    "exp2p100gates": {
+      "id": "10253269",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "control",
+        "expert04",
+        "2",
+        "100",
+        "gates"
+      ],
+      "afterok": [
+        "10253265"
+      ],
+      "memory_gib": 3,
+      "state": "RUNNING",
+      "location_or_pending_reason": "node1856"
+    },
+    "exp2p100": {
+      "id": "10253270",
+      "family": "steering",
+      "arguments": [
+        "steer",
+        "test",
+        "expert04",
+        "2",
+        "100"
+      ],
+      "afterok": [
+        "10253266",
+        "10253267",
+        "10253269"
+      ],
+      "memory_gib": 3,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "rep-summary": {
+      "id": "10253297",
+      "family": "replication",
+      "arguments": [
+        "summary",
+        "replication"
+      ],
+      "afterok": [
+        "10253143",
+        "10253144",
+        "10253145",
+        "10253147",
+        "10253148",
+        "10253149",
+        "10253151",
+        "10253152",
+        "10253153",
+        "10253155",
+        "10253156",
+        "10253157",
+        "10253159",
+        "10253160",
+        "10253161",
+        "10253163",
+        "10253164",
+        "10253165"
+      ],
+      "memory_gib": 2,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    },
+    "steer-summary": {
+      "id": "10253298",
+      "family": "steering",
+      "arguments": [
+        "summary",
+        "steering"
+      ],
+      "afterok": [
+        "10253213",
+        "10253218",
+        "10253223",
+        "10253229",
+        "10253234",
+        "10253239",
+        "10253244",
+        "10253249",
+        "10253254",
+        "10253259",
+        "10253264",
+        "10253270"
+      ],
+      "memory_gib": 2,
+      "state": "PENDING",
+      "location_or_pending_reason": "(Dependency)"
+    }
+  },
+  "validation_locks_present": 12,
+  "matched_bank_pairs_verified": 6,
+  "replication": {
+    "experts": {
+      "04": 1000000,
+      "17": 10000
+    },
+    "bank_draws": [
+      0,
+      1,
+      2
+    ],
+    "actor_seeds": [
+      20,
+      21,
+      22
+    ],
+    "updates": 200000,
+    "heldout_layouts": 512,
+    "repeats_per_layout": 256,
+    "heldout_panel_offset": 6023100,
+    "donor_diverse_fits_reused": true
+  },
+  "steering": {
+    "actors": [
+      "continued balanced BC",
+      "donor-diverse expert 04"
+    ],
+    "critic_fractions": [
+      0.25,
+      1.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "test_layouts": 128,
+    "repeats_per_request": 4,
+    "serial_latency_layouts": 16,
+    "controls": [
+      "ordinary",
+      "pickup at four",
+      "matched fixed time or pickup",
+      "yoked at four",
+      "matched yoked"
+    ],
+    "summary_job": "10253298"
+  },
+  "source_sha256": [
+    "60f2fe7fc719e9a91964951afaea52b30b151645b6fe1b20ab0da04a7fc9fbde  source/studies/claw_paired/manifest.py",
+    "b1520282b06d2a7984055a9de294eebf3c5a56d2c6eb2fac4c55cd134d7556a9  source/studies/claw_paired/motor.py",
+    "df006d4c3aa8738869c8f4acb0da05af898cd5593dcd35ddc05f5407c947e407  source/studies/claw_paired/replicate.py",
+    "02f2ecdd6a19869ed54d7102f03dd8b08265103654587f385a7f400792654ed0  source/studies/claw_paired/steer.py",
+    "db640c69cd70c8c67577fde3b745a400117efa6903677f6d8e692f568c61cd10  source/studies/claw_paired/summary.py",
+    "d5394deed66313f5f0d3f3fbb309f5f43a2a31576fcade2876cd27e58142a617  source/studies/claw_paired/job.sh"
+  ]
+}

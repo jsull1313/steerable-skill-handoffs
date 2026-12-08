@@ -86,8 +86,9 @@ continuous family of initial states is indexed by
   \label{eq:claw-domain}
 \end{equation}
 Moving vertically in Figure~\ref{fig:claw-starts} changes the claw's
-horizontal location while keeping the blocks fixed. Reflecting \(b\) changes
-which color starts on the left while keeping the claw fixed.
+horizontal location while keeping the blocks fixed. At a fixed claw
+position, \(\lvert b\rvert\) sets each cube's distance from the center
+and the sign of \(b\) determines which cube starts on the left.
 
 % Rebuilt with python -m manuscript.claw_figures from the repository root.
 \begin{figure}[htbp]
@@ -95,8 +96,9 @@ which color starts on the left while keeping the claw fixed.
   \includegraphics[width=0.95\linewidth]{claw-start-space.pdf}
   \caption{Three simulator resets and their coordinates. Each line joins a
   screenshot to its point in the continuous start space. The two points at
-  \(b=-0.60\) differ only in claw position. The two at \(c=+0.45\) exchange
-  the blue and yellow positions. The shaded band contains no reset states.}
+  \(b=-0.60\) differ only in claw position. In the middle reset,
+  \(b=+0.32\) places blue on the right and brings both cubes closer
+  to the center. The shaded band contains no reset states.}
   \label{fig:claw-starts}
 \end{figure}
 
@@ -144,6 +146,6 @@ Hold blue at \(-0.60\) and move the claw from \(-0.45\) to \(+0.45\).
 The fitted rightward share rises from about \(11\%\) to \(89\%\), while
 the estimated clearance rate exceeds \(99.9\%\) at both points. With blue
 on the left, those rightward clearances open B's route. Now fix the claw
-at \(+0.45\) and reflect blue to \(+0.60\). About \(89\%\) of clearances
-still finish on the right, but this time they open C's route to deliver
-yellow.
+at \(+0.45\) and move blue to \(+0.32\). At this layout the fitted
+clearance rate is \(99.2\%\). About \(88\%\) of successful clearances
+finish on the right and open C's route to deliver yellow.

@@ -1,0 +1,3856 @@
+{
+  "summary": {
+    "starts": 96,
+    "candidates": 791240,
+    "reachable": 96,
+    "recovered": [
+      37,
+      70,
+      79,
+      83
+    ],
+    "within_six": 83
+  },
+  "queries": [
+    {
+      "bank": 0,
+      "recipient": 0,
+      "xy": [
+        -0.8053339931615966,
+        0.6727442601566732
+      ],
+      "original": 1,
+      "budget_4x": 160,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        43,
+        36,
+        37,
+        35,
+        38,
+        34
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 455,
+      "candidates": 9640,
+      "witness": [
+        15,
+        4,
+        19
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 1,
+      "xy": [
+        -0.33526934534531905,
+        -0.5844415844359012
+      ],
+      "original": 0,
+      "budget_4x": 140,
+      "first_six": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        41,
+        40,
+        39,
+        38,
+        37,
+        36
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 570,
+      "candidates": 11690,
+      "witness": [
+        16,
+        3,
+        28
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 2,
+      "xy": [
+        -0.9068335199220026,
+        0.2605709075202155
+      ],
+      "original": 1,
+      "budget_4x": 116,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        26,
+        25,
+        24,
+        23,
+        22,
+        21
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 489,
+      "candidates": 6989,
+      "witness": [
+        2,
+        4,
+        19
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 3,
+      "xy": [
+        -0.6686243354700114,
+        0.6473157793124092
+      ],
+      "original": 1,
+      "budget_4x": 180,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        46,
+        47,
+        37,
+        38,
+        36,
+        39
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 501,
+      "candidates": 10845,
+      "witness": [
+        17,
+        14,
+        19
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 4,
+      "xy": [
+        -0.6414835861158781,
+        -0.5569807635469004
+      ],
+      "original": 0,
+      "budget_4x": 156,
+      "first_six": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        36,
+        38,
+        37,
+        36,
+        35,
+        34
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 598,
+      "candidates": 13026,
+      "witness": [
+        13,
+        3,
+        28
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 5,
+      "xy": [
+        -0.8542519420764316,
+        0.502166019769745
+      ],
+      "original": 1,
+      "budget_4x": 156,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        33,
+        34,
+        32,
+        35,
+        31,
+        36
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 522,
+      "candidates": 9399,
+      "witness": [
+        11,
+        4,
+        19
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 6,
+      "xy": [
+        0.5434837325200194,
+        0.026746147673039955
+      ],
+      "original": 1,
+      "budget_4x": 68,
+      "first_six": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        27,
+        26,
+        15,
+        28,
+        25,
+        29
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 500,
+      "candidates": 4097,
+      "witness": [
+        0,
+        4,
+        21
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 7,
+      "xy": [
+        0.6364820946363042,
+        -0.8071852729882444
+      ],
+      "original": 0,
+      "budget_4x": 180,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        47,
+        45,
+        45,
+        46,
+        45,
+        44
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 551,
+      "candidates": 15030,
+      "witness": [
+        22,
+        3,
+        28
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 8,
+      "xy": [
+        0.5976643771090513,
+        0.5580504510133028
+      ],
+      "original": 1,
+      "budget_4x": 164,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        38,
+        37,
+        36,
+        35,
+        34,
+        33
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 531,
+      "candidates": 9881,
+      "witness": [
+        13,
+        4,
+        19
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 9,
+      "xy": [
+        -0.426168613413321,
+        0.8784226775831468
+      ],
+      "original": 1,
+      "budget_4x": 196,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        43,
+        42,
+        44,
+        41,
+        45,
+        40
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 483,
+      "candidates": 11809,
+      "witness": [
+        24,
+        4,
+        19
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 10,
+      "xy": [
+        -0.43018296953059765,
+        0.22022840660060006
+      ],
+      "original": 1,
+      "budget_4x": 92,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        25,
+        24,
+        23,
+        22,
+        21,
+        20
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 529,
+      "candidates": 5543,
+      "witness": [
+        0,
+        4,
+        19
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 11,
+      "xy": [
+        -0.3675526688696971,
+        0.9059450039096947
+      ],
+      "original": 1,
+      "budget_4x": 204,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        45,
+        44,
+        43,
+        42,
+        41,
+        40
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 496,
+      "candidates": 12291,
+      "witness": [
+        28,
+        4,
+        19
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 12,
+      "xy": [
+        -0.6427602873888385,
+        -0.11556020473419959
+      ],
+      "original": 0,
+      "budget_4x": 84,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        19,
+        20,
+        21,
+        24,
+        22,
+        25
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 549,
+      "candidates": 7014,
+      "witness": [
+        0,
+        0,
+        24
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 13,
+      "xy": [
+        0.3221180635435872,
+        -0.053105206756215884
+      ],
+      "original": 0,
+      "budget_4x": 60,
+      "first_six": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        19,
+        16,
+        21,
+        23,
+        26,
+        27
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 533,
+      "candidates": 5010,
+      "witness": [
+        0,
+        0,
+        22
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 14,
+      "xy": [
+        0.7152515224058639,
+        -0.5001864961741058
+      ],
+      "original": 0,
+      "budget_4x": 156,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        29,
+        30,
+        28,
+        31,
+        27,
+        32
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 628,
+      "candidates": 13026,
+      "witness": [
+        12,
+        3,
+        28
+      ]
+    },
+    {
+      "bank": 0,
+      "recipient": 15,
+      "xy": [
+        0.5984377837352589,
+        -0.7816922624847666
+      ],
+      "original": 0,
+      "budget_4x": 188,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 583,
+      "candidates": 15698,
+      "witness": [
+        24,
+        3,
+        24
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 0,
+      "xy": [
+        0.719378721369612,
+        -0.2905740120604401
+      ],
+      "original": 0,
+      "budget_4x": 116,
+      "first_six": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        29,
+        19,
+        30,
+        32,
+        22,
+        30
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 657,
+      "candidates": 6409,
+      "witness": [
+        3,
+        11,
+        16
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 1,
+      "xy": [
+        -0.9482684722054009,
+        -0.35383713942177386
+      ],
+      "original": 0,
+      "budget_4x": 112,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        31,
+        30,
+        29,
+        28,
+        27,
+        26
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 639,
+      "candidates": 6188,
+      "witness": [
+        6,
+        9,
+        20
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 2,
+      "xy": [
+        0.9097914472511925,
+        -0.8939240758396271
+      ],
+      "original": 0,
+      "budget_4x": 212,
+      "first_six": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        52,
+        51,
+        53,
+        50,
+        54,
+        49
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 639,
+      "candidates": 11713,
+      "witness": [
+        28,
+        11,
+        16
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 3,
+      "xy": [
+        0.6223818240849176,
+        0.028653549300883374
+      ],
+      "original": 1,
+      "budget_4x": 76,
+      "first_six": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        17,
+        19,
+        18,
+        16,
+        19,
+        17
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 347,
+      "candidates": 5548,
+      "witness": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 4,
+      "xy": [
+        0.6769279253268575,
+        0.08400928841604782
+      ],
+      "original": 1,
+      "budget_4x": 88,
+      "first_six": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        19,
+        20,
+        19,
+        18,
+        17,
+        18
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 358,
+      "candidates": 6424,
+      "witness": [
+        0,
+        0,
+        12
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 5,
+      "xy": [
+        -0.48576899605746654,
+        -0.5102283618846898
+      ],
+      "original": 0,
+      "budget_4x": 128,
+      "first_six": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        33,
+        35,
+        35,
+        34,
+        33,
+        32
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 609,
+      "candidates": 7072,
+      "witness": [
+        10,
+        9,
+        20
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 6,
+      "xy": [
+        0.8430360941733317,
+        -0.1091552286598253
+      ],
+      "original": 0,
+      "budget_4x": 76,
+      "first_six": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        21,
+        19,
+        22,
+        22,
+        24,
+        23
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 568,
+      "candidates": 4199,
+      "witness": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 7,
+      "xy": [
+        -0.5685607113685122,
+        0.7885548170516671
+      ],
+      "original": 1,
+      "budget_4x": 172,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        42,
+        42,
+        44,
+        42,
+        43,
+        44
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 329,
+      "candidates": 12556,
+      "witness": [
+        24,
+        0,
+        13
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 8,
+      "xy": [
+        0.4277427567539074,
+        0.21579305221637612
+      ],
+      "original": 1,
+      "budget_4x": 108,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        23,
+        22,
+        21,
+        20,
+        19,
+        18
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 373,
+      "candidates": 7884,
+      "witness": [
+        4,
+        0,
+        13
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 9,
+      "xy": [
+        0.7246854194327175,
+        0.45299415807273735
+      ],
+      "original": 1,
+      "budget_4x": 164,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        32,
+        31,
+        33,
+        30,
+        29,
+        28
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 379,
+      "candidates": 11972,
+      "witness": [
+        14,
+        0,
+        13
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 10,
+      "xy": [
+        0.6808297699590713,
+        -0.303640566684373
+      ],
+      "original": 0,
+      "budget_4x": 112,
+      "first_six": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        30,
+        19,
+        33,
+        31,
+        22,
+        34
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 664,
+      "candidates": 6188,
+      "witness": [
+        4,
+        9,
+        20
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 11,
+      "xy": [
+        0.6991959481525423,
+        0.44791950143042947
+      ],
+      "original": 1,
+      "budget_4x": 144,
+      "first_six": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        32,
+        31,
+        30,
+        30,
+        29,
+        28
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 349,
+      "candidates": 10512,
+      "witness": [
+        12,
+        0,
+        13
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 12,
+      "xy": [
+        0.4380937293039704,
+        -0.7030600670722202
+      ],
+      "original": 0,
+      "budget_4x": 160,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        41,
+        44,
+        42,
+        39,
+        43,
+        42
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 574,
+      "candidates": 8840,
+      "witness": [
+        17,
+        9,
+        20
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 13,
+      "xy": [
+        -0.4717350770152018,
+        -0.6697742386741713
+      ],
+      "original": 0,
+      "budget_4x": 156,
+      "first_six": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        40,
+        41,
+        40,
+        42,
+        39,
+        38
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 628,
+      "candidates": 8619,
+      "witness": [
+        17,
+        9,
+        20
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 14,
+      "xy": [
+        0.8850003868044829,
+        -0.23089763363798155
+      ],
+      "original": 0,
+      "budget_4x": 96,
+      "first_six": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        26,
+        19,
+        28,
+        33,
+        34,
+        32
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 633,
+      "candidates": 5304,
+      "witness": [
+        1,
+        9,
+        20
+      ]
+    },
+    {
+      "bank": 1,
+      "recipient": 15,
+      "xy": [
+        -0.7645043731096073,
+        0.37018116604769025
+      ],
+      "original": 1,
+      "budget_4x": 132,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        30,
+        31,
+        32,
+        33,
+        31,
+        32
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 376,
+      "candidates": 9636,
+      "witness": [
+        10,
+        0,
+        13
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 0,
+      "xy": [
+        0.3982795328942459,
+        0.5733623557372888
+      ],
+      "original": 1,
+      "budget_4x": 160,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        40,
+        35,
+        34,
+        33,
+        42,
+        32
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 669,
+      "candidates": 7840,
+      "witness": [
+        15,
+        4,
+        3
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 1,
+      "xy": [
+        0.8791659811673875,
+        0.3076989330378487
+      ],
+      "original": 1,
+      "budget_4x": 108,
+      "first_six": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        28,
+        30,
+        21,
+        31,
+        27,
+        27
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 624,
+      "candidates": 5292,
+      "witness": [
+        4,
+        5,
+        12
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 2,
+      "xy": [
+        -0.8962334981270201,
+        -0.2852508065893836
+      ],
+      "original": 0,
+      "budget_4x": 108,
+      "first_six": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        26,
+        29,
+        27,
+        26,
+        25,
+        24
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 572,
+      "candidates": 9504,
+      "witness": [
+        3,
+        3,
+        28
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 3,
+      "xy": [
+        0.5741085115736786,
+        0.8323761741388326
+      ],
+      "original": 1,
+      "budget_4x": 188,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        45,
+        47,
+        48,
+        46,
+        48,
+        41
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 603,
+      "candidates": 9212,
+      "witness": [
+        21,
+        5,
+        12
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 4,
+      "xy": [
+        -0.9333403033267722,
+        -0.06966114109861898
+      ],
+      "original": 0,
+      "budget_4x": 96,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        19,
+        18,
+        20,
+        21,
+        21,
+        20
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 592,
+      "candidates": 8448,
+      "witness": [
+        0,
+        0,
+        23
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 5,
+      "xy": [
+        0.935581966289736,
+        -0.31265103471834454
+      ],
+      "original": 0,
+      "budget_4x": 128,
+      "first_six": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        31,
+        28,
+        27,
+        26,
+        25,
+        24
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 578,
+      "candidates": 11264,
+      "witness": [
+        4,
+        3,
+        28
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 6,
+      "xy": [
+        0.9138036822774642,
+        0.8521104260373112
+      ],
+      "original": 1,
+      "budget_4x": 204,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        50,
+        45,
+        44,
+        46,
+        43,
+        47
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 657,
+      "candidates": 9996,
+      "witness": [
+        25,
+        5,
+        12
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 7,
+      "xy": [
+        -0.7942043875497369,
+        0.061680060608254705
+      ],
+      "original": 1,
+      "budget_4x": 80,
+      "first_six": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        21,
+        21,
+        20,
+        22,
+        20,
+        21
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 652,
+      "candidates": 3920,
+      "witness": [
+        0,
+        2,
+        14
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 8,
+      "xy": [
+        0.7023527692216914,
+        0.48988800752695416
+      ],
+      "original": 1,
+      "budget_4x": 140,
+      "first_six": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        36,
+        37,
+        40,
+        38,
+        41,
+        42
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 655,
+      "candidates": 6860,
+      "witness": [
+        11,
+        5,
+        12
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 9,
+      "xy": [
+        0.8786759365810737,
+        -0.2932382310532239
+      ],
+      "original": 0,
+      "budget_4x": 108,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        26,
+        29,
+        26,
+        27,
+        28,
+        25
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 553,
+      "candidates": 9504,
+      "witness": [
+        3,
+        3,
+        28
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 10,
+      "xy": [
+        -0.5273948743610031,
+        -0.627348313712844
+      ],
+      "original": 0,
+      "budget_4x": 176,
+      "first_six": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        39,
+        43,
+        44,
+        45,
+        46,
+        43
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 576,
+      "candidates": 15488,
+      "witness": [
+        16,
+        3,
+        28
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 11,
+      "xy": [
+        -0.7365457832755457,
+        0.7920118281170402
+      ],
+      "original": 1,
+      "budget_4x": 168,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        45,
+        47,
+        44,
+        43,
+        46,
+        45
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 613,
+      "candidates": 8232,
+      "witness": [
+        20,
+        5,
+        12
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 12,
+      "xy": [
+        -0.9024369045028973,
+        0.8955052378613616
+      ],
+      "original": 1,
+      "budget_4x": 208,
+      "first_six": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        54,
+        53,
+        55,
+        52,
+        51,
+        50
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 676,
+      "candidates": 10192,
+      "witness": [
+        28,
+        4,
+        3
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 13,
+      "xy": [
+        -0.452680558587631,
+        -0.04729094594561334
+      ],
+      "original": 0,
+      "budget_4x": 84,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        18,
+        21,
+        22,
+        20,
+        20,
+        19
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 598,
+      "candidates": 7392,
+      "witness": [
+        0,
+        0,
+        22
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 14,
+      "xy": [
+        0.8088160356898528,
+        -0.03201486121320796
+      ],
+      "original": 0,
+      "budget_4x": 84,
+      "first_six": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        18,
+        21,
+        27,
+        18,
+        19,
+        17
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 543,
+      "candidates": 7392,
+      "witness": [
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "bank": 2,
+      "recipient": 15,
+      "xy": [
+        -0.7439770156136764,
+        0.533927429018371
+      ],
+      "original": 1,
+      "budget_4x": 152,
+      "first_six": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        38,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 672,
+      "candidates": 7448,
+      "witness": [
+        13,
+        4,
+        3
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 0,
+      "xy": [
+        0.38831064562715895,
+        -0.5070019396343207
+      ],
+      "original": 0,
+      "budget_4x": 140,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        34,
+        33,
+        32,
+        31,
+        30,
+        29
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 465,
+      "candidates": 8435,
+      "witness": [
+        13,
+        4,
+        21
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 1,
+      "xy": [
+        0.7436890326188942,
+        -0.4272697496333867
+      ],
+      "original": 0,
+      "budget_4x": 152,
+      "first_six": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        36,
+        32,
+        35,
+        34,
+        33,
+        32
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 478,
+      "candidates": 9158,
+      "witness": [
+        11,
+        4,
+        21
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 2,
+      "xy": [
+        0.399393275425787,
+        -0.49232063273041676
+      ],
+      "original": 0,
+      "budget_4x": 148,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        35,
+        34,
+        33,
+        32,
+        31,
+        30
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 479,
+      "candidates": 8917,
+      "witness": [
+        13,
+        13,
+        23
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 3,
+      "xy": [
+        -0.37535352560474683,
+        -0.46442663497495074
+      ],
+      "original": 0,
+      "budget_4x": 128,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 425,
+      "candidates": 7712,
+      "witness": [
+        11,
+        13,
+        23
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 4,
+      "xy": [
+        0.7964132638961228,
+        0.5601698042733975
+      ],
+      "original": 1,
+      "budget_4x": 148,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        31,
+        30,
+        29,
+        35,
+        34,
+        28
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 494,
+      "candidates": 10952,
+      "witness": [
+        13,
+        9,
+        33
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 5,
+      "xy": [
+        -0.8613393495682176,
+        0.41033814956399295
+      ],
+      "original": 1,
+      "budget_4x": 124,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        31,
+        30,
+        29,
+        28,
+        27,
+        26
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 533,
+      "candidates": 9176,
+      "witness": [
+        9,
+        9,
+        30
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 6,
+      "xy": [
+        -0.3679744744745325,
+        0.26892669490785337
+      ],
+      "original": 1,
+      "budget_4x": 112,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        26,
+        25,
+        24,
+        23,
+        22,
+        21
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 539,
+      "candidates": 8288,
+      "witness": [
+        3,
+        9,
+        30
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 7,
+      "xy": [
+        0.7615035069933381,
+        -0.10719741734812527
+      ],
+      "original": 0,
+      "budget_4x": 84,
+      "first_six": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        24,
+        23,
+        25,
+        26,
+        20,
+        19
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 424,
+      "candidates": 5061,
+      "witness": [
+        0,
+        10,
+        14
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 8,
+      "xy": [
+        -0.40742882457332835,
+        -0.29909215921423804
+      ],
+      "original": 0,
+      "budget_4x": 112,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        30,
+        31,
+        32,
+        32,
+        33,
+        34
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 455,
+      "candidates": 6748,
+      "witness": [
+        5,
+        13,
+        23
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 9,
+      "xy": [
+        -0.6250814894766609,
+        -0.784767001028394
+      ],
+      "original": 0,
+      "budget_4x": 204,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        48,
+        47,
+        46,
+        45,
+        44,
+        43
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 432,
+      "candidates": 12291,
+      "witness": [
+        24,
+        4,
+        21
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 10,
+      "xy": [
+        0.8804694733682956,
+        0.3028304704152919
+      ],
+      "original": 1,
+      "budget_4x": 124,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        27,
+        26,
+        25,
+        24,
+        23,
+        22
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 580,
+      "candidates": 9176,
+      "witness": [
+        5,
+        9,
+        30
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 11,
+      "xy": [
+        -0.7325004222243311,
+        -0.38983402854094884
+      ],
+      "original": 0,
+      "budget_4x": 116,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        33,
+        32,
+        31,
+        30,
+        29,
+        28
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 422,
+      "candidates": 6989,
+      "witness": [
+        9,
+        4,
+        21
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 12,
+      "xy": [
+        0.5838458444777967,
+        0.3933607628381276
+      ],
+      "original": 1,
+      "budget_4x": 116,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        27,
+        26,
+        25,
+        24,
+        23,
+        31
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 550,
+      "candidates": 8584,
+      "witness": [
+        7,
+        9,
+        30
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 13,
+      "xy": [
+        -0.5546162981559257,
+        0.5341125743143428
+      ],
+      "original": 1,
+      "budget_4x": 156,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        35,
+        34,
+        33,
+        32,
+        31,
+        35
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 526,
+      "candidates": 11544,
+      "witness": [
+        13,
+        9,
+        30
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 14,
+      "xy": [
+        0.3432923023222773,
+        0.8451628345457763
+      ],
+      "original": 1,
+      "budget_4x": 184,
+      "first_six": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        48,
+        47,
+        49,
+        48,
+        50,
+        49
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 518,
+      "candidates": 13616,
+      "witness": [
+        24,
+        9,
+        30
+      ]
+    },
+    {
+      "bank": 3,
+      "recipient": 15,
+      "xy": [
+        0.8433676507835579,
+        -0.20319933208481888
+      ],
+      "original": 0,
+      "budget_4x": 100,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        27,
+        23,
+        24,
+        28,
+        25,
+        29
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 445,
+      "candidates": 6025,
+      "witness": [
+        2,
+        4,
+        21
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 0,
+      "xy": [
+        0.5060968800351853,
+        0.18196996630663131
+      ],
+      "original": 1,
+      "budget_4x": 96,
+      "first_six": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        20,
+        27,
+        26,
+        25,
+        24,
+        23
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 684,
+      "candidates": 6240,
+      "witness": [
+        0,
+        1,
+        9
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 1,
+      "xy": [
+        -0.6319771863098302,
+        -0.23023399422898416
+      ],
+      "original": 0,
+      "budget_4x": 120,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        25,
+        24,
+        23,
+        22,
+        26,
+        25
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 523,
+      "candidates": 5040,
+      "witness": [
+        1,
+        3,
+        9
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 2,
+      "xy": [
+        0.37150669940065045,
+        -0.166988343351541
+      ],
+      "original": 0,
+      "budget_4x": 76,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        23,
+        21,
+        23,
+        24,
+        26,
+        21
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 470,
+      "candidates": 3192,
+      "witness": [
+        0,
+        3,
+        8
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 3,
+      "xy": [
+        -0.8301361005884558,
+        0.23533880921793415
+      ],
+      "original": 1,
+      "budget_4x": 116,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        27,
+        28,
+        28,
+        22,
+        27,
+        26
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 728,
+      "candidates": 7540,
+      "witness": [
+        1,
+        15,
+        14
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 4,
+      "xy": [
+        -0.9186201327385859,
+        -0.307604234670551
+      ],
+      "original": 0,
+      "budget_4x": 116,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        28,
+        26,
+        31,
+        29,
+        28,
+        27
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 517,
+      "candidates": 4872,
+      "witness": [
+        3,
+        3,
+        9
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 5,
+      "xy": [
+        -0.5136394194327439,
+        -0.5054274497673963
+      ],
+      "original": 0,
+      "budget_4x": 148,
+      "first_six": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        35,
+        33,
+        34,
+        38,
+        33,
+        32
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 483,
+      "candidates": 6216,
+      "witness": [
+        12,
+        3,
+        8
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 6,
+      "xy": [
+        -0.7289571757644879,
+        0.09929984275334547
+      ],
+      "original": 1,
+      "budget_4x": 80,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        21,
+        16,
+        22,
+        22,
+        19,
+        24
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 619,
+      "candidates": 5200,
+      "witness": [
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 7,
+      "xy": [
+        -0.5516775642344828,
+        0.23581630097698947
+      ],
+      "original": 1,
+      "budget_4x": 92,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        26,
+        21,
+        27,
+        27,
+        29,
+        26
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 679,
+      "candidates": 5980,
+      "witness": [
+        1,
+        15,
+        14
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 8,
+      "xy": [
+        0.7925085897319407,
+        0.364007024157159
+      ],
+      "original": 1,
+      "budget_4x": 116,
+      "first_six": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        33,
+        32,
+        27,
+        31,
+        30,
+        34
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 697,
+      "candidates": 7540,
+      "witness": [
+        6,
+        15,
+        14
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 9,
+      "xy": [
+        -0.8932067721169881,
+        -0.469459329597932
+      ],
+      "original": 0,
+      "budget_4x": 132,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        34,
+        33,
+        32,
+        31,
+        30,
+        35
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 510,
+      "candidates": 5544,
+      "witness": [
+        10,
+        3,
+        9
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 10,
+      "xy": [
+        -0.5786291657289722,
+        0.13551100432684604
+      ],
+      "original": 1,
+      "budget_4x": 88,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        21,
+        27,
+        22,
+        28,
+        23,
+        23
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 694,
+      "candidates": 5720,
+      "witness": [
+        0,
+        1,
+        8
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 11,
+      "xy": [
+        -0.692574345466306,
+        -0.4011115455937425
+      ],
+      "original": 0,
+      "budget_4x": 132,
+      "first_six": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        31,
+        29,
+        30,
+        29,
+        34,
+        28
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 473,
+      "candidates": 5544,
+      "witness": [
+        7,
+        3,
+        9
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 12,
+      "xy": [
+        0.5093320179828167,
+        -0.19919497048937285
+      ],
+      "original": 0,
+      "budget_4x": 96,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "first_six_steps": [
+        25,
+        23,
+        25,
+        26,
+        19,
+        23
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 521,
+      "candidates": 4032,
+      "witness": [
+        0,
+        3,
+        9
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 13,
+      "xy": [
+        -0.4832203768043838,
+        0.07059835040074891
+      ],
+      "original": 1,
+      "budget_4x": 84,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        21,
+        16,
+        22,
+        22,
+        21,
+        19
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 652,
+      "candidates": 5460,
+      "witness": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 14,
+      "xy": [
+        -0.6090386064237783,
+        -0.1441490934012687
+      ],
+      "original": 0,
+      "budget_4x": 84,
+      "first_six": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        22,
+        21,
+        20,
+        22,
+        19,
+        21
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 525,
+      "candidates": 3528,
+      "witness": [
+        0,
+        3,
+        7
+      ]
+    },
+    {
+      "bank": 4,
+      "recipient": 15,
+      "xy": [
+        0.9287393713464007,
+        -0.41279491001145097
+      ],
+      "original": 0,
+      "budget_4x": 136,
+      "first_six": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        30,
+        31,
+        32,
+        31,
+        32,
+        33
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 495,
+      "candidates": 5712,
+      "witness": [
+        7,
+        3,
+        9
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 0,
+      "xy": [
+        -0.4643069111117103,
+        0.7257998346756808
+      ],
+      "original": 1,
+      "budget_4x": 160,
+      "first_six": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        33,
+        32,
+        31,
+        39,
+        30,
+        29
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 822,
+      "candidates": 13520,
+      "witness": [
+        17,
+        8,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 1,
+      "xy": [
+        0.8124154253000142,
+        -0.5089768003102451
+      ],
+      "original": 0,
+      "budget_4x": 136,
+      "first_six": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        34,
+        32,
+        31,
+        30,
+        29,
+        32
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 278,
+      "candidates": 6698,
+      "witness": [
+        13,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 2,
+      "xy": [
+        0.8861707387965401,
+        -0.11091414730851323
+      ],
+      "original": 0,
+      "budget_4x": 88,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        20,
+        18,
+        20,
+        21,
+        21,
+        22
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 250,
+      "candidates": 4334,
+      "witness": [
+        0,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 3,
+      "xy": [
+        0.5436507630984181,
+        0.4105943202251926
+      ],
+      "original": 1,
+      "budget_4x": 128,
+      "first_six": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        18,
+        36,
+        26,
+        17,
+        25,
+        23
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 888,
+      "candidates": 10816,
+      "witness": [
+        7,
+        8,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 4,
+      "xy": [
+        -0.5961022712307402,
+        0.20263944738411233
+      ],
+      "original": 1,
+      "budget_4x": 100,
+      "first_six": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        33,
+        32,
+        34,
+        35,
+        36,
+        37
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 830,
+      "candidates": 8450,
+      "witness": [
+        0,
+        8,
+        18
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 5,
+      "xy": [
+        0.6640286154120547,
+        0.6187020530021291
+      ],
+      "original": 1,
+      "budget_4x": 148,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        41,
+        44,
+        43,
+        42,
+        44,
+        45
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reachable": true,
+      "viable_joins": 727,
+      "candidates": 12506,
+      "witness": [
+        14,
+        8,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 6,
+      "xy": [
+        0.4873126877225682,
+        0.35383711987466404
+      ],
+      "original": 1,
+      "budget_4x": 116,
+      "first_six": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        34,
+        33,
+        35,
+        36,
+        35,
+        36
+      ],
+      "recovered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 823,
+      "candidates": 9802,
+      "witness": [
+        5,
+        8,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 7,
+      "xy": [
+        0.7676484776808737,
+        0.5467157810516777
+      ],
+      "original": 1,
+      "budget_4x": 136,
+      "first_six": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_six_steps": [
+        37,
+        34,
+        34,
+        31,
+        36,
+        32
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 728,
+      "candidates": 11492,
+      "witness": [
+        11,
+        8,
+        18
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 8,
+      "xy": [
+        -0.7574676185091103,
+        -0.4047390391970803
+      ],
+      "original": 0,
+      "budget_4x": 160,
+      "first_six": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        32,
+        33,
+        31,
+        30,
+        29,
+        28
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 280,
+      "candidates": 7880,
+      "witness": [
+        11,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 9,
+      "xy": [
+        0.7213988883226172,
+        -0.5414873226505548
+      ],
+      "original": 0,
+      "budget_4x": 172,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 266,
+      "candidates": 8471,
+      "witness": [
+        17,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 10,
+      "xy": [
+        0.5722738040265871,
+        -0.5869632227740165
+      ],
+      "original": 0,
+      "budget_4x": 168,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        38,
+        37,
+        36,
+        35,
+        34,
+        33
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 279,
+      "candidates": 8274,
+      "witness": [
+        18,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 11,
+      "xy": [
+        0.32294839579512263,
+        -0.3445998079395608
+      ],
+      "original": 0,
+      "budget_4x": 100,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        28,
+        28,
+        28,
+        29,
+        29,
+        30
+      ],
+      "recovered": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 249,
+      "candidates": 4925,
+      "witness": [
+        8,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 12,
+      "xy": [
+        0.8599885729339591,
+        -0.4689389821692603
+      ],
+      "original": 0,
+      "budget_4x": 140,
+      "first_six": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        32,
+        30,
+        31,
+        29,
+        28,
+        27
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 267,
+      "candidates": 6895,
+      "witness": [
+        11,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 13,
+      "xy": [
+        0.3545782100797547,
+        -0.28272874707396833
+      ],
+      "original": 0,
+      "budget_4x": 100,
+      "first_six": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_six_steps": [
+        25,
+        24,
+        23,
+        22,
+        27,
+        21
+      ],
+      "recovered": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 277,
+      "candidates": 4925,
+      "witness": [
+        6,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 14,
+      "xy": [
+        0.5670654682857454,
+        -0.35508578491755705
+      ],
+      "original": 0,
+      "budget_4x": 116,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        29,
+        27,
+        26,
+        25,
+        24,
+        24
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 262,
+      "candidates": 5713,
+      "witness": [
+        8,
+        7,
+        19
+      ]
+    },
+    {
+      "bank": 5,
+      "recipient": 15,
+      "xy": [
+        0.6238849348266144,
+        -0.5375598498100047
+      ],
+      "original": 0,
+      "budget_4x": 172,
+      "first_six": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_six_steps": [
+        37,
+        36,
+        35,
+        34,
+        33,
+        32
+      ],
+      "recovered": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable": true,
+      "viable_joins": 294,
+      "candidates": 8471,
+      "witness": [
+        17,
+        7,
+        19
+      ]
+    }
+  ]
+}

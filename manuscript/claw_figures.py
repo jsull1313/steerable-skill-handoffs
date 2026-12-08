@@ -23,7 +23,7 @@ from studies.handoff_steering.rollouts import sample_chunk
 
 FIGURES = Path(__file__).resolve().parent / "figures"
 FITS = Path(__file__).resolve().parent / "data"
-LAYOUTS = [MirroredScene(-0.60, -0.45), MirroredScene(-0.60, 0.45), MirroredScene(0.60, 0.45)]
+LAYOUTS = [MirroredScene(-0.60, -0.45), MirroredScene(-0.60, 0.45), MirroredScene(0.32, 0.45)]
 plt.rcParams.update({"font.size": 9, "text.color": INK, "axes.labelcolor": INK, "pdf.fonttype": 42})
 
 

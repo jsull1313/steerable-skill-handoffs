@@ -1,0 +1,508 @@
+{
+  "oscar_directory": "/oscar/scratch/jsulli41/plunger-bc/fair-sparse-20261208-HU0Mhv",
+  "jobs": {
+    "n50b0": {
+      "id": "10255495",
+      "spec": [
+        [
+          "50",
+          "0"
+        ],
+        [],
+        4
+      ]
+    },
+    "n100b0": {
+      "id": "10255496",
+      "spec": [
+        [
+          "100",
+          "0"
+        ],
+        [],
+        4
+      ]
+    },
+    "n300b0": {
+      "id": "10255497",
+      "spec": [
+        [
+          "300",
+          "0"
+        ],
+        [],
+        4
+      ]
+    },
+    "n1000b0": {
+      "id": "10255498",
+      "spec": [
+        [
+          "1000",
+          "0"
+        ],
+        [],
+        4
+      ]
+    },
+    "n50b1": {
+      "id": "10255499",
+      "spec": [
+        [
+          "50",
+          "1"
+        ],
+        [],
+        4
+      ]
+    },
+    "n100b1": {
+      "id": "10255500",
+      "spec": [
+        [
+          "100",
+          "1"
+        ],
+        [],
+        4
+      ]
+    },
+    "n300b1": {
+      "id": "10255501",
+      "spec": [
+        [
+          "300",
+          "1"
+        ],
+        [],
+        4
+      ]
+    },
+    "n1000b1": {
+      "id": "10255502",
+      "spec": [
+        [
+          "1000",
+          "1"
+        ],
+        [],
+        4
+      ]
+    },
+    "n50b2": {
+      "id": "10255503",
+      "spec": [
+        [
+          "50",
+          "2"
+        ],
+        [],
+        4
+      ]
+    },
+    "n100b2": {
+      "id": "10255504",
+      "spec": [
+        [
+          "100",
+          "2"
+        ],
+        [],
+        4
+      ]
+    },
+    "n300b2": {
+      "id": "10255505",
+      "spec": [
+        [
+          "300",
+          "2"
+        ],
+        [],
+        4
+      ]
+    },
+    "n1000b2": {
+      "id": "10255506",
+      "spec": [
+        [
+          "1000",
+          "2"
+        ],
+        [],
+        4
+      ]
+    },
+    "check50b0": {
+      "id": "10256366",
+      "spec": [
+        [
+          "confirm",
+          "50",
+          "0"
+        ],
+        [
+          "n50b0",
+          "n50b1",
+          "n50b2"
+        ],
+        3
+      ]
+    },
+    "check50b1": {
+      "id": "10256369",
+      "spec": [
+        [
+          "confirm",
+          "50",
+          "1"
+        ],
+        [
+          "n50b0",
+          "n50b1",
+          "n50b2"
+        ],
+        3
+      ]
+    },
+    "check50b2": {
+      "id": "10256371",
+      "spec": [
+        [
+          "confirm",
+          "50",
+          "2"
+        ],
+        [
+          "n50b0",
+          "n50b1",
+          "n50b2"
+        ],
+        3
+      ]
+    },
+    "check100b0": {
+      "id": "10256373",
+      "spec": [
+        [
+          "confirm",
+          "100",
+          "0"
+        ],
+        [
+          "n100b0",
+          "n100b1",
+          "n100b2"
+        ],
+        3
+      ]
+    },
+    "check100b1": {
+      "id": "10256375",
+      "spec": [
+        [
+          "confirm",
+          "100",
+          "1"
+        ],
+        [
+          "n100b0",
+          "n100b1",
+          "n100b2"
+        ],
+        3
+      ]
+    },
+    "check100b2": {
+      "id": "10256377",
+      "spec": [
+        [
+          "confirm",
+          "100",
+          "2"
+        ],
+        [
+          "n100b0",
+          "n100b1",
+          "n100b2"
+        ],
+        3
+      ]
+    },
+    "check300b0": {
+      "id": "10256380",
+      "spec": [
+        [
+          "confirm",
+          "300",
+          "0"
+        ],
+        [
+          "n300b0",
+          "n300b1",
+          "n300b2"
+        ],
+        3
+      ]
+    },
+    "check300b1": {
+      "id": "10256383",
+      "spec": [
+        [
+          "confirm",
+          "300",
+          "1"
+        ],
+        [
+          "n300b0",
+          "n300b1",
+          "n300b2"
+        ],
+        3
+      ]
+    },
+    "check300b2": {
+      "id": "10256385",
+      "spec": [
+        [
+          "confirm",
+          "300",
+          "2"
+        ],
+        [
+          "n300b0",
+          "n300b1",
+          "n300b2"
+        ],
+        3
+      ]
+    },
+    "check1000b0": {
+      "id": "10256388",
+      "spec": [
+        [
+          "confirm",
+          "1000",
+          "0"
+        ],
+        [
+          "n1000b0",
+          "n1000b1",
+          "n1000b2"
+        ],
+        3
+      ]
+    },
+    "check1000b1": {
+      "id": "10256390",
+      "spec": [
+        [
+          "confirm",
+          "1000",
+          "1"
+        ],
+        [
+          "n1000b0",
+          "n1000b1",
+          "n1000b2"
+        ],
+        3
+      ]
+    },
+    "check1000b2": {
+      "id": "10256393",
+      "spec": [
+        [
+          "confirm",
+          "1000",
+          "2"
+        ],
+        [
+          "n1000b0",
+          "n1000b1",
+          "n1000b2"
+        ],
+        3
+      ]
+    }
+  },
+  "recorded_utc": "2026-12-08T05:38:52.826951+00:00",
+  "steps": [
+    250,
+    1000,
+    5000,
+    25000,
+    50000,
+    100000,
+    200000
+  ],
+  "replicates": 3,
+  "budgets": [
+    50,
+    100,
+    300,
+    1000
+  ],
+  "sample_design": "disjoint 1000-demo draws, nested prefixes; one independently labeled trajectory per start from success-only expert 01",
+  "source_hashes": {
+    "source/studies/fair_sparse/study.py": "aa6f2d52bbcee1cf0cb0c4ab0de96cc91be9d2936408f1fc0f57592ccde11d11",
+    "source/studies/fair_sparse/job.sh": "c9f3feae4244d033935cc93aa5cc19dc8f6abf2f3a80e1824cdf85426ced6724",
+    "source/studies/claw_confirm/splice.py": "2d1128108562858452b0267de1aca17dd8b050ef90853190df43555e902b8314",
+    "source/studies/claw_confirm/protocol.py": "cd283a8b74d5c17fdcd3bd6b1ef4e15e67e7b9545ab13a0c907bbebffcb19288",
+    "source/studies/atlas_bc/fair_training.py": "5032c790c7ce3ef56912d84884731fe17eb303d858761f55b9f618fe39261a89",
+    "source/studies/commute/transfer.py": "e84b3ad4cad82c0bb67282de494bc7f7f3ce1b0d6dc11b21971697364736d3c7",
+    "source/studies/claw_round/banks.py": "4b804f0dc2ca3c1eacbbe3d2b1f3c7ee07c8b39eef90433e5b7876020e9ecd19",
+    "source/studies/atlas_bc/verified_splices.py": "ba246c2f0813dc7d5fe0c28b4159b408e1e3dd30226e0bd83103f8e622b2299c",
+    "source/studies/atlas_bc/learned_decisions.py": "44eec1b2fcff918c3e20df7f35cc4af7c28aad18b32fd0de8d3a02a6bf8eae3e",
+    "source/studies/atlas_bc/splice_replay.py": "4b0eabf8cb88d0fc600f59fcf4c4a2c8056ff495f3b6835b4190a73fc9e53394"
+  },
+  "confirmation_module_sha256": "70b5f207513a4358f9ea26f9a920d142d9c922e880909454a18830e4753300dd",
+  "confirmation_worker_sha256": "70049d6bc6ec71b601fa27f2f7f939da48e150b3727d6c0bfcdd767dadf8caa6",
+  "accounting": {
+    "n50b0": {
+      "id": "10255495",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:45:15"
+    },
+    "n100b0": {
+      "id": "10255496",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:45:33"
+    },
+    "n300b0": {
+      "id": "10255497",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:45:42"
+    },
+    "n1000b0": {
+      "id": "10255498",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:17"
+    },
+    "n50b1": {
+      "id": "10255499",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:46:33"
+    },
+    "n100b1": {
+      "id": "10255500",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:46:38"
+    },
+    "n300b1": {
+      "id": "10255501",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:45:37"
+    },
+    "n1000b1": {
+      "id": "10255502",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:46:53"
+    },
+    "n50b2": {
+      "id": "10255503",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:45:44"
+    },
+    "n100b2": {
+      "id": "10255504",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:45:55"
+    },
+    "n300b2": {
+      "id": "10255505",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:45:49"
+    },
+    "n1000b2": {
+      "id": "10255506",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:08"
+    },
+    "check50b0": {
+      "id": "10256366",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:48:17"
+    },
+    "check50b1": {
+      "id": "10256369",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:48:25"
+    },
+    "check50b2": {
+      "id": "10256371",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:56"
+    },
+    "check100b0": {
+      "id": "10256373",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:59"
+    },
+    "check100b1": {
+      "id": "10256375",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:48:01"
+    },
+    "check100b2": {
+      "id": "10256377",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:48:17"
+    },
+    "check300b0": {
+      "id": "10256380",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:00"
+    },
+    "check300b1": {
+      "id": "10256383",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:46:59"
+    },
+    "check300b2": {
+      "id": "10256385",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:12"
+    },
+    "check1000b0": {
+      "id": "10256388",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:37"
+    },
+    "check1000b1": {
+      "id": "10256390",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:35"
+    },
+    "check1000b2": {
+      "id": "10256393",
+      "state": "COMPLETED",
+      "exitcode": "0:0",
+      "end": "2026-12-08T00:47:33"
+    }
+  },
+  "verified_utc": "2026-12-08T05:48:50.226976+00:00"
+}

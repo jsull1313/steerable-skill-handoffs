@@ -16,7 +16,11 @@ from matplotlib.ticker import PercentFormatter
 
 from plunger_bc.plots.colors import DIRECTION, GAP, INK, MUTED
 from studies.handoff_steering.expert_checkpoints import BUDGETS, REPEATS
-from studies.handoff_steering.expert_roster import TITLES, right_probability
+from studies.handoff_steering.expert_roster import (
+    TITLES,
+    right_probability,
+    uniform_four_rollout_scores,
+)
 
 HERE = Path(__file__).resolve().parent
 CHECKPOINTS = HERE.parent / "experiments/handoff-steering/expert-eight/checkpoint-training"
@@ -53,22 +57,7 @@ def read_checkpoints(stage):
 
 
 def predictions():
-    # The speckled laws interpolate a 0.005 mesh bilinearly. Three Gauss points
-    # integrate the fourth-power terms exactly within each interpolation cell.
-    def axis(lo, hi):
-        edges = np.linspace(lo, hi, round((hi - lo) / 0.005) + 1)
-        nodes, weights = np.polynomial.legendre.leggauss(3)
-        x = (edges[1:] + edges[:-1])[:, None] / 2 + np.diff(edges)[:, None] * nodes / 2
-        return x.ravel(), np.tile(weights / (2 * (len(edges) - 1)), len(edges) - 1)
-
-    claw, wy = axis(-0.93, 0.93)
-    scores = dict.fromkeys(NAMES, 0.0)
-    for limits in BANDS:
-        blue, wx = axis(*limits)
-        for policy in NAMES:
-            q = right_probability(policy, blue, claw[:, None])
-            scores[policy] += 0.5 * (wy @ (1 - 0.5 * (q**4 + (1 - q) ** 4)) @ wx)
-    return scores
+    return uniform_four_rollout_scores(NAMES, right_probability, BANDS)
 
 
 def first_sustained(data, policy, series, target):

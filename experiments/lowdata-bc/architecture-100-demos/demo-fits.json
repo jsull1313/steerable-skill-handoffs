@@ -1,0 +1,82 @@
+{
+  "1": [
+    {
+      "method": "Gaussian kernel",
+      "bandwidth": 0.04,
+      "validation_brier": 0.2177833392047659,
+      "validation_trials": 10,
+      "trials": 57
+    },
+    {
+      "method": "Gaussian kernel",
+      "bandwidth": 0.025,
+      "validation_brier": 0.238011812941363,
+      "validation_trials": 10,
+      "trials": 43
+    }
+  ],
+  "2": [
+    {
+      "method": "Gaussian kernel",
+      "bandwidth": 0.025,
+      "validation_brier": 0.08729261594539361,
+      "validation_trials": 10,
+      "trials": 57
+    },
+    {
+      "method": "Gaussian kernel",
+      "bandwidth": 0.16,
+      "validation_brier": 0.13834119627364908,
+      "validation_trials": 10,
+      "trials": 43
+    }
+  ],
+  "3": [
+    {
+      "method": "Gaussian kernel",
+      "bandwidth": 0.41,
+      "validation_brier": 0.15906856955136955,
+      "validation_trials": 10,
+      "trials": 57
+    },
+    {
+      "method": "Gaussian kernel",
+      "bandwidth": 0.064,
+      "validation_brier": 0.004608087446918488,
+      "validation_trials": 10,
+      "trials": 43
+    }
+  ],
+  "5": [
+    {
+      "method": "Gaussian kernel",
+      "bandwidth": 0.41,
+      "validation_brier": 0.21448691971833173,
+      "validation_trials": 10,
+      "trials": 57
+    },
+    {
+      "method": "Gaussian kernel",
+      "bandwidth": 0.41,
+      "validation_brier": 0.19720076702898898,
+      "validation_trials": 10,
+      "trials": 43
+    }
+  ],
+  "4": [
+    {
+      "method": "constant",
+      "bandwidth": null,
+      "validation_brier": 0.0,
+      "validation_trials": 10,
+      "trials": 57
+    },
+    {
+      "method": "constant",
+      "bandwidth": null,
+      "validation_brier": 0.0,
+      "validation_trials": 10,
+      "trials": 43
+    }
+  ]
+}

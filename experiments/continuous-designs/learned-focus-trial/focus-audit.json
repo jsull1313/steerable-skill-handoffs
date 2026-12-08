@@ -1,0 +1,170 @@
+{
+  "4": {
+    "focus_sha256": "33e58c0487c230c1fd10c4eed33ac8e90d3424a22cb4687191502b53a95be480",
+    "joins_sha256": "0307d014e892f0947a2064c24a9ef60a32368175c60fa8f26795f1cf12e7b423",
+    "episode_weights_sha256": "a1060595b290e562cfd6a51dd7fd498c8c6aa67287927eb9f13b0955e5fce6d3",
+    "label_right_training_mass": 0.5000000000000002,
+    "original": {
+      "episodes": 1000000,
+      "scored": 1000000,
+      "weighted_mass_scored": 1.0,
+      "median_peak_bits": 0.014701867696502259
+    },
+    "acquired": {
+      "episodes": 7877,
+      "scored": 7877,
+      "weighted_mass_scored": 1.0,
+      "median_peak_bits": 7.087284154677277
+    },
+    "all_added": {
+      "episodes": 7877,
+      "distinct_donors": 26,
+      "observed_divergences": 7877,
+      "old_focus_contains_first_divergence": 7756,
+      "learned_focus_contains_first_divergence": 7756,
+      "zero_recipient_prefix": 112
+    },
+    "left_added": {
+      "episodes": 3989,
+      "distinct_donors": 12,
+      "observed_divergences": 3989,
+      "old_focus_contains_first_divergence": 3921,
+      "learned_focus_contains_first_divergence": 3921,
+      "zero_recipient_prefix": 60
+    },
+    "right_first_left_ending": {
+      "episodes": 0,
+      "distinct_donors": 0,
+      "observed_divergences": 0,
+      "old_focus_contains_first_divergence": 0,
+      "learned_focus_contains_first_divergence": 0,
+      "zero_recipient_prefix": 0
+    }
+  },
+  "17": {
+    "focus_sha256": "5685183aeb2d6fdd2b544bb9f3afaff21885b5e6066bce3eceaefedc812f2265",
+    "joins_sha256": "15c45aa24bfb2b04cd53acfe65ae2fd61c9a8187ac081047ea87ae5af591ba63",
+    "episode_weights_sha256": "80e9964f822f2f44122d7a34af8d7f40e0eb3e939134e898519058537f0c4fc9",
+    "label_right_training_mass": 0.5000000000000001,
+    "original": {
+      "episodes": 10000,
+      "scored": 10000,
+      "weighted_mass_scored": 1.0,
+      "median_peak_bits": 0.1618076370123228
+    },
+    "acquired": {
+      "episodes": 2040,
+      "scored": 2040,
+      "weighted_mass_scored": 1.0,
+      "median_peak_bits": 3.959574676626927
+    },
+    "all_added": {
+      "episodes": 2040,
+      "distinct_donors": 22,
+      "observed_divergences": 2040,
+      "old_focus_contains_first_divergence": 2018,
+      "learned_focus_contains_first_divergence": 2016,
+      "zero_recipient_prefix": 22
+    },
+    "left_added": {
+      "episodes": 2033,
+      "distinct_donors": 15,
+      "observed_divergences": 2033,
+      "old_focus_contains_first_divergence": 2011,
+      "learned_focus_contains_first_divergence": 2011,
+      "zero_recipient_prefix": 22
+    },
+    "right_first_left_ending": {
+      "episodes": 0,
+      "distinct_donors": 0,
+      "observed_divergences": 0,
+      "old_focus_contains_first_divergence": 0,
+      "learned_focus_contains_first_divergence": 0,
+      "zero_recipient_prefix": 0
+    }
+  },
+  "11": {
+    "focus_sha256": "fed3764199d7535882b6f6cc4af773ded3b85579d8740e065b6fd5784483e34f",
+    "joins_sha256": "2f16305a846eef4826345b7288fac4756e2a28439c93e2269fdfd6f9d3be6fff",
+    "episode_weights_sha256": "862698ca1570760764683b96f63705a963ce1589a5fa78df38e7cf845df27440",
+    "label_right_training_mass": 0.5,
+    "original": {
+      "episodes": 10000,
+      "scored": 10000,
+      "weighted_mass_scored": 1.0,
+      "median_peak_bits": 0.9732816099281975
+    },
+    "acquired": {
+      "episodes": 2033,
+      "scored": 2033,
+      "weighted_mass_scored": 1.0,
+      "median_peak_bits": 1.0769162888067776
+    },
+    "all_added": {
+      "episodes": 2033,
+      "distinct_donors": 277,
+      "observed_divergences": 2033,
+      "old_focus_contains_first_divergence": 1983,
+      "learned_focus_contains_first_divergence": 1983,
+      "zero_recipient_prefix": 28
+    },
+    "left_added": {
+      "episodes": 1407,
+      "distinct_donors": 159,
+      "observed_divergences": 1407,
+      "old_focus_contains_first_divergence": 1369,
+      "learned_focus_contains_first_divergence": 1369,
+      "zero_recipient_prefix": 18
+    },
+    "right_first_left_ending": {
+      "episodes": 0,
+      "distinct_donors": 0,
+      "observed_divergences": 0,
+      "old_focus_contains_first_divergence": 0,
+      "learned_focus_contains_first_divergence": 0,
+      "zero_recipient_prefix": 0
+    }
+  },
+  "17_fixed_bank": {
+    "focus_sha256": "1fb82eb7ac6bd6df8bc04ffa91d6067a4ae20b7b1bcb8c3a9ab428c495281059",
+    "joins_sha256": "2dac0f6ec8a63ee037cd1cd2653a6804f71b09b2e15d636bb12808784036b532",
+    "episode_weights_sha256": "8e67847e1e0160c5befb5ee13c59baf01f6c5bbe8404bf67125eabf061946acf",
+    "label_right_training_mass": 0.49999999999999994,
+    "original": {
+      "episodes": 10000,
+      "scored": 10000,
+      "weighted_mass_scored": 1.0,
+      "median_peak_bits": 0.18509679929767459
+    },
+    "acquired": {
+      "episodes": 2047,
+      "scored": 2047,
+      "weighted_mass_scored": 1.0,
+      "median_peak_bits": 3.0454082527021282
+    },
+    "all_added": {
+      "episodes": 2047,
+      "distinct_donors": 77,
+      "observed_divergences": 2047,
+      "old_focus_contains_first_divergence": 1362,
+      "learned_focus_contains_first_divergence": 2029,
+      "zero_recipient_prefix": 6
+    },
+    "left_added": {
+      "episodes": 2038,
+      "distinct_donors": 68,
+      "observed_divergences": 2038,
+      "old_focus_contains_first_divergence": 1353,
+      "learned_focus_contains_first_divergence": 2023,
+      "zero_recipient_prefix": 6
+    },
+    "right_first_left_ending": {
+      "episodes": 670,
+      "distinct_donors": 19,
+      "observed_divergences": 670,
+      "old_focus_contains_first_divergence": 0,
+      "learned_focus_contains_first_divergence": 670,
+      "zero_recipient_prefix": 0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Full-rollout critic for the selected 50/50 diffusion actor
+
+Freeze the mirrored-claw million-demonstration 50/50 actor, seed 1, EMA update 400,000, and the released B and C delivery policies. The earlier study selected this actor using per-start direction balance on validation. Its full-rollout critic achieved 93.36% requested delivery on 192 test layouts. This run collects an independent training bank and uses a fresh test panel.
+
+Use 4,096 ordinary training episodes at 4,096 uniform layouts. From each cleared endpoint, execute B and C in separate copies. Assign both failures to an A timeout. Each visited planning observation and its executed four-action chunk receive the final binary outcomes. Reuse the published two-head scorer, episode weighting, optimizer and 650-update schedule. Fit once and use the final weights for every test trial.
+
+Test on 4,096 new uniform layouts. At each layout, run the ordinary actor once and try both successors from its endpoint. Also execute one steered chain per request. At every live A planning call, starting with the first, draw four chunks independently from A at the current observation, maximize the requested critic head, and execute the winning chunk until the next planning call or termination. Pair the layouts and proposal-noise streams across the B/C requests and the first proposal with the unsteered control. The frozen successor acts from the actual terminal clearance. Every A or successor failure counts as a failed delivery.
+
+Independently draw 32 ordinary A rollouts from each test layout. Estimate native J4 from all four-element subsets at each layout, counting a hit when a rollout in the subset clears on the requested side. Weight layouts and requests equally. Report the ideal fair-actor reference of 93.75% alongside the measured J4. Replanning can use four new proposals several times per episode.
+
+Compare mean executed delivery with unsteered delivery and measured J4 using a paired percentile bootstrap of 10,000 resamples of whole layouts. For this run, count performance as within one percentage point of J4 or better if the lower end of the two-sided 95% interval for delivery minus J4 exceeds −1.0 percentage point. Also report the signed gap to distinguish a near match from a measured advantage. Intervals condition on the frozen policies and this critic fit.

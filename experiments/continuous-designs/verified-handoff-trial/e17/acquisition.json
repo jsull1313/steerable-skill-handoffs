@@ -1,0 +1,13 @@
+{
+  "expert": 17,
+  "demonstrations": 10000,
+  "left": 93,
+  "attempts": 2444,
+  "accepted": 2047,
+  "distinct_recipients": 2047,
+  "distinct_donors": 77,
+  "accepted_left": 2038,
+  "accepted_right": 9,
+  "attempt_log_sha256": "2dac0f6ec8a63ee037cd1cd2653a6804f71b09b2e15d636bb12808784036b532",
+  "source_sha256": "2982a0981ed08d9459de1cf69a38a4e26f499009b9954f0e0a8338856c89873b"
+}

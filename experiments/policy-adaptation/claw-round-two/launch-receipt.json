@@ -1,0 +1,2025 @@
+{
+  "cluster": "Brown OSCAR",
+  "run": "/oscar/scratch/jsulli41/plunger-bc/claw-six-20261207-jFm2h9",
+  "verified_at": "2026-12-07T21:55:12-05:00",
+  "partition": "batch",
+  "cpus_per_job": 1,
+  "gpus_per_job": 0,
+  "states": {
+    "COMPLETED": 117,
+    "RUNNING": 17,
+    "PENDING": 1
+  },
+  "jobs_by_module": {
+    "banks": {
+      "COMPLETED": 29,
+      "RUNNING": 9
+    },
+    "steer": {
+      "COMPLETED": 17,
+      "PENDING": 1
+    },
+    "acquire": {
+      "COMPLETED": 20,
+      "RUNNING": 1
+    },
+    "advantage": {
+      "COMPLETED": 12
+    },
+    "deficits": {
+      "COMPLETED": 19,
+      "RUNNING": 3
+    },
+    "corrections": {
+      "COMPLETED": 13
+    },
+    "references": {
+      "COMPLETED": 7,
+      "RUNNING": 4
+    }
+  },
+  "source_sha256_manifest": "/oscar/scratch/jsulli41/plunger-bc/claw-six-20261207-jFm2h9/launch-source.sha256",
+  "source_manifest_sha256": "0386f765b9bf823cae91538cd6cc5c7a51358d63648f83727e448de0a357aa40",
+  "jobs_manifest_sha256": "38cbc670a662dff663558aa691eeb10c0826b13de4ba86576aaec05581e5336a",
+  "previous_run": "/oscar/scratch/jsulli41/plunger-bc/commute-20261207-9Rh3Tq",
+  "actor": {
+    "width": 128,
+    "training_seeds": [
+      0,
+      1,
+      2
+    ],
+    "deployment_inputs": [
+      "current observation",
+      "original start descriptor"
+    ],
+    "outputs": "four 2D actions"
+  },
+  "panels": {
+    "native_J4": {
+      "uniform_starts": 128,
+      "independent_rollouts_per_start": 64
+    },
+    "frozen_critic_delivery": {
+      "starts": 128,
+      "repeats_per_task": 4,
+      "candidates": [
+        1,
+        4
+      ]
+    }
+  },
+  "job_groups": {
+    "banks": "Equal-cost splicing and episode weighting on specialist #04 (1,000,000) and #17 (10,000). The earlier run retains the equal-431 control.",
+    "steer": "Frozen C0 critic as a real B/C delivery steerer on the source and the five C2 students per seed.",
+    "acquire": "C2 verified acquisition by random, learned decision, or critic selection, including a charged-critic variant and matched splice-adaptive controls.",
+    "advantage": "C3 grouped out-of-fold advantage on the same branch bank with ordinary full BC and uniform auxiliary controls.",
+    "deficits": "N6 deficit-targeted acquisition and two uniform controls on the #17 10,000-demo recipient pool.",
+    "corrections": "N3 DAgger timing and teacher controls with 4 round-boundary evaluations and separate teacher calibration.",
+    "references": "Independent evaluation of frozen baselines on the same new panel."
+  },
+  "jobs": {
+    "bank-e04-score": {
+      "id": "10250206",
+      "spec": [
+        [
+          "banks",
+          "prepare",
+          "e04",
+          "score"
+        ],
+        [],
+        30
+      ]
+    },
+    "fit-e04-score-archived-0": {
+      "id": "10250207",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "score",
+          "archived",
+          "0"
+        ],
+        [
+          "bank-e04-score"
+        ],
+        9
+      ]
+    },
+    "fit-e04-score-archived-1": {
+      "id": "10250208",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "score",
+          "archived",
+          "1"
+        ],
+        [
+          "bank-e04-score"
+        ],
+        9
+      ]
+    },
+    "fit-e04-score-archived-2": {
+      "id": "10250209",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "score",
+          "archived",
+          "2"
+        ],
+        [
+          "bank-e04-score"
+        ],
+        9
+      ]
+    },
+    "weight-e04-score": {
+      "id": "10250210",
+      "spec": [
+        [
+          "banks",
+          "generic",
+          "e04",
+          "score"
+        ],
+        [
+          "bank-e04-score"
+        ],
+        16
+      ]
+    },
+    "fit-e04-score-generic-0": {
+      "id": "10250211",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "score",
+          "generic",
+          "0"
+        ],
+        [
+          "weight-e04-score"
+        ],
+        9
+      ]
+    },
+    "fit-e04-score-generic-1": {
+      "id": "10250212",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "score",
+          "generic",
+          "1"
+        ],
+        [
+          "weight-e04-score"
+        ],
+        9
+      ]
+    },
+    "fit-e04-score-generic-2": {
+      "id": "10250213",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "score",
+          "generic",
+          "2"
+        ],
+        [
+          "weight-e04-score"
+        ],
+        9
+      ]
+    },
+    "bank-e04-diverse": {
+      "id": "10250214",
+      "spec": [
+        [
+          "banks",
+          "prepare",
+          "e04",
+          "diverse"
+        ],
+        [],
+        30
+      ]
+    },
+    "fit-e04-diverse-archived-0": {
+      "id": "10250215",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "diverse",
+          "archived",
+          "0"
+        ],
+        [
+          "bank-e04-diverse"
+        ],
+        9
+      ]
+    },
+    "fit-e04-diverse-archived-1": {
+      "id": "10250216",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "diverse",
+          "archived",
+          "1"
+        ],
+        [
+          "bank-e04-diverse"
+        ],
+        9
+      ]
+    },
+    "fit-e04-diverse-archived-2": {
+      "id": "10250217",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "diverse",
+          "archived",
+          "2"
+        ],
+        [
+          "bank-e04-diverse"
+        ],
+        9
+      ]
+    },
+    "weight-e04-diverse": {
+      "id": "10250218",
+      "spec": [
+        [
+          "banks",
+          "generic",
+          "e04",
+          "diverse"
+        ],
+        [
+          "bank-e04-diverse"
+        ],
+        16
+      ]
+    },
+    "fit-e04-diverse-generic-0": {
+      "id": "10250219",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "diverse",
+          "generic",
+          "0"
+        ],
+        [
+          "weight-e04-diverse"
+        ],
+        9
+      ]
+    },
+    "fit-e04-diverse-generic-1": {
+      "id": "10250220",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "diverse",
+          "generic",
+          "1"
+        ],
+        [
+          "weight-e04-diverse"
+        ],
+        9
+      ]
+    },
+    "fit-e04-diverse-generic-2": {
+      "id": "10250221",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "diverse",
+          "generic",
+          "2"
+        ],
+        [
+          "weight-e04-diverse"
+        ],
+        9
+      ]
+    },
+    "bank-e04-uniform-prefix": {
+      "id": "10250222",
+      "spec": [
+        [
+          "banks",
+          "prepare",
+          "e04",
+          "uniform-prefix"
+        ],
+        [],
+        30
+      ]
+    },
+    "fit-e04-uniform-prefix-archived-0": {
+      "id": "10250223",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "uniform-prefix",
+          "archived",
+          "0"
+        ],
+        [
+          "bank-e04-uniform-prefix"
+        ],
+        9
+      ]
+    },
+    "fit-e04-uniform-prefix-archived-1": {
+      "id": "10250224",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "uniform-prefix",
+          "archived",
+          "1"
+        ],
+        [
+          "bank-e04-uniform-prefix"
+        ],
+        9
+      ]
+    },
+    "fit-e04-uniform-prefix-archived-2": {
+      "id": "10250225",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e04",
+          "uniform-prefix",
+          "archived",
+          "2"
+        ],
+        [
+          "bank-e04-uniform-prefix"
+        ],
+        9
+      ]
+    },
+    "ledger-score": {
+      "id": "10250226",
+      "spec": [
+        [
+          "banks",
+          "ledger",
+          "score"
+        ],
+        [],
+        4
+      ]
+    },
+    "ledger-diverse": {
+      "id": "10250227",
+      "spec": [
+        [
+          "banks",
+          "ledger",
+          "diverse"
+        ],
+        [],
+        4
+      ]
+    },
+    "bank-e17-score": {
+      "id": "10250228",
+      "spec": [
+        [
+          "banks",
+          "prepare",
+          "e17",
+          "score"
+        ],
+        [
+          "ledger-score",
+          "ledger-diverse"
+        ],
+        5
+      ]
+    },
+    "fit-e17-score-archived-0": {
+      "id": "10250229",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "score",
+          "archived",
+          "0"
+        ],
+        [
+          "bank-e17-score"
+        ],
+        4
+      ]
+    },
+    "fit-e17-score-archived-1": {
+      "id": "10250230",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "score",
+          "archived",
+          "1"
+        ],
+        [
+          "bank-e17-score"
+        ],
+        4
+      ]
+    },
+    "fit-e17-score-archived-2": {
+      "id": "10250231",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "score",
+          "archived",
+          "2"
+        ],
+        [
+          "bank-e17-score"
+        ],
+        4
+      ]
+    },
+    "weight-e17-score": {
+      "id": "10250232",
+      "spec": [
+        [
+          "banks",
+          "generic",
+          "e17",
+          "score"
+        ],
+        [
+          "bank-e17-score"
+        ],
+        5
+      ]
+    },
+    "fit-e17-score-generic-0": {
+      "id": "10250233",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "score",
+          "generic",
+          "0"
+        ],
+        [
+          "weight-e17-score"
+        ],
+        4
+      ]
+    },
+    "fit-e17-score-generic-1": {
+      "id": "10250234",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "score",
+          "generic",
+          "1"
+        ],
+        [
+          "weight-e17-score"
+        ],
+        4
+      ]
+    },
+    "fit-e17-score-generic-2": {
+      "id": "10250235",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "score",
+          "generic",
+          "2"
+        ],
+        [
+          "weight-e17-score"
+        ],
+        4
+      ]
+    },
+    "bank-e17-diverse": {
+      "id": "10250236",
+      "spec": [
+        [
+          "banks",
+          "prepare",
+          "e17",
+          "diverse"
+        ],
+        [
+          "ledger-score",
+          "ledger-diverse"
+        ],
+        5
+      ]
+    },
+    "fit-e17-diverse-archived-0": {
+      "id": "10250237",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "diverse",
+          "archived",
+          "0"
+        ],
+        [
+          "bank-e17-diverse"
+        ],
+        4
+      ]
+    },
+    "fit-e17-diverse-archived-1": {
+      "id": "10250238",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "diverse",
+          "archived",
+          "1"
+        ],
+        [
+          "bank-e17-diverse"
+        ],
+        4
+      ]
+    },
+    "fit-e17-diverse-archived-2": {
+      "id": "10250239",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "diverse",
+          "archived",
+          "2"
+        ],
+        [
+          "bank-e17-diverse"
+        ],
+        4
+      ]
+    },
+    "weight-e17-diverse": {
+      "id": "10250240",
+      "spec": [
+        [
+          "banks",
+          "generic",
+          "e17",
+          "diverse"
+        ],
+        [
+          "bank-e17-diverse"
+        ],
+        5
+      ]
+    },
+    "fit-e17-diverse-generic-0": {
+      "id": "10250241",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "diverse",
+          "generic",
+          "0"
+        ],
+        [
+          "weight-e17-diverse"
+        ],
+        4
+      ]
+    },
+    "fit-e17-diverse-generic-1": {
+      "id": "10250242",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "diverse",
+          "generic",
+          "1"
+        ],
+        [
+          "weight-e17-diverse"
+        ],
+        4
+      ]
+    },
+    "fit-e17-diverse-generic-2": {
+      "id": "10250243",
+      "spec": [
+        [
+          "banks",
+          "fit",
+          "e17",
+          "diverse",
+          "generic",
+          "2"
+        ],
+        [
+          "weight-e17-diverse"
+        ],
+        4
+      ]
+    },
+    "steer-source-0": {
+      "id": "10250254",
+      "spec": [
+        [
+          "steer",
+          "0",
+          "source"
+        ],
+        [],
+        4
+      ]
+    },
+    "steer-source-1": {
+      "id": "10250256",
+      "spec": [
+        [
+          "steer",
+          "1",
+          "source"
+        ],
+        [],
+        4
+      ]
+    },
+    "steer-source-2": {
+      "id": "10250257",
+      "spec": [
+        [
+          "steer",
+          "2",
+          "source"
+        ],
+        [],
+        4
+      ]
+    },
+    "teacher-calibration": {
+      "id": "10250273",
+      "spec": [
+        [
+          "corrections",
+          "0",
+          "calibrate"
+        ],
+        [],
+        4
+      ]
+    },
+    "dag-biased-0": {
+      "id": "10250274",
+      "spec": [
+        [
+          "corrections",
+          "0",
+          "biased"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-balanced-0": {
+      "id": "10250275",
+      "spec": [
+        [
+          "corrections",
+          "0",
+          "balanced"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-early-0": {
+      "id": "10250277",
+      "spec": [
+        [
+          "corrections",
+          "0",
+          "early"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-continue-0": {
+      "id": "10250278",
+      "spec": [
+        [
+          "corrections",
+          "0",
+          "continue"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-biased-1": {
+      "id": "10250279",
+      "spec": [
+        [
+          "corrections",
+          "1",
+          "biased"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-balanced-1": {
+      "id": "10250280",
+      "spec": [
+        [
+          "corrections",
+          "1",
+          "balanced"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-early-1": {
+      "id": "10250281",
+      "spec": [
+        [
+          "corrections",
+          "1",
+          "early"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-continue-1": {
+      "id": "10250282",
+      "spec": [
+        [
+          "corrections",
+          "1",
+          "continue"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-biased-2": {
+      "id": "10250283",
+      "spec": [
+        [
+          "corrections",
+          "2",
+          "biased"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-balanced-2": {
+      "id": "10250284",
+      "spec": [
+        [
+          "corrections",
+          "2",
+          "balanced"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-early-2": {
+      "id": "10250285",
+      "spec": [
+        [
+          "corrections",
+          "2",
+          "early"
+        ],
+        [],
+        6
+      ]
+    },
+    "dag-continue-2": {
+      "id": "10250286",
+      "spec": [
+        [
+          "corrections",
+          "2",
+          "continue"
+        ],
+        [],
+        6
+      ]
+    },
+    "oof-0": {
+      "id": "10250319",
+      "spec": [
+        [
+          "advantage",
+          "prepare",
+          "0"
+        ],
+        [],
+        4
+      ]
+    },
+    "c3-full-0": {
+      "id": "10250322",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "0",
+          "full"
+        ],
+        [
+          "oof-0"
+        ],
+        5
+      ]
+    },
+    "c3-uniform-0": {
+      "id": "10250323",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "0",
+          "uniform"
+        ],
+        [
+          "oof-0"
+        ],
+        5
+      ]
+    },
+    "c3-weighted-0": {
+      "id": "10250324",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "0",
+          "weighted"
+        ],
+        [
+          "oof-0"
+        ],
+        5
+      ]
+    },
+    "oof-1": {
+      "id": "10250325",
+      "spec": [
+        [
+          "advantage",
+          "prepare",
+          "1"
+        ],
+        [],
+        4
+      ]
+    },
+    "c3-full-1": {
+      "id": "10250326",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "1",
+          "full"
+        ],
+        [
+          "oof-1"
+        ],
+        5
+      ]
+    },
+    "c3-uniform-1": {
+      "id": "10250327",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "1",
+          "uniform"
+        ],
+        [
+          "oof-1"
+        ],
+        5
+      ]
+    },
+    "c3-weighted-1": {
+      "id": "10250328",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "1",
+          "weighted"
+        ],
+        [
+          "oof-1"
+        ],
+        5
+      ]
+    },
+    "oof-2": {
+      "id": "10250329",
+      "spec": [
+        [
+          "advantage",
+          "prepare",
+          "2"
+        ],
+        [],
+        4
+      ]
+    },
+    "c3-full-2": {
+      "id": "10250330",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "2",
+          "full"
+        ],
+        [
+          "oof-2"
+        ],
+        5
+      ]
+    },
+    "c3-uniform-2": {
+      "id": "10250331",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "2",
+          "uniform"
+        ],
+        [
+          "oof-2"
+        ],
+        5
+      ]
+    },
+    "c3-weighted-2": {
+      "id": "10250332",
+      "spec": [
+        [
+          "advantage",
+          "fit",
+          "2",
+          "weighted"
+        ],
+        [
+          "oof-2"
+        ],
+        5
+      ]
+    },
+    "fork-0": {
+      "id": "10250385",
+      "spec": [
+        [
+          "acquire",
+          "collect",
+          "0"
+        ],
+        [],
+        6
+      ]
+    },
+    "standard-0": {
+      "id": "10250386",
+      "spec": [
+        [
+          "acquire",
+          "standard",
+          "0"
+        ],
+        [],
+        5
+      ]
+    },
+    "c2-random-0": {
+      "id": "10250387",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "0",
+          "random"
+        ],
+        [
+          "fork-0"
+        ],
+        5
+      ]
+    },
+    "reuse-random-0": {
+      "id": "10250388",
+      "spec": [
+        [
+          "steer",
+          "0",
+          "random"
+        ],
+        [
+          "c2-random-0"
+        ],
+        4
+      ]
+    },
+    "c2-decision-0": {
+      "id": "10250389",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "0",
+          "decision"
+        ],
+        [
+          "fork-0"
+        ],
+        5
+      ]
+    },
+    "reuse-decision-0": {
+      "id": "10250390",
+      "spec": [
+        [
+          "steer",
+          "0",
+          "decision"
+        ],
+        [
+          "c2-decision-0"
+        ],
+        4
+      ]
+    },
+    "c2-critic-0": {
+      "id": "10250391",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "0",
+          "critic"
+        ],
+        [
+          "fork-0"
+        ],
+        5
+      ]
+    },
+    "reuse-critic-0": {
+      "id": "10250392",
+      "spec": [
+        [
+          "steer",
+          "0",
+          "critic"
+        ],
+        [
+          "c2-critic-0"
+        ],
+        4
+      ]
+    },
+    "c2-critic-total-0": {
+      "id": "10250393",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "0",
+          "critic-total"
+        ],
+        [
+          "fork-0"
+        ],
+        5
+      ]
+    },
+    "reuse-critic-total-0": {
+      "id": "10250394",
+      "spec": [
+        [
+          "steer",
+          "0",
+          "critic-total"
+        ],
+        [
+          "c2-critic-total-0"
+        ],
+        4
+      ]
+    },
+    "c2-splice-0": {
+      "id": "10250395",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "0",
+          "splice"
+        ],
+        [
+          "standard-0"
+        ],
+        5
+      ]
+    },
+    "reuse-splice-0": {
+      "id": "10250396",
+      "spec": [
+        [
+          "steer",
+          "0",
+          "splice"
+        ],
+        [
+          "c2-splice-0"
+        ],
+        4
+      ]
+    },
+    "fork-1": {
+      "id": "10250397",
+      "spec": [
+        [
+          "acquire",
+          "collect",
+          "1"
+        ],
+        [],
+        6
+      ]
+    },
+    "standard-1": {
+      "id": "10250398",
+      "spec": [
+        [
+          "acquire",
+          "standard",
+          "1"
+        ],
+        [],
+        5
+      ]
+    },
+    "c2-random-1": {
+      "id": "10250399",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "1",
+          "random"
+        ],
+        [
+          "fork-1"
+        ],
+        5
+      ]
+    },
+    "reuse-random-1": {
+      "id": "10250400",
+      "spec": [
+        [
+          "steer",
+          "1",
+          "random"
+        ],
+        [
+          "c2-random-1"
+        ],
+        4
+      ]
+    },
+    "c2-decision-1": {
+      "id": "10250401",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "1",
+          "decision"
+        ],
+        [
+          "fork-1"
+        ],
+        5
+      ]
+    },
+    "reuse-decision-1": {
+      "id": "10250402",
+      "spec": [
+        [
+          "steer",
+          "1",
+          "decision"
+        ],
+        [
+          "c2-decision-1"
+        ],
+        4
+      ]
+    },
+    "c2-critic-1": {
+      "id": "10250403",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "1",
+          "critic"
+        ],
+        [
+          "fork-1"
+        ],
+        5
+      ]
+    },
+    "reuse-critic-1": {
+      "id": "10250404",
+      "spec": [
+        [
+          "steer",
+          "1",
+          "critic"
+        ],
+        [
+          "c2-critic-1"
+        ],
+        4
+      ]
+    },
+    "c2-critic-total-1": {
+      "id": "10250405",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "1",
+          "critic-total"
+        ],
+        [
+          "fork-1"
+        ],
+        5
+      ]
+    },
+    "reuse-critic-total-1": {
+      "id": "10250406",
+      "spec": [
+        [
+          "steer",
+          "1",
+          "critic-total"
+        ],
+        [
+          "c2-critic-total-1"
+        ],
+        4
+      ]
+    },
+    "c2-splice-1": {
+      "id": "10250407",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "1",
+          "splice"
+        ],
+        [
+          "standard-1"
+        ],
+        5
+      ]
+    },
+    "reuse-splice-1": {
+      "id": "10250408",
+      "spec": [
+        [
+          "steer",
+          "1",
+          "splice"
+        ],
+        [
+          "c2-splice-1"
+        ],
+        4
+      ]
+    },
+    "fork-2": {
+      "id": "10250409",
+      "spec": [
+        [
+          "acquire",
+          "collect",
+          "2"
+        ],
+        [],
+        6
+      ]
+    },
+    "standard-2": {
+      "id": "10250410",
+      "spec": [
+        [
+          "acquire",
+          "standard",
+          "2"
+        ],
+        [],
+        5
+      ]
+    },
+    "c2-random-2": {
+      "id": "10250411",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "2",
+          "random"
+        ],
+        [
+          "fork-2"
+        ],
+        5
+      ]
+    },
+    "reuse-random-2": {
+      "id": "10250412",
+      "spec": [
+        [
+          "steer",
+          "2",
+          "random"
+        ],
+        [
+          "c2-random-2"
+        ],
+        4
+      ]
+    },
+    "c2-decision-2": {
+      "id": "10250413",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "2",
+          "decision"
+        ],
+        [
+          "fork-2"
+        ],
+        5
+      ]
+    },
+    "reuse-decision-2": {
+      "id": "10250414",
+      "spec": [
+        [
+          "steer",
+          "2",
+          "decision"
+        ],
+        [
+          "c2-decision-2"
+        ],
+        4
+      ]
+    },
+    "c2-critic-2": {
+      "id": "10250415",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "2",
+          "critic"
+        ],
+        [
+          "fork-2"
+        ],
+        5
+      ]
+    },
+    "reuse-critic-2": {
+      "id": "10250416",
+      "spec": [
+        [
+          "steer",
+          "2",
+          "critic"
+        ],
+        [
+          "c2-critic-2"
+        ],
+        4
+      ]
+    },
+    "c2-critic-total-2": {
+      "id": "10250417",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "2",
+          "critic-total"
+        ],
+        [
+          "fork-2"
+        ],
+        5
+      ]
+    },
+    "reuse-critic-total-2": {
+      "id": "10250418",
+      "spec": [
+        [
+          "steer",
+          "2",
+          "critic-total"
+        ],
+        [
+          "c2-critic-total-2"
+        ],
+        4
+      ]
+    },
+    "c2-splice-2": {
+      "id": "10250419",
+      "spec": [
+        [
+          "acquire",
+          "fit",
+          "2",
+          "splice"
+        ],
+        [
+          "standard-2"
+        ],
+        5
+      ]
+    },
+    "reuse-splice-2": {
+      "id": "10250420",
+      "spec": [
+        [
+          "steer",
+          "2",
+          "splice"
+        ],
+        [
+          "c2-splice-2"
+        ],
+        4
+      ]
+    },
+    "recipients": {
+      "id": "10250435",
+      "spec": [
+        [
+          "deficits",
+          "pool"
+        ],
+        [],
+        6
+      ]
+    },
+    "deficit-screen-0": {
+      "id": "10250436",
+      "spec": [
+        [
+          "deficits",
+          "screen",
+          "0"
+        ],
+        [],
+        4
+      ]
+    },
+    "n6-data-targeted-0": {
+      "id": "10250440",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "0",
+          "targeted"
+        ],
+        [
+          "recipients",
+          "deficit-screen-0"
+        ],
+        6
+      ]
+    },
+    "n6-fit-targeted-0": {
+      "id": "10250441",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "0",
+          "targeted"
+        ],
+        [
+          "n6-data-targeted-0"
+        ],
+        5
+      ]
+    },
+    "n6-data-uniform-gross-0": {
+      "id": "10250442",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "0",
+          "uniform-gross"
+        ],
+        [
+          "recipients",
+          "deficit-screen-0"
+        ],
+        6
+      ]
+    },
+    "n6-fit-uniform-gross-0": {
+      "id": "10250443",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "0",
+          "uniform-gross"
+        ],
+        [
+          "n6-data-uniform-gross-0"
+        ],
+        5
+      ]
+    },
+    "n6-data-uniform-screen-0": {
+      "id": "10250444",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "0",
+          "uniform-screen"
+        ],
+        [
+          "recipients",
+          "deficit-screen-0"
+        ],
+        6
+      ]
+    },
+    "n6-fit-uniform-screen-0": {
+      "id": "10250445",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "0",
+          "uniform-screen"
+        ],
+        [
+          "n6-data-uniform-screen-0"
+        ],
+        5
+      ]
+    },
+    "deficit-screen-1": {
+      "id": "10250446",
+      "spec": [
+        [
+          "deficits",
+          "screen",
+          "1"
+        ],
+        [],
+        4
+      ]
+    },
+    "n6-data-targeted-1": {
+      "id": "10250447",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "1",
+          "targeted"
+        ],
+        [
+          "recipients",
+          "deficit-screen-1"
+        ],
+        6
+      ]
+    },
+    "n6-fit-targeted-1": {
+      "id": "10250448",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "1",
+          "targeted"
+        ],
+        [
+          "n6-data-targeted-1"
+        ],
+        5
+      ]
+    },
+    "n6-data-uniform-gross-1": {
+      "id": "10250449",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "1",
+          "uniform-gross"
+        ],
+        [
+          "recipients",
+          "deficit-screen-1"
+        ],
+        6
+      ]
+    },
+    "n6-fit-uniform-gross-1": {
+      "id": "10250450",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "1",
+          "uniform-gross"
+        ],
+        [
+          "n6-data-uniform-gross-1"
+        ],
+        5
+      ]
+    },
+    "n6-data-uniform-screen-1": {
+      "id": "10250451",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "1",
+          "uniform-screen"
+        ],
+        [
+          "recipients",
+          "deficit-screen-1"
+        ],
+        6
+      ]
+    },
+    "n6-fit-uniform-screen-1": {
+      "id": "10250452",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "1",
+          "uniform-screen"
+        ],
+        [
+          "n6-data-uniform-screen-1"
+        ],
+        5
+      ]
+    },
+    "deficit-screen-2": {
+      "id": "10250453",
+      "spec": [
+        [
+          "deficits",
+          "screen",
+          "2"
+        ],
+        [],
+        4
+      ]
+    },
+    "n6-data-targeted-2": {
+      "id": "10250454",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "2",
+          "targeted"
+        ],
+        [
+          "recipients",
+          "deficit-screen-2"
+        ],
+        6
+      ]
+    },
+    "n6-fit-targeted-2": {
+      "id": "10250455",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "2",
+          "targeted"
+        ],
+        [
+          "n6-data-targeted-2"
+        ],
+        5
+      ]
+    },
+    "n6-data-uniform-gross-2": {
+      "id": "10250456",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "2",
+          "uniform-gross"
+        ],
+        [
+          "recipients",
+          "deficit-screen-2"
+        ],
+        6
+      ]
+    },
+    "n6-fit-uniform-gross-2": {
+      "id": "10250457",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "2",
+          "uniform-gross"
+        ],
+        [
+          "n6-data-uniform-gross-2"
+        ],
+        5
+      ]
+    },
+    "n6-data-uniform-screen-2": {
+      "id": "10250458",
+      "spec": [
+        [
+          "deficits",
+          "acquire",
+          "2",
+          "uniform-screen"
+        ],
+        [
+          "recipients",
+          "deficit-screen-2"
+        ],
+        6
+      ]
+    },
+    "n6-fit-uniform-screen-2": {
+      "id": "10250459",
+      "spec": [
+        [
+          "deficits",
+          "fit",
+          "2",
+          "uniform-screen"
+        ],
+        [
+          "n6-data-uniform-screen-2"
+        ],
+        5
+      ]
+    },
+    "ref-specialist-historical-0": {
+      "id": "10250570",
+      "spec": [
+        [
+          "references",
+          "specialist-historical",
+          "0"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-specialist-adaptive-0": {
+      "id": "10250571",
+      "spec": [
+        [
+          "references",
+          "specialist-adaptive",
+          "0"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-10k-0": {
+      "id": "10250572",
+      "spec": [
+        [
+          "references",
+          "10k",
+          "0"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-10k-1": {
+      "id": "10250573",
+      "spec": [
+        [
+          "references",
+          "10k",
+          "1"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-10k-2": {
+      "id": "10250574",
+      "spec": [
+        [
+          "references",
+          "10k",
+          "2"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-adapt-0": {
+      "id": "10250575",
+      "spec": [
+        [
+          "references",
+          "adapt",
+          "0"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-adapt-1": {
+      "id": "10250576",
+      "spec": [
+        [
+          "references",
+          "adapt",
+          "1"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-adapt-2": {
+      "id": "10250577",
+      "spec": [
+        [
+          "references",
+          "adapt",
+          "2"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-adapt-source-0": {
+      "id": "10250578",
+      "spec": [
+        [
+          "references",
+          "adapt-source",
+          "0"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-adapt-source-1": {
+      "id": "10250579",
+      "spec": [
+        [
+          "references",
+          "adapt-source",
+          "1"
+        ],
+        [],
+        3
+      ]
+    },
+    "ref-adapt-source-2": {
+      "id": "10250580",
+      "spec": [
+        [
+          "references",
+          "adapt-source",
+          "2"
+        ],
+        [],
+        3
+      ]
+    }
+  }
+}

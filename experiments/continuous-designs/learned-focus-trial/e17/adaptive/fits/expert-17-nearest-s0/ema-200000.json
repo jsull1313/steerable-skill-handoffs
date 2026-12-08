@@ -1,0 +1,10 @@
+{
+  "bank": "expert-17",
+  "method": "nearest",
+  "time_sampling": "learned",
+  "seed": 0,
+  "updates": 200000,
+  "sha256": "b76a5255858f51bdf39ad64a519a51881f1e35910c6a37752ced8f9f53252a38",
+  "view": "ea7772ceca34787099bea79865066f43286676618372cd6abb81b532ecefea6b",
+  "loss": 0.05653226375579834
+}

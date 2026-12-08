@@ -67,11 +67,28 @@ def prepare(expert):
     print(name(expert), groups, flush=True)
 
 
-def fit(expert):
-    from studies.atlas_bc.fair_training import train
+def _control_sampler(cache, ends, chunk):
+    """Reproduce the original upsampling control on its recorded focus offsets."""
+    anchors = cache / "anchor.npy"
+    focus = np.load(anchors, mmap_mode="r")
 
+    def sample(rng, episodes):
+        uniform = episodes[:192]
+        times = np.r_[rng.integers(ends[uniform], ends[uniform + 1]), focus[episodes[192:]]]
+        return times, None
+
+    return sample, ("upsampling-control", digest(Path(__file__)), digest(anchors))
+
+
+def train_upsampling_control(root, cache, bank, seed, stop, *, initial_policy=None):
+    from studies.atlas_bc.fair_training import fit_weighted_bank
+
+    return fit_weighted_bank(root, cache, bank, seed, stop, _control_sampler, initial_policy)
+
+
+def fit(expert):
     bank = name(expert)
-    train(ROOT, MASTER / "cache", bank, SEED, STOP)
+    train_upsampling_control(ROOT, MASTER / "cache", bank, SEED, STOP)
     dest = ROOT / "fits" / f"{bank}-nearest-s{SEED}"
     state = torch.load(dest / "resume.pt", map_location="cpu", weights_only=True)
     final_ema = dest / f"ema-{STOP}.pt"

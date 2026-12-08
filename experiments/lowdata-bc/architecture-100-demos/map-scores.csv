@@ -1,0 +1,36 @@
+expert_id,expert,estimator,capacity,map_rms_error_pp,clearance_rate
+1,50/50 everywhere,Demo surface,,16.266339843766907,1.0
+1,50/50 everywhere,MLP,small,17.25355385670069,0.96806640625
+1,50/50 everywhere,MLP,standard,14.17058512091341,0.9939453125
+1,50/50 everywhere,DDPM-ACT,small,14.936432318377,0.98916015625
+1,50/50 everywhere,DDPM-ACT,standard,24.758196944246055,0.9875
+1,50/50 everywhere,Temporal U-Net,small,12.22840207645366,0.9912109375
+1,50/50 everywhere,Temporal U-Net,standard,13.209890808644372,0.9958984375
+2,90% right everywhere,Demo surface,,10.098512678410147,1.0
+2,90% right everywhere,MLP,small,4.352099354570533,0.9755859375
+2,90% right everywhere,MLP,standard,4.872510133736719,0.99091796875
+2,90% right everywhere,DDPM-ACT,small,5.260827304282442,0.9669921875
+2,90% right everywhere,DDPM-ACT,standard,12.243097503601788,0.9966796875
+2,90% right everywhere,Temporal U-Net,small,3.156365264031571,0.9482421875
+2,90% right everywhere,Temporal U-Net,standard,3.80101813694775,0.97900390625
+3,90% B-compatible,Demo surface,,10.30005041373779,1.0
+3,90% B-compatible,MLP,small,10.622475556914331,0.96533203125
+3,90% B-compatible,MLP,standard,11.693190844400917,0.9908203125
+3,90% B-compatible,DDPM-ACT,small,15.843234557736174,0.96318359375
+3,90% B-compatible,DDPM-ACT,standard,16.490421817414852,0.9935546875
+3,90% B-compatible,Temporal U-Net,small,8.71707886118111,0.9943359375
+3,90% B-compatible,Temporal U-Net,standard,11.33558763159726,0.9845703125
+5,Claw-position ramp,Demo surface,,12.270743552736072,1.0
+5,Claw-position ramp,MLP,small,6.753761241226199,0.98125
+5,Claw-position ramp,MLP,standard,6.364193314938814,0.98408203125
+5,Claw-position ramp,DDPM-ACT,small,6.423131964172887,0.99365234375
+5,Claw-position ramp,DDPM-ACT,standard,19.22816702792291,0.98203125
+5,Claw-position ramp,Temporal U-Net,small,7.182362681129084,0.9939453125
+5,Claw-position ramp,Temporal U-Net,standard,7.512048526143062,0.99169921875
+4,100% B-compatible,Demo surface,,0.0,1.0
+4,100% B-compatible,MLP,small,0.0,0.95966796875
+4,100% B-compatible,MLP,standard,0.0,0.9755859375
+4,100% B-compatible,DDPM-ACT,small,0.0,0.97119140625
+4,100% B-compatible,DDPM-ACT,standard,0.0,0.96181640625
+4,100% B-compatible,Temporal U-Net,small,0.0,0.975390625
+4,100% B-compatible,Temporal U-Net,standard,0.0,0.98564453125

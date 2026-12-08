@@ -2,11 +2,33 @@
 \label{app:bc-budgets}
 \begingroup\small
 
+The large-bank comparison trained width-128 diffusion policies on successful
+demonstrations from 15 experts for 200,000 updates per fit. Each expert
+supplied one nested sequence of banks, with the training seed fixed.
+Each checkpoint received 256 rollouts at each of 512 held-out layouts.
+Table~\ref{tab:bc-budgets} summarizes the final weights and their
+exponential moving average (EMA).
+
 Banks are nested prefixes of the same layouts and expert draws. Within
 each band--side pair, episode weights follow Voronoi cell area in
 unit-square coordinates. Each pair receives equal mass, one quarter for
 the fourteen experts and one half for the B specialist. All checkpoints
 share evaluation layouts and noise. The EMA half-life is 1,000 updates.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Direction error after local upsampling. Medians and counts cover
+  the 14 experts with both directions represented in both blue bands.}
+  \label{tab:bc-budgets}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+    \toprule
+    Demonstrations & Median raw (pp) & Median EMA (pp) & EMA within 2 pp \\
+    \midrule
+    \input{tables/bc-budgets}\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+\FloatBarrier
 
 \begin{table}[htbp]
   \centering\small
@@ -58,3 +80,44 @@ Both bands of the diagonal-wave expert selected widths of \(0.064\),
 against the known law on the equal-area grid.
 
 \endgroup
+
+\subsection{Rare routes and the observed expert distribution}
+The 99\%-right expert supplied 9, 93, 999, and 9,933 left demonstrations
+across the four budgets. With nine, the clone cleared on \(97.10\%\)
+of attempts and achieved \(J_4=58.23\%\). At one million demonstrations,
+its direction error fell to 1.84 percentage points and \(J_4\) reached
+\(93.68\%\). Figure~\ref{fig:bc-upsampling-maps} compares this case with
+a locally variable expert that supplied 496 left demonstrations in its
+smallest bank.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{bc-upsampling-maps.pdf}
+  \caption{Direction maps of EMA clones trained on two source experts.
+  Color gives right share among clearances,
+  fitted from one rollout at each of 131,072 fresh starts. Blue
+  position increases rightward and claw position upward. Gray marks excluded
+  starts. Rings mark the nine left demonstrations. Numbers give RMS error
+  from 50/50 on the separate repeated-rollout panel.}
+  \label{fig:bc-upsampling-maps}
+\end{figure}
+\FloatBarrier
+
+Figure~\ref{fig:bc-expert-bank-fits} asks how accurately the observed
+labels recover the source law before upsampling. With the claw centered
+and blue at \(b=0.4775\), the diagonal-wave expert clears right on
+\(10\%\) of draws. The 1,000-demo fit estimates \(30\%\) there. The
+million-demo fit estimates \(10\%\) and tracks the neighboring peak.
+Across starts, RMS error against the expert law fell from 12.71 to
+1.39 percentage points.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{bc-expert-bank-fits.pdf}
+  \caption{The diagonal-wave expert's known rightward probability and
+  four fits to its demonstrations. Numbers beneath the fitted maps give RMS error
+  against the known law. The curves below follow the marked slice through
+  the positive blue band with the claw centered.}
+  \label{fig:bc-expert-bank-fits}
+\end{figure}
+\FloatBarrier
