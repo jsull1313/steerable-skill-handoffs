@@ -1,0 +1,15 @@
+{
+  "updates": 120000,
+  "starts": 128,
+  "repeats": 16,
+  "evaluation_seed": 871331,
+  "successful": 2002,
+  "nearest": 1982,
+  "kept_nearest_open": 20,
+  "counts": {
+    "blue": 723,
+    "yellow": 636,
+    "purple": 643
+  },
+  "all_three_seen": 0
+}

@@ -1,0 +1,4 @@
+trajectories,unique_starts,action_chunks,clear,failed,successor_executions
+1024,1024,9499,1011,13,2022
+4096,4096,38102,4050,46,8100
+8192,8192,76192,8108,84,16216

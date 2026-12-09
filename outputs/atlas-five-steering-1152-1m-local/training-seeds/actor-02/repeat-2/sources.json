@@ -1,0 +1,61 @@
+{
+  "actor": 2,
+  "actor_sha256": "383af0b2611a89fe682861a50c8d031be4eafe307b0c3570a0412107695df8d1",
+  "successor_sha256": [
+    "a0b8a410de554950d34aa0f82f529819d5aa0b6e120c48497052e3032c548ae7",
+    "805d3d4a3be1e5b2091d89acfc2f6888856aa4d9ce3bd6e8629e22a9c514b0ce"
+  ],
+  "width": 1152,
+  "updates": 1000000,
+  "panels": {
+    "labeled": [
+      1024,
+      883101,
+      883201
+    ],
+    "extra": [
+      2048,
+      883102,
+      883202
+    ],
+    "curve": [
+      384,
+      883103,
+      883203
+    ],
+    "final": [
+      1024,
+      883104,
+      883204
+    ]
+  },
+  "chunk_size": 4,
+  "candidates": 4,
+  "steerer_seed": 931,
+  "classifier_seed": 932,
+  "checkpoints": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    400,
+    650
+  ],
+  "budgets": [
+    1024
+  ],
+  "repeat": 2,
+  "bank_hashes": {
+    "labeled": "e7398d111679ceaea62d34dba4f23bdfb13cc920799c160a5ce77440ac0062bd",
+    "extra": "0ae9a97e6c87f178620c4169f15a474bd60e5c180cb1e7dadb6ef9bcf9651b50",
+    "curve": "ce530d16c190369230e22c403d65250d5c16d4ec032b728808442ac20429162f",
+    "final": "6d52395926fbd09ea00631406a451bb84d8d35a3f171c13986ac33401c63c9cd"
+  },
+  "fair_curve_hash": "11bf620de1a9250ce4ccea581e6d964fe1d90d5a77e82f00aa520f7eb1ec3ca3"
+}

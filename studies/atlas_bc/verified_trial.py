@@ -195,7 +195,7 @@ def probe_losses(data, ids, model):
         loss = np.zeros(len(batch))
         for fraction in (0.15, 0.4, 0.65, 0.9):
             ix = data["ends"][batch] + (data["duration"][batch] * fraction).astype(int)
-            frames = ix[:, None] + np.arange(4)
+            frames = ix[:, None] + np.arange(model.chunk)
             valid = frames < data["ends"][batch + 1, None]
             act = data["actions"][np.minimum(frames, data["ends"][batch + 1, None] - 1)]
             with torch.no_grad(), torch.random.fork_rng():
@@ -204,12 +204,12 @@ def probe_losses(data, ids, model):
                 losses = []
                 for level in (1, 4, 7):
                     cond = model.encode(data["obs"][ix], data["episode_start"][batch])
-                    truth = torch.as_tensor(act.reshape(-1, 8))
-                    noise = torch.randn(1, 8).expand_as(truth)
+                    truth = torch.as_tensor(act.reshape(-1, model.dim))
+                    noise = torch.randn(1, model.dim).expand_as(truth)
                     step = torch.full((len(batch),), level)
                     noisy = model.signal[step, None] * truth + model.noise[step, None] * noise
                     pred = model.clean(cond, noisy, step)
-                    mask = torch.from_numpy(np.repeat(valid, 2, axis=1))
+                    mask = torch.from_numpy(np.repeat(valid, model.action_dim, axis=1))
                     losses.append((((pred - truth) ** 2 * mask).sum(1) / mask.sum(1)).numpy())
                 loss += np.mean(losses, axis=0) / 4
         result.extend(loss)

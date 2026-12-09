@@ -1,0 +1,14 @@
+{
+  "weights": "27202809588cd1bfcc83e7db4e621dc7834c73a558db5b13951dda05411e6018",
+  "sha256": "7ef3349329630655f84cb3e9d52ff296882640acc13140cc01abc382f1914752",
+  "starts": 131072,
+  "repeats": 1,
+  "noise_seed": 871333,
+  "transitions": 4683834,
+  "trials": 131072,
+  "left": 65269,
+  "right": 64356,
+  "failed": 1447,
+  "success": 0.9889602661132812,
+  "right_given_success": 0.49647830279652844
+}

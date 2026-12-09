@@ -146,9 +146,25 @@ def extract(policies=POLICIES, root=ROOT):
     return delivery, classifier, paired
 
 
-def plot(delivery, classifier, policies=POLICIES, root=ROOT):
+def plot(delivery, classifier, policies=POLICIES, root=ROOT, *, seed_count=1):
     fig, axes = plt.subplots(2, 5, figsize=(13.2, 6.4), sharex=True, sharey="row")
     fig.subplots_adjust(left=0.075, right=0.984, bottom=0.17, top=0.78, wspace=0.16, hspace=0.36)
+
+    def trace(ax, data, step, metric, color, linestyle="-"):
+        updates = [r[step] for r in data]
+        rates = np.array([r[metric] for r in data])
+        if seed_count > 1:
+            sd = np.array([r[f"{metric}_sd"] for r in data])
+            ax.fill_between(
+                updates,
+                np.maximum(0, rates - sd),
+                np.minimum(1, rates + sd),
+                color=color,
+                alpha=0.18,
+                linewidth=0,
+            )
+        ax.plot(updates, rates, color=color, ls=linestyle, marker="o", ms=3, lw=1.8)
+
     for i, (idx, title) in enumerate(policies.items()):
         a, b = axes[:, i]
         a.set_title(title, loc="left", weight="bold", fontsize=11, pad=8)
@@ -167,14 +183,7 @@ def plot(delivery, classifier, policies=POLICIES, root=ROOT):
                 and r["panel"] == "curve"
                 and r["method"] == name
             ]
-            a.plot(
-                [r["steerer_updates"] for r in data],
-                [r["delivery"] for r in data],
-                color=color,
-                marker="o",
-                ms=3,
-                lw=1.8,
-            )
+            trace(a, data, "steerer_updates", "delivery", color)
         for name, color, ls in (("own", OWN, "-"), ("balanced", BALANCED, "--")):
             data = [
                 r
@@ -184,15 +193,7 @@ def plot(delivery, classifier, policies=POLICIES, root=ROOT):
                 and r["split"] == "curve"
                 and r["panel"] == name
             ]
-            b.plot(
-                [r["updates"] for r in data],
-                [r["accuracy"] for r in data],
-                color=color,
-                ls=ls,
-                marker="o",
-                ms=3,
-                lw=1.8,
-            )
+            trace(b, data, "updates", "accuracy", color, ls)
         for ax in (a, b):
             ax.set_xscale("symlog", linthresh=1, base=2, linscale=0.5)
             ax.set_xticks([0, 4, 32, 128, 650], ["0", "4", "32", "128", "650"])
@@ -211,7 +212,9 @@ def plot(delivery, classifier, policies=POLICIES, root=ROOT):
     fig.text(
         0.075,
         0.885,
-        "Four action chunks at every replan   ·   1,024 labeled rollouts per policy   ·   384 held-out layouts",
+        f"Mean across {seed_count} training seeds   ·   Shading shows ±1 SD across fits   ·   384 shared held-out layouts"
+        if seed_count > 1
+        else "Four action chunks at every replan   ·   1,024 labeled rollouts per policy   ·   384 held-out layouts",
         fontsize=11,
     )
     keys = [
@@ -239,6 +242,8 @@ def plot(delivery, classifier, policies=POLICIES, root=ROOT):
         color="#49545a",
     )
     fig.savefig(root / "learning-curves.png", dpi=180)
+    if seed_count > 1:
+        fig.savefig(root / "learning-curves.pdf")
     plt.close(fig)
 
 

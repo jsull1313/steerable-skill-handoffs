@@ -1,0 +1,4 @@
+{
+  "updates": 10400,
+  "rule": "Highest equal-request delivery among the four longer runs on the original 1024 layouts; earliest update breaks a tie."
+}

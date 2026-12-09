@@ -17,6 +17,13 @@ SIZE = 460
 SCALE = SIZE / 2 - 12
 
 
+def disk_color(name, index):
+    if name in COLORS:
+        return COLORS[name]
+    rgb = colorsys.hsv_to_rgb((index * 0.618) % 1, 0.55, 0.83)
+    return "#" + "".join(f"{round(255 * v):02x}" for v in rgb)
+
+
 def render_cross(env):
     size = SIZE
     image = Image.new("RGB", (size, size), "#eceeea")
@@ -35,9 +42,7 @@ def render_cross(env):
     draw.polygon([xy(*p) for p in g.hub], fill="#a6d9b7", outline="#417958", width=2)
     for i, (task, name) in enumerate(env.task_box.items()):
         x, y = env.boxes[name]
-        color = COLORS.get(name) or tuple(
-            round(255 * v) for v in colorsys.hsv_to_rgb((i * 0.618) % 1, 0.55, 0.83)
-        )
+        color = disk_color(name, i)
         draw.ellipse(bounds(x, y, g.radius), fill=color, outline=ink, width=1)
         fontsize = min(16, int(2 * g.radius * scale / (len(task) + 0.5)))
         if task != "A" and fontsize >= 7:

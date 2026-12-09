@@ -1,0 +1,16 @@
+actor,policy,first,second,delta_pp,ci95_lo_pp,ci95_hi_pp
+1,Fair expert,direct,native,41.9921875,40.771484375,43.212890625
+1,Fair expert,assisted,native,41.650390625,40.380859375,42.87109375
+1,Fair expert,assisted,direct,-0.341796875,-1.3671875,0.68359375
+2,90% right,direct,native,12.79296875,11.23046875,14.404296875
+2,90% right,assisted,native,13.330078125,11.71875,14.94140625
+2,90% right,assisted,direct,0.537109375,-0.634765625,1.66015625
+17,99% right,direct,native,0.732421875,0.0,1.513671875
+17,99% right,assisted,native,0.439453125,-0.341796875,1.26953125
+17,99% right,assisted,direct,-0.29296875,-0.927734375,0.341796875
+3,90% B-compatible,direct,native,11.865234375,10.3515625,13.330078125
+3,90% B-compatible,assisted,native,10.9375,9.47265625,12.353515625
+3,90% B-compatible,assisted,direct,-0.927734375,-2.001953125,0.09765625
+4,B specialist,direct,native,-0.5859375,-1.220703125,0.048828125
+4,B specialist,assisted,native,-0.830078125,-1.46484375,-0.1953125
+4,B specialist,assisted,direct,-0.244140625,-0.68359375,0.1953125

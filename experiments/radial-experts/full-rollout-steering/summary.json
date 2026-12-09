@@ -1,0 +1,48 @@
+{
+  "actor_sha256": "3c14061b94f32bac4fcf4cc0930ab1a24f076f1bca7d35915c35def5d5fef594",
+  "actor_updates": 480000,
+  "critic_sha256": "b6f96de7b0fe8bed1734e5628364515d1fc6eaef25f1a065fd610d4f94aaafd3",
+  "train_starts": 4096,
+  "train_chunks": 29521,
+  "train_clears": 4087,
+  "train_deliveries": [
+    2726,
+    2806,
+    2642
+  ],
+  "train_seed": 391200,
+  "test_seed": 391300,
+  "test_starts": 1024,
+  "disks": [
+    "blue",
+    "yellow",
+    "purple"
+  ],
+  "runs": {
+    "1": {
+      "deliveries": [
+        666,
+        684,
+        636
+      ],
+      "rate": 0.646484375,
+      "clearance": 0.9954427083333334,
+      "draws": 7.253580729166667
+    },
+    "4": {
+      "deliveries": [
+        1006,
+        999,
+        999
+      ],
+      "rate": 0.9778645833333334,
+      "clearance": 0.9931640625,
+      "draws": 29.190104166666668
+    }
+  },
+  "gain": 0.3313802083333333,
+  "paired_layout_interval": [
+    0.31510416666666663,
+    0.34765625
+  ]
+}

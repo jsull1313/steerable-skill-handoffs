@@ -1,0 +1,67 @@
+{
+  "directory": "/oscar/scratch/jsulli41/plunger-bc/radial-balanced-100-20261208-UNLKNQ",
+  "train_array": 10323029,
+  "report_job": 10323030,
+  "tasks": [
+    {
+      "index": 0,
+      "expert": "uniform",
+      "method": "global"
+    },
+    {
+      "index": 1,
+      "expert": "uniform",
+      "method": "local"
+    },
+    {
+      "index": 2,
+      "expert": "uniform",
+      "method": "donor-diverse"
+    },
+    {
+      "index": 3,
+      "expert": "nearest",
+      "method": "global"
+    },
+    {
+      "index": 4,
+      "expert": "nearest",
+      "method": "local"
+    },
+    {
+      "index": 5,
+      "expert": "nearest",
+      "method": "donor-diverse"
+    },
+    {
+      "index": 6,
+      "expert": "keep-nearest-open",
+      "method": "global"
+    },
+    {
+      "index": 7,
+      "expert": "keep-nearest-open",
+      "method": "local"
+    },
+    {
+      "index": 8,
+      "expert": "keep-nearest-open",
+      "method": "donor-diverse"
+    }
+  ],
+  "checkpoints": [
+    120000,
+    240000,
+    360000,
+    480000,
+    600000
+  ],
+  "partition": "batch",
+  "cpu_per_fit": 1,
+  "memory_per_fit": "4G",
+  "time_limit_per_fit": "08:00:00",
+  "bank_manifest_sha256": "bbe8d8b138c58c501bbf3e84d18a1ee9cd23906420553ec16d1a98d945da80fd",
+  "job_script_sha256": "dbd9472916fae517d17ccbd86b25dfc54e330e4591dbbc27acb635124b2afd98",
+  "initial_state": "pending (priority)",
+  "report_dependency": "afterok:10323029"
+}

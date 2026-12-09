@@ -34,6 +34,7 @@ class DiffusionPolicy(nn.Module):
         denoise=8,
         hidden=128,
         reverse_std=0.08,
+        action_dim=2,
     ):
         super().__init__()
         for name, value in dict(
@@ -43,6 +44,7 @@ class DiffusionPolicy(nn.Module):
             chunk=chunk,
             denoise=denoise,
             hidden=hidden,
+            action_dim=action_dim,
         ).items():
             if not isinstance(value, int) or value <= 0:
                 raise ValueError(f"{name} must be a positive integer")
@@ -58,11 +60,14 @@ class DiffusionPolicy(nn.Module):
             hidden=hidden,
             reverse_std=float(reverse_std),
         )
+        if action_dim != 2:
+            self.cfg["action_dim"] = action_dim
+        self.action_dim = action_dim
         if condition:
             raise ValueError("This benchmark uses a side-masked policy")
         self.condition = False
         self.obs_dim, self.start_dim, self.n_codes = obs_dim, start_dim, n_codes
-        self.chunk, self.denoise, self.dim = chunk, denoise, 2 * chunk
+        self.chunk, self.denoise, self.dim = chunk, denoise, action_dim * chunk
         self.encoded_dim = obs_dim + start_dim + n_codes
         self.head = nn.Sequential(
             nn.Linear(self.encoded_dim + self.dim + 2, hidden),
@@ -116,7 +121,7 @@ class DiffusionPolicy(nn.Module):
 
     def denoising_loss(self, encoded, actions, mask):
         if actions.shape != mask.shape or actions.shape != (len(encoded), self.dim):
-            raise ValueError("Actions and masks must have shape [batch,2*chunk]")
+            raise ValueError("Actions and masks must have shape [batch,action_dim*chunk]")
         if torch.any(mask.sum(-1) <= 0):
             raise ValueError("Each training chunk needs a valid action")
         step = torch.randint(self.denoise, (len(encoded),), device=encoded.device)
@@ -133,7 +138,7 @@ class DiffusionPolicy(nn.Module):
         )
 
     def sample(self, encoded, deterministic=False, generator=None):
-        """Return [batch,chunk,2], using one generator or one per batch row.
+        """Return [batch,chunk,action_dim], using one generator or one per batch row.
 
         Per-row generators make episode draws invariant to vector-batch
         regrouping. A deterministic call consumes no random numbers.
@@ -173,7 +178,7 @@ class DiffusionPolicy(nn.Module):
             noisy = self.reverse_mean(encoded, noisy, step)
             if not deterministic:
                 noisy = noisy + self.std[k] * noise()
-        return noisy.clamp(-1, 1).reshape(batch, self.chunk, 2)
+        return noisy.clamp(-1, 1).reshape(batch, self.chunk, self.action_dim)
 
 
 def make_policy(*, architecture="mlp", **config):

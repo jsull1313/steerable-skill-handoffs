@@ -1,0 +1,56 @@
+{
+  "actor": 17,
+  "actor_sha256": "1d1d2406d2e37854f585cfc1fa3ec824e5266741c7663eb1368c8dba604f70af",
+  "successor_sha256": [
+    "a0b8a410de554950d34aa0f82f529819d5aa0b6e120c48497052e3032c548ae7",
+    "805d3d4a3be1e5b2091d89acfc2f6888856aa4d9ce3bd6e8629e22a9c514b0ce"
+  ],
+  "width": 1152,
+  "updates": 1000000,
+  "panels": {
+    "labeled": [
+      1024,
+      883101,
+      883201
+    ],
+    "extra": [
+      2048,
+      883102,
+      883202
+    ],
+    "curve": [
+      384,
+      883103,
+      883203
+    ],
+    "final": [
+      1024,
+      883104,
+      883204
+    ]
+  },
+  "chunk_size": 4,
+  "candidates": 4,
+  "steerer_seed": 731,
+  "classifier_seed": 732,
+  "checkpoints": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    400,
+    650
+  ],
+  "budgets": [
+    16,
+    64,
+    256,
+    1024
+  ]
+}

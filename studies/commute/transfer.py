@@ -1,16 +1,10 @@
 """Transfer check for adaptive sampling with deployment anchors and categorical labels."""
 
-import sys
-
 import numpy as np
 import torch
 from scipy.spatial import cKDTree
 
-from plunger_bc.batched import MirroredBatch
-from plunger_bc.policy import DiffusionPolicy
-from studies.atlas_bc.fair_training import fit_weighted_bank, learned_sampler
-from studies.atlas_bc.study import uniform
-from studies.commute.base import ROOT, digest, paths, read, record, score, trial
+from studies.atlas_bc.verified_trial import mixture
 
 
 def weights(starts, labels, groups, probe, anchors):
@@ -39,20 +33,25 @@ def weights(starts, labels, groups, probe, anchors):
             cand = train[nn]
             radius = np.median(dist[:, -1])
             for i, mult in enumerate(ratios):
-                w = trial.mixture(dist, groups[cand], mult * radius)
+                w = mixture(dist, groups[cand], mult * radius)
                 loss[i] += np.square((w * probe[cand]).sum(1) - probe[cal[held]]).sum()
         tree = cKDTree(x[ii])
         mult = ratios[loss.argmin()]
         for lo in range(0, len(anchors), 1024):
             dist, nn = tree.query(anchors[lo : lo + 1024], k=list(range(1, min(12, len(ii)) + 1)))
             cand = ii[nn]
-            w = trial.mixture(dist, groups[cand], mult * np.median(dist[:, -1]))
+            w = mixture(dist, groups[cand], mult * np.median(dist[:, -1]))
             np.add.at(weights, cand.ravel(), w.ravel() / (len(anchors) * len(classes)))
         detail.append(dict(label=int(c), ratio=float(mult), n=len(ii)))
     return weights, detail
 
 
 def prepare():
+    from plunger_bc.batched import MirroredBatch
+    from plunger_bc.policy import DiffusionPolicy
+    from studies.atlas_bc.study import uniform
+    from studies.commute.base import ROOT, digest, paths, read, record, trial
+
     rng = np.random.default_rng(95305)
     features = rng.uniform(size=(900, 6))
     labels = np.tile([1, 3, 7], 300)
@@ -87,6 +86,9 @@ def prepare():
 
 
 def fit(seed):
+    from studies.atlas_bc.fair_training import fit_weighted_bank, learned_sampler
+    from studies.commute.base import ROOT, paths, score
+
     _, cache, name = paths("10k", seed)
     folder = ROOT / "transfer"
     fits = fit_weighted_bank(folder, cache, name, seed, 200000, learned_sampler)
@@ -94,6 +96,8 @@ def fit(seed):
 
 
 if __name__ == "__main__":
+    import sys
+
     torch.set_num_threads(1)
     if sys.argv[1] == "prepare":
         prepare()

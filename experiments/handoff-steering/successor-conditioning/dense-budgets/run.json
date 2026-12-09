@@ -1,0 +1,223 @@
+{
+  "directory": "/oscar/scratch/jsulli41/plunger-bc/dense-requests-20261208-SK5OTj",
+  "source_run": "/oscar/scratch/jsulli41/plunger-bc/successor-conditioning-20261208-Y52TWq",
+  "array_job": "10310338",
+  "cells": 2560,
+  "evaluation_requests": 5242880,
+  "training_seed": 731,
+  "layout_seed": 892641,
+  "noise_seed": 892642,
+  "source_manifest": "62c1999a901f35e28af57267ebfc405c5cfd0ca2e38b8dd1672e6b7649620219",
+  "overlap_with_original_fits": [
+    {
+      "actor": 1,
+      "n": 16,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 1,
+      "n": 16,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 1,
+      "n": 64,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 1,
+      "n": 64,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 1,
+      "n": 256,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 1,
+      "n": 256,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 2,
+      "n": 16,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 2,
+      "n": 16,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 2,
+      "n": 64,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 2,
+      "n": 64,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 2,
+      "n": 256,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 2,
+      "n": 256,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 17,
+      "n": 16,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 17,
+      "n": 16,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 17,
+      "n": 64,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 17,
+      "n": 64,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 17,
+      "n": 256,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 17,
+      "n": 256,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 3,
+      "n": 16,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 3,
+      "n": 16,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 3,
+      "n": 64,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 3,
+      "n": 64,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 3,
+      "n": 256,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 3,
+      "n": 256,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 4,
+      "n": 16,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 4,
+      "n": 16,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 4,
+      "n": 64,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 4,
+      "n": 64,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 4,
+      "n": 256,
+      "method": "direct",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    },
+    {
+      "actor": 4,
+      "n": 256,
+      "method": "conditional",
+      "changed_requests": 0,
+      "delta_pp": 0.0
+    }
+  ]
+}

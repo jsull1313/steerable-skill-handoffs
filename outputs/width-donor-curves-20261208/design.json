@@ -1,0 +1,383 @@
+{
+  "remote": "/oscar/scratch/jsulli41/plunger-bc/width-donor-curves-20261208-w2wgrc",
+  "families": [
+    "constant-99",
+    "left-pocket",
+    "diagonal-gradient",
+    "wavy-boundary",
+    "same-side-quadrants",
+    "broad-checkerboard",
+    "alternating-columns",
+    "balanced-shuffle"
+  ],
+  "widths": [
+    32,
+    128,
+    384,
+    1152,
+    3456
+  ],
+  "sources": [
+    {
+      "name": "constant-99-w32",
+      "family": "constant-99",
+      "width": 32,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/constant-99-w32/u1000000.pt",
+      "sha256": "dbc0dd8e1cef7a41d36c08b07559fa87be2632abc1037bf9eb18381f459a8077"
+    },
+    {
+      "name": "constant-99-w128",
+      "family": "constant-99",
+      "width": 128,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/constant-99-w128/u1000000.pt",
+      "sha256": "ef65cd5cc68e95646310d8dbce080960fd931da8a8d558a1ee44f262aca2e54f"
+    },
+    {
+      "name": "constant-99-w384",
+      "family": "constant-99",
+      "width": 384,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/constant-99-w384/u1000000.pt",
+      "sha256": "889ff7f6ac9adcaeb91e2e0cc48002deaf09acd0455595409e5bff789b5cf594"
+    },
+    {
+      "name": "constant-99-w1152",
+      "family": "constant-99",
+      "width": 1152,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/constant-99-w1152/u1000000.pt",
+      "sha256": "72442fc9510499155bf197f0cf886f20a718b94a5a5e2314b6e33f5c445d16c7"
+    },
+    {
+      "name": "constant-99-w3456",
+      "family": "constant-99",
+      "width": 3456,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/constant-99-w3456/u1000000.pt",
+      "sha256": "8de6f4b0190484258058725bd3443ae2c9ba1d3606f5f917a49267a7ef5b167d"
+    },
+    {
+      "name": "left-pocket-w32",
+      "family": "left-pocket",
+      "width": 32,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/left-pocket-w32/u1000000.pt",
+      "sha256": "ada5e6b24bc2bb1462cce1c42d9bc3468b454eebb3dcd7815556be56a4dbacb5"
+    },
+    {
+      "name": "left-pocket-w128",
+      "family": "left-pocket",
+      "width": 128,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/left-pocket-w128/u1000000.pt",
+      "sha256": "f9e1c5c2fb65980c5e89e71920fae3a23d0cacb060af5d2babde5f25556078f6"
+    },
+    {
+      "name": "left-pocket-w384",
+      "family": "left-pocket",
+      "width": 384,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/left-pocket-w384/u1000000.pt",
+      "sha256": "90eba3b2b565b4120d149e995e10032f15ca1038a24d4ee974180c09e54032c7"
+    },
+    {
+      "name": "left-pocket-w1152",
+      "family": "left-pocket",
+      "width": 1152,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/left-pocket-w1152/u1000000.pt",
+      "sha256": "eb02c1d33edec2844057da38c1683fd4c1397922e01c09d700168782dfc6d8bf"
+    },
+    {
+      "name": "left-pocket-w3456",
+      "family": "left-pocket",
+      "width": 3456,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/left-pocket-w3456/u1000000.pt",
+      "sha256": "13a7b1a925bb07dc59634889cd6121012f19a9dfb354af634c2895b737a31b8d"
+    },
+    {
+      "name": "diagonal-gradient-w32",
+      "family": "diagonal-gradient",
+      "width": 32,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/diagonal-gradient-w32/u1000000.pt",
+      "sha256": "86d454d58282e2098b6729e5b7108d914d000c63bded0f4233dd355220b6b967"
+    },
+    {
+      "name": "diagonal-gradient-w128",
+      "family": "diagonal-gradient",
+      "width": 128,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/diagonal-gradient-w128/u1000000.pt",
+      "sha256": "ff2ac817da55f6bf2d6ee013820b89384116ac22cbf77d55fe2eb57dd6d5387f"
+    },
+    {
+      "name": "diagonal-gradient-w384",
+      "family": "diagonal-gradient",
+      "width": 384,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/diagonal-gradient-w384/u1000000.pt",
+      "sha256": "d40c62194e229a673ff2cfac3e44079deabaeee3b3aed75d3351464913c18846"
+    },
+    {
+      "name": "diagonal-gradient-w1152",
+      "family": "diagonal-gradient",
+      "width": 1152,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/diagonal-gradient-w1152/u1000000.pt",
+      "sha256": "ec874172692a0db3083cbdf28e4df4481199ccdfc82e6f1c97d50f7143e61502"
+    },
+    {
+      "name": "diagonal-gradient-w3456",
+      "family": "diagonal-gradient",
+      "width": 3456,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/diagonal-gradient-w3456/u1000000.pt",
+      "sha256": "da9928f713663918e67968713b1dff9f06bf052dcc1d555046e319473e1595aa"
+    },
+    {
+      "name": "wavy-boundary-w32",
+      "family": "wavy-boundary",
+      "width": 32,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/wavy-boundary-w32/u1000000.pt",
+      "sha256": "544595fa9257873ba82099686f7d7a711105901f38689a87d758b38c7d5335a1"
+    },
+    {
+      "name": "wavy-boundary-w128",
+      "family": "wavy-boundary",
+      "width": 128,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/wavy-boundary-w128/u1000000.pt",
+      "sha256": "2fc62f353180ff7754d0cc90d781cd674ea26b77c68e75d2d2dbdacb12fdeb67"
+    },
+    {
+      "name": "wavy-boundary-w384",
+      "family": "wavy-boundary",
+      "width": 384,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/wavy-boundary-w384/u1000000.pt",
+      "sha256": "2893bcf0ac8327f73f4e252418af8fbcc6f407f0fd722f0fa5c7f5b2d0375cf8"
+    },
+    {
+      "name": "wavy-boundary-w1152",
+      "family": "wavy-boundary",
+      "width": 1152,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/wavy-boundary-w1152/u1000000.pt",
+      "sha256": "24a354bb89003e42fd824da877051729e27f97e34191895b6f9b12877988f292"
+    },
+    {
+      "name": "wavy-boundary-w3456",
+      "family": "wavy-boundary",
+      "width": 3456,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/wavy-boundary-w3456/u1000000.pt",
+      "sha256": "4d260e04383a5f0e6493f13b9a1643389efd688019b61ef11439805980ee6718"
+    },
+    {
+      "name": "same-side-quadrants-w32",
+      "family": "same-side-quadrants",
+      "width": 32,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/same-side-quadrants-w32/u1000000.pt",
+      "sha256": "dca013662b59fbe61aa2f13f3cb271b6642d7b3cf676b7b3c6394cce81ba6b92"
+    },
+    {
+      "name": "same-side-quadrants-w128",
+      "family": "same-side-quadrants",
+      "width": 128,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/same-side-quadrants-w128/u1000000.pt",
+      "sha256": "0e0f175dab0ae2002d8caca349cc73c8cb58db6edc37812d23e7035a8e52285e"
+    },
+    {
+      "name": "same-side-quadrants-w384",
+      "family": "same-side-quadrants",
+      "width": 384,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/same-side-quadrants-w384/u1000000.pt",
+      "sha256": "fee1ec027f12cfcc0929060e07978668ce3001c7daee50ec6c2d8726bd857053"
+    },
+    {
+      "name": "same-side-quadrants-w1152",
+      "family": "same-side-quadrants",
+      "width": 1152,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/same-side-quadrants-w1152/u1000000.pt",
+      "sha256": "39be06a6fd8f36e29e051b78fead673c67681e9bade05ac1133d01725b454087"
+    },
+    {
+      "name": "same-side-quadrants-w3456",
+      "family": "same-side-quadrants",
+      "width": 3456,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/same-side-quadrants-w3456/u1000000.pt",
+      "sha256": "e134b569480e467104056c29d76065a64ebb20e003435d8446c836430a30aa9a"
+    },
+    {
+      "name": "broad-checkerboard-w32",
+      "family": "broad-checkerboard",
+      "width": 32,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/broad-checkerboard-w32/u1000000.pt",
+      "sha256": "382ac592bbe95afb3a44300d83efb8b2dbbb2b906f94c68fc5882e34f9ee7148"
+    },
+    {
+      "name": "broad-checkerboard-w128",
+      "family": "broad-checkerboard",
+      "width": 128,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/broad-checkerboard-w128/u1000000.pt",
+      "sha256": "85092c14a1917584969e0134031dfb2b15225c935a59bc64c27af19b4c5637d9"
+    },
+    {
+      "name": "broad-checkerboard-w384",
+      "family": "broad-checkerboard",
+      "width": 384,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/broad-checkerboard-w384/u1000000.pt",
+      "sha256": "300f3484d4266d44fb8911498c0df98a332ead68c319c1fe49685befb121998e"
+    },
+    {
+      "name": "broad-checkerboard-w1152",
+      "family": "broad-checkerboard",
+      "width": 1152,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/broad-checkerboard-w1152/u1000000.pt",
+      "sha256": "f7d915d85c19b6026c26b1980493dd54cb9be5bed2504734d41abf8cff9ef1db"
+    },
+    {
+      "name": "broad-checkerboard-w3456",
+      "family": "broad-checkerboard",
+      "width": 3456,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/broad-checkerboard-w3456/u1000000.pt",
+      "sha256": "3a83ebc279712c42121510f84fdc290ba2fea7d01294244bb24c4deb3dc05d7e"
+    },
+    {
+      "name": "alternating-columns-w32",
+      "family": "alternating-columns",
+      "width": 32,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/alternating-columns-w32/u1000000.pt",
+      "sha256": "f252e4410e302e80858fd6950fc0d15cdf7c4fffa7cf6aea989ec91db30c9bc6"
+    },
+    {
+      "name": "alternating-columns-w128",
+      "family": "alternating-columns",
+      "width": 128,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/alternating-columns-w128/u1000000.pt",
+      "sha256": "497552fe590a5697b9bc15c856988d241e7175a4ea17412fea726a0c00d5c239"
+    },
+    {
+      "name": "alternating-columns-w384",
+      "family": "alternating-columns",
+      "width": 384,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/alternating-columns-w384/u1000000.pt",
+      "sha256": "c964740108cdf00ed61f1090ac372507a262af01fd620ff05002dc172d1637cb"
+    },
+    {
+      "name": "alternating-columns-w1152",
+      "family": "alternating-columns",
+      "width": 1152,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/alternating-columns-w1152/u1000000.pt",
+      "sha256": "3120163de7d3e4646e7cf5fd49df00badb376990f9bc525d6878536d97043a8c"
+    },
+    {
+      "name": "alternating-columns-w3456",
+      "family": "alternating-columns",
+      "width": 3456,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/alternating-columns-w3456/u1000000.pt",
+      "sha256": "2bd4d19890bd2c20cf33ed4b356c5e5b0c8a9fe770bfd733692d6ee8e579ef68"
+    },
+    {
+      "name": "balanced-shuffle-w32",
+      "family": "balanced-shuffle",
+      "width": 32,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/balanced-shuffle-w32/u1000000.pt",
+      "sha256": "bb11854687efc31f9029c6653f86dd9c15c769a9c7d3707a7955fc899b54f1d0"
+    },
+    {
+      "name": "balanced-shuffle-w128",
+      "family": "balanced-shuffle",
+      "width": 128,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/balanced-shuffle-w128/u1000000.pt",
+      "sha256": "485d4b09564c5da9b51be7e01e72fd8f52651508002f0d7db65014925a07aa87"
+    },
+    {
+      "name": "balanced-shuffle-w384",
+      "family": "balanced-shuffle",
+      "width": 384,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/balanced-shuffle-w384/u1000000.pt",
+      "sha256": "a9f8a4247431162db4604d6f33ce7f9bf0845045b418ddbcd7dbdbf3a9150fbb"
+    },
+    {
+      "name": "balanced-shuffle-w1152",
+      "family": "balanced-shuffle",
+      "width": 1152,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/balanced-shuffle-w1152/u1000000.pt",
+      "sha256": "8dc4830a0b48a6cf2d73457eed6e34d3833cd6bf655de63d1bd85724f2dcaad5"
+    },
+    {
+      "name": "balanced-shuffle-w3456",
+      "family": "balanced-shuffle",
+      "width": 3456,
+      "base_updates": 1000000,
+      "path": "/oscar/scratch/jsulli41/plunger-bc/dense-20261206a/fits/balanced-shuffle-w3456/u1000000.pt",
+      "sha256": "f54c9f5b0ca666f236bacb680b847e72012b5865214d56c3a1f8ed3b3bf67df2"
+    }
+  ],
+  "evaluation_updates": [
+    0,
+    500,
+    2500,
+    5000,
+    10000,
+    20000,
+    30000
+  ],
+  "source_selection": "One-million-update source for every family and width.",
+  "training": {
+    "source_attempts": 4096,
+    "recipient_budget": 2048,
+    "decision_holdout_blocks": 4,
+    "weight_anchors": 65536,
+    "updates": 30000,
+    "primary_checkpoint": 30000,
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "batch": 256,
+    "ema_half_life": 1000,
+    "source_and_student_same_width": true,
+    "progress_checkpoints": [
+      500,
+      2500,
+      5000,
+      10000,
+      20000
+    ]
+  },
+  "evaluation": {
+    "heatmap_starts": 24576,
+    "score_starts": 256,
+    "repeats": 128,
+    "paired": true,
+    "heatmap_estimator": "Gaussian kernel bandwidth or constant chosen by held-out Brier loss within each feasible band.",
+    "direction": "right among successful clearances",
+    "clearance": "successful clearances among all attempts",
+    "primary": "noise-corrected per-start right-share RMS relative to 0.5"
+  },
+  "seed_replicates": 1
+}

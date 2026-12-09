@@ -53,13 +53,13 @@ def features(starts, obs, chunks):
 
 
 class ChunkScorer(nn.Module):
-    """Two outputs estimate blue and yellow delivery from the same candidate."""
+    """One output per requested delivery policy for the same candidate."""
 
-    def __init__(self, x):
+    def __init__(self, x, tasks=2):
         super().__init__()
         self.register_buffer("center", x.mean(0))
         self.register_buffer("scale", x.std(0, unbiased=False).clamp_min(0.05))
-        self.net = nn.Sequential(nn.Linear(x.shape[1], 64), nn.SiLU(), nn.Linear(64, 2))
+        self.net = nn.Sequential(nn.Linear(x.shape[1], 64), nn.SiLU(), nn.Linear(64, tasks))
 
     def forward(self, x):
         return self.net((x - self.center) / self.scale)

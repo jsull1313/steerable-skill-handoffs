@@ -26,10 +26,9 @@ class FourWayScene:
     @classmethod
     def sample_uniform(cls, rng, geometry=None):
         geometry = geometry or RadialGeometry(4)
-        axis = geometry.axes[rng.integers(geometry.n)]
         return cls(
             float(rng.uniform(0.42, 0.90)),
-            tuple(axis * rng.uniform(0, 0.93)),
+            tuple(rng.uniform(-1, 1, size=2)),
             int(rng.integers(geometry.n)),
         )
 
@@ -69,8 +68,8 @@ class FourWayPlungerEnv(gym.Env):
         if not isinstance(scene, FourWayScene):
             raise TypeError("Expected a FourWayScene")
         claw = np.asarray(scene.claw, dtype=float)
-        if claw.shape != (2,) or not np.isfinite(claw).all() or not g.fits(claw, g.cup):
-            raise ValueError("Claw must fit inside the hallways")
+        if claw.shape != (2,) or not np.isfinite(claw).all() or np.any(abs(claw) > 1):
+            raise ValueError("Cursor coordinates must be in [-1, 1]")
         if (
             not 0.42 <= scene.radius <= 0.90
             or not isinstance(scene.quarter_turns, (int, np.integer))
@@ -165,7 +164,11 @@ class FourWayPlungerEnv(gym.Env):
             return "idle"
         delta = velocity * (self.step_size / max(1, speed))
         g = self.geometry
-        fraction = g.wall_hit(self.claw, delta, g.cup)
+        # Only the outer board limits the cursor. Keep the displacement straight
+        # and apply the same fraction to an attached disk.
+        moving = delta != 0
+        limits = (np.sign(delta[moving]) - self.claw[moving]) / delta[moving]
+        fraction = float(np.clip(limits.min(), 0, 1))
         obstruction = "wall_blocked"
         if self.holding is not None:
             center = self.boxes[self.holding]
@@ -175,7 +178,7 @@ class FourWayPlungerEnv(gym.Env):
             if hit < fraction:
                 fraction, obstruction = hit, "transport_blocked"
             self.boxes[self.holding] = center + fraction * delta
-        self.claw = self.claw + fraction * delta
+        self.claw = np.clip(self.claw + fraction * delta, -1, 1)
         return obstruction if fraction < 1 - 1e-9 else "moved"
 
     def step(self, action):

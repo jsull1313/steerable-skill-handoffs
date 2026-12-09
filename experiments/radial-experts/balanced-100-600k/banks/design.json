@@ -1,0 +1,166 @@
+{
+  "original_bank_sha256": "e43e573e400793322c0274704fa9f6827a3fded961d9b4e8c8d20eb6fd7bf24b",
+  "hallways": [
+    "blue",
+    "yellow",
+    "purple"
+  ],
+  "experts": {
+    "uniform": {
+      "originals": 100,
+      "original_counts": [
+        34,
+        38,
+        28
+      ],
+      "local_rms": [
+        0.20109014677468975,
+        0.1943256313605947,
+        0.27251154484175594
+      ],
+      "verified": 94,
+      "distinct_donors": 47,
+      "verified_counts": [
+        29,
+        34,
+        31
+      ],
+      "proposals": 140,
+      "replay_steps": 3734,
+      "focused_episodes": 194,
+      "adaptive_tuning": [
+        {
+          "label": 0,
+          "ratio": 1.0,
+          "n": 63
+        },
+        {
+          "label": 1,
+          "ratio": 1.0,
+          "n": 72
+        },
+        {
+          "label": 2,
+          "ratio": 0.25,
+          "n": 59
+        }
+      ],
+      "global": {
+        "sha256": "781238e6e4b63100332416231fefa7d8bcd4facb202de4f59ef348afd73669b2",
+        "effective_episodes": 98.42321644498188
+      },
+      "local": {
+        "sha256": "f14e0e2930c75b645fd0d6fece53ebea5d0875bd7c0c0e58f7b62496e6908987",
+        "effective_episodes": 72.9081025994975
+      },
+      "donor-diverse": {
+        "sha256": "18862df6063d80acc7cf32f1286fc1f89443203f6e41896e4e7c65d322a39084",
+        "effective_episodes": 163.6601976096101
+      }
+    },
+    "nearest": {
+      "originals": 100,
+      "original_counts": [
+        41,
+        35,
+        24
+      ],
+      "local_rms": [
+        0.6045852816510584,
+        0.6678812990840889,
+        0.58882333493901
+      ],
+      "verified": 99,
+      "distinct_donors": 48,
+      "verified_counts": [
+        29,
+        39,
+        31
+      ],
+      "proposals": 129,
+      "replay_steps": 3300,
+      "focused_episodes": 199,
+      "adaptive_tuning": [
+        {
+          "label": 1,
+          "ratio": 0.25,
+          "n": 74
+        },
+        {
+          "label": 2,
+          "ratio": 0.25,
+          "n": 55
+        },
+        {
+          "label": 0,
+          "ratio": 1.0,
+          "n": 70
+        }
+      ],
+      "global": {
+        "sha256": "4f4b55c67af5f6c3c7b83e7c40fa274df822d8e4355f25fa8304d7b9e3f065c0",
+        "effective_episodes": 95.10892911936173
+      },
+      "local": {
+        "sha256": "324cc931626c520f1719b7745c2121b06bb6191f51ae5ae8dcec8504ff3ab104",
+        "effective_episodes": 19.844523133797384
+      },
+      "donor-diverse": {
+        "sha256": "122dd7f693b230cd02cde55183a20f23d9f8af78d31bf32fcf0ca1174bb111d8",
+        "effective_episodes": 151.400566073245
+      }
+    },
+    "keep-nearest-open": {
+      "originals": 100,
+      "original_counts": [
+        24,
+        31,
+        45
+      ],
+      "local_rms": [
+        0.37744636385957747,
+        0.33660211261753703,
+        0.32252479860929295
+      ],
+      "verified": 100,
+      "distinct_donors": 46,
+      "verified_counts": [
+        50,
+        30,
+        20
+      ],
+      "proposals": 114,
+      "replay_steps": 2933,
+      "focused_episodes": 200,
+      "adaptive_tuning": [
+        {
+          "label": 0,
+          "ratio": 0.25,
+          "n": 74
+        },
+        {
+          "label": 2,
+          "ratio": 0.25,
+          "n": 65
+        },
+        {
+          "label": 1,
+          "ratio": 1.0,
+          "n": 61
+        }
+      ],
+      "global": {
+        "sha256": "5efd1fb845a62311dfb399ad5e680f44244fe099c85f6a050f4fbe1c1aad2c6b",
+        "effective_episodes": 93.6067101584343
+      },
+      "local": {
+        "sha256": "37253d6491775a2a71ae5c5fa7531d41d4dd986b9ea7257cc1b5c2a6c161060a",
+        "effective_episodes": 51.84006227013055
+      },
+      "donor-diverse": {
+        "sha256": "727ce0fa1e77413e88904ed82cd9930d247f374ea547c4e56ab21828ca16af4c",
+        "effective_episodes": 163.09474270611787
+      }
+    }
+  }
+}

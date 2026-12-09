@@ -194,7 +194,7 @@ def run_panel(actor, successors, starts, seed, **kwargs):
 def fit(x, y, seed, weights=None, *, checkpoints=(), on_checkpoint=None, updates=650):
     torch.manual_seed(seed)
     x, y = torch.as_tensor(x), torch.as_tensor(y, dtype=torch.float32)
-    model = ChunkScorer(x)
+    model = ChunkScorer(x, tasks=y.shape[1])
     opt = torch.optim.AdamW(model.parameters(), lr=0.003)
     gen = torch.Generator().manual_seed(seed + 1)
     if on_checkpoint is not None and 0 in checkpoints:

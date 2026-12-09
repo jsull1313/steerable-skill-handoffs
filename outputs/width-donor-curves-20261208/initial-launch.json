@@ -1,0 +1,8 @@
+{
+  "remote": "/oscar/scratch/jsulli41/plunger-bc/width-donor-curves-20261208-Pd05rT",
+  "jobs": {
+    "cpu": "10326270",
+    "cuda": "10326271"
+  },
+  "reason": "Superseded: historic archive contained top-level design.json and job.sh. Cancelled and restaged in clean directory before evaluations."
+}

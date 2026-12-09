@@ -79,11 +79,12 @@ def test_cross_walls_and_end_cubes_block_the_whole_footprint():
         )
 
         env.reset(options={"scene": FourWayScene(0.9, (0.95, 0.0))})
+        env.step((1, 0, 0))
         *_, info = env.step((1, 0, 0))
         assert info["movement_event"] == "wall_blocked"
-        env.step((0, 1, 0))
-        *_, info = env.step((0, 1, 0))
-        assert info["movement_event"] == "wall_blocked"
+        for _ in range(10):
+            env.step((0, 1, 0))
+        np.testing.assert_allclose(env.claw, [1, 0.5])
 
 
 @pytest.mark.parametrize("direction", ["up", "right", "down", "left"])
@@ -154,9 +155,8 @@ def test_continuous_speed_and_no_diagonal_corner_cutting():
         env.reset(options={"scene": FourWayScene(0.8, (0.35, 0.0))})
         env.step_size = 1
         _, _, _, _, info = env.step((-0.35, 0.35, 0))
-        assert info["movement_event"] == "wall_blocked"
-        assert env.geometry.fits(env.claw, env.geometry.cup)
-        assert env.claw[1] == pytest.approx(env.geometry.half_width - env.geometry.cup)
+        assert info["movement_event"] == "moved"
+        np.testing.assert_allclose(env.claw, [0, 0.35])
 
 
 def test_fast_diagonal_carry_stops_at_disk_contact_and_can_retreat():
@@ -169,3 +169,34 @@ def test_fast_diagonal_carry_stops_at_disk_contact_and_can_retreat():
         assert distance == pytest.approx(2 * env.geometry.radius)
         *_, info = env.step((-0.1, 0, 1))
         assert info["movement_event"] == "moved"
+
+
+def test_cursor_reset_domain_and_carry_wall():
+    with FourWayPlungerEnv(hallways=3) as env:
+        starts = np.array([env.reset(seed=i)[0][:2] for i in range(1500)])
+        np.testing.assert_allclose(starts.mean(axis=0), 0, atol=0.045)
+        np.testing.assert_allclose(np.cov(starts.T), np.eye(2) / 3, atol=0.035)
+        env.reset(options={"scene": FourWayScene(0.74, (1, -1))})
+        assert walk(env, (0, 0))
+        env.step((0, 0, 1))
+        for _ in range(12):
+            *_, info = env.step((1, 0, 1))
+        assert info["movement_event"] == "wall_blocked"
+        assert env.geometry.fits(env.boxes["red"], env.geometry.radius)
+        with pytest.raises(ValueError):
+            env.reset(options={"scene": FourWayScene(0.74, (1.01, 0))})
+
+
+def test_surface_outcomes_follow_disk_identity_and_include_failures():
+    from plunger_bc.radial_surfaces import evaluate, example_policy, sampled_policy
+
+    axis, disks, p = evaluate(example_policy("directional"), resolution=3, rotation=1)
+    np.testing.assert_allclose(p.sum(axis=-1), 1)
+    # Upper start favors the upper hallway, occupied by purple after rotation.
+    assert disks[np.argmax(p[-1, 1, :-1])] == "purple"
+    np.testing.assert_allclose(p[1, 1], [1 / 3, 1 / 3, 1 / 3, 0])
+    assert p[-1, -1, -1] == pytest.approx(0.4)
+    _, _, idle = evaluate(
+        sampled_policy(lambda initial, rng: lambda obs: (0, 0, 0), 2), resolution=2
+    )
+    np.testing.assert_array_equal(idle[:, :, -1], 1)

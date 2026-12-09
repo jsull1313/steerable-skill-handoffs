@@ -114,7 +114,7 @@ def train(idx, out):
         fit_budget(idx, out, train_bank, extra, panels, n)
 
 
-def fit_budget(idx, out, train_bank, extra, panels, n):
+def fit_budget(idx, out, train_bank, extra, panels, n, *, steerer_seed=731, classifier_seed=732):
     ckpt = out / f"n{n}-models.pt"
     dest = out / f"n{n}-classifier.csv"
     if ckpt.exists() and dest.exists():
@@ -133,7 +133,7 @@ def fit_budget(idx, out, train_bank, extra, panels, n):
     classifier = fit(
         train_bank["endpoint"][:n][eligible],
         train_bank["delivered"][:n][eligible],
-        732,
+        classifier_seed,
         checkpoints=steps,
         on_checkpoint=log_classifier,
     )
@@ -151,7 +151,7 @@ def fit_budget(idx, out, train_bank, extra, panels, n):
         fit(
             data["x"][selected],
             y[ids],
-            731,
+            steerer_seed,
             weights,
             checkpoints=steps,
             on_checkpoint=lambda step, model, key=name: bundle[key].update({step: state(model)}),
@@ -167,8 +167,8 @@ def restore(weights):
     return model.eval()
 
 
-def evaluate(idx, out, actor, successors):
-    for n in (1024, 16, 64, 256):
+def evaluate(idx, out, actor, successors, *, budgets=(1024, 16, 64, 256)):
+    for n in budgets:
         bundle = torch.load(out / f"n{n}-models.pt", weights_only=True, map_location="cpu")
         for panel in ("curve", "final") if n == 1024 else ("curve",):
             count, layout_seed, noise_seed = PANELS[panel]

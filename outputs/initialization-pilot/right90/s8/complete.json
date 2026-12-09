@@ -1,0 +1,59 @@
+{
+  "bank_sha256": "2a6acd63a92771ddf2fff722a146b6232c68b03417eb9e25175c9d4ca8cb7887",
+  "views": {
+    "balanced": "da808977559d89874f9f970182a2bfc8c65ad9eb9e9c3a48d8b9aafad34a8a1d",
+    "uniform": "34a05d025df94d7779a7ce107fe9c8732d81fa880cedfc9fe25c2e5c031b1e16"
+  },
+  "archive_reproduced": false,
+  "source": "right90",
+  "seed": 8,
+  "attempts": 7680,
+  "simulator_steps": 270064,
+  "successes": 7670,
+  "left": 474,
+  "right": 7196,
+  "failed": 10,
+  "groups": [
+    {
+      "blue_positive": false,
+      "right": false,
+      "demonstrations": 229,
+      "target_mass": 0.24999999999999997,
+      "transport_rms": 0.050406356255088186,
+      "maximum_transport_radius": 0.18474179797620868,
+      "largest_cell_area": 0.024848449752936583,
+      "conditional_ess": 129.31932663074596
+    },
+    {
+      "blue_positive": false,
+      "right": true,
+      "demonstrations": 3363,
+      "target_mass": 0.24999999999999997,
+      "transport_rms": 0.04107089325826055,
+      "maximum_transport_radius": 0.145457864677522,
+      "largest_cell_area": 0.016137912982156492,
+      "conditional_ess": 2208.1742972339443
+    },
+    {
+      "blue_positive": true,
+      "right": false,
+      "demonstrations": 245,
+      "target_mass": 0.25,
+      "transport_rms": 0.04814392827126045,
+      "maximum_transport_radius": 0.15553841964249854,
+      "largest_cell_area": 0.017505959979525795,
+      "conditional_ess": 162.95444841179688
+    },
+    {
+      "blue_positive": true,
+      "right": true,
+      "demonstrations": 3833,
+      "target_mass": 0.25,
+      "transport_rms": 0.03611752705816293,
+      "maximum_transport_radius": 0.13071307668183785,
+      "largest_cell_area": 0.011334671103977081,
+      "conditional_ess": 2898.122620563325
+    }
+  ],
+  "supported_strata": 4
+}

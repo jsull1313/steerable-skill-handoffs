@@ -1,0 +1,51 @@
+{
+  "bank_sha256": "649addd0ebae00db44ee95c1acb395d1ecdfa3a5ec56b3fa01c105876bfbb3a5",
+  "views": {
+    "balanced": "58196816cdb68bfd9d7d3088249c0fe04084a3bb636079922df863710bb7b9f1",
+    "uniform": "204a00b3073e040ecf1f6422c121792ab303a272c6786413111fd875579ffd3d"
+  },
+  "archive_reproduced": false,
+  "source": "specialist",
+  "seed": 9,
+  "attempts": 7680,
+  "simulator_steps": 282323,
+  "successes": 7569,
+  "left": 4007,
+  "right": 3562,
+  "failed": 111,
+  "groups": [
+    {
+      "blue_positive": false,
+      "right": false,
+      "demonstrations": 0,
+      "target_mass": 0.0
+    },
+    {
+      "blue_positive": false,
+      "right": true,
+      "demonstrations": 3562,
+      "target_mass": 0.5,
+      "transport_rms": 0.037595689697194984,
+      "maximum_transport_radius": 0.1281441320952345,
+      "largest_cell_area": 0.013399494968442493,
+      "conditional_ess": 2612.7535386011305
+    },
+    {
+      "blue_positive": true,
+      "right": false,
+      "demonstrations": 4007,
+      "target_mass": 0.5,
+      "transport_rms": 0.03759088447429092,
+      "maximum_transport_radius": 0.14548616935999706,
+      "largest_cell_area": 0.014506268592813069,
+      "conditional_ess": 2911.532869562845
+    },
+    {
+      "blue_positive": true,
+      "right": true,
+      "demonstrations": 0,
+      "target_mass": 0.0
+    }
+  ],
+  "supported_strata": 2
+}

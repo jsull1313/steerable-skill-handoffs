@@ -1,0 +1,17 @@
+{
+  "source_sha256": "889ff7f6ac9adcaeb91e2e0cc48002deaf09acd0455595409e5bff789b5cf594",
+  "bank_sha256": "e4e8b8ce1d61a922a898c290678089ffc477ec763b05842ccc2ac2c5e4292fec",
+  "adapted_sha256": "74e2ca821d28be5e8bd705f5da4b5175313bc1f312c9d11e1b9a745189699faa",
+  "checkpoints": {
+    "500": "bce23c5108fe348a1bffb8fec285bc0932906d7e30cb0aa4a16351a2c65cc8da",
+    "2500": "e75a6e05b8711e1ef09a90062ddf91aedd296e4d3357a68b981acfbb97be9baa",
+    "5000": "cbe59492d284fb33a6ff809ac0146ed0925b7d031be37a56dbc891d1ae4db996",
+    "10000": "b14d410cfb94c260de3b6a000925c3c4236965b2a8affaca57eaf120e3787f14",
+    "20000": "422187234b7231da71693b6c2c8da6c882bf5ff511f7c91de3aeccefef7adcd4",
+    "30000": "74e2ca821d28be5e8bd705f5da4b5175313bc1f312c9d11e1b9a745189699faa"
+  },
+  "updates": 30000,
+  "lr": 0.0003,
+  "batch": 256,
+  "ema_half_life": 1000
+}

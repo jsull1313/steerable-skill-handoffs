@@ -16,6 +16,7 @@ def fit_checkpoints(
     resume=None,
     save_state=None,
     episode_weights=None,
+    sample_times=None,
 ):
     """Yield the live diffusion policy at each requested optimizer step."""
     if episode_weights is not None:
@@ -36,6 +37,7 @@ def fit_checkpoints(
     model = DiffusionPolicy(
         condition=False,
         hidden=hidden,
+        action_dim=data["actions"].shape[1],
         obs_dim=data["obs"].shape[1],
         start_dim=data["episode_start"].shape[1],
     )
@@ -55,14 +57,22 @@ def fit_checkpoints(
     obs, starts, actions = (torch.from_numpy(data[k]) for k in ("obs", "episode_start", "actions"))
     for step in range(start_step + 1, max(milestones) + 1):
         ep = rng.choice(ids, size=256, p=episode_weights)
-        anchors = rng.integers(ends[ep], ends[ep + 1])
+        if sample_times is None:
+            anchors = rng.integers(ends[ep], ends[ep + 1])
+        else:
+            anchors, importance = sample_times(rng, ep, ends)
         rows = anchors[:, None] + np.arange(model.chunk)
         mask = rows < ends[ep + 1, None]
         rows = np.minimum(rows, ends[ep + 1, None] - 1)
         enc = model.encode(obs[anchors], starts[ep])
         loss = model.denoising_loss(
-            enc, actions[rows].reshape(-1, model.dim), torch.from_numpy(np.repeat(mask, 2, axis=1))
-        ).mean()
+            enc,
+            actions[rows].reshape(-1, model.dim),
+            torch.from_numpy(np.repeat(mask, model.action_dim, axis=1)),
+        )
+        if sample_times is not None:
+            loss = loss * torch.from_numpy(importance)
+        loss = loss.mean()
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()

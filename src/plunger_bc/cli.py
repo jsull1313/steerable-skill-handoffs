@@ -5,6 +5,8 @@ from pathlib import Path
 
 from .demo import make_gif, policy_gif
 from .plots.mirrored_starts import plot
+from .radial_collection import DEFAULT_EXPERTS, collect
+from .three_outcome_experts import TITLES
 
 
 def main():
@@ -25,10 +27,42 @@ def main():
         command.add_argument(
             "--hallways", type=int, default=4, help="Number of hallways (at least 3)"
         )
+    maps = commands.add_parser(
+        "radial-surfaces", help="Plot conditional Skill A outcome probabilities"
+    )
+    maps.add_argument("--hallways", type=int, default=3)
+    maps.add_argument("--resolution", type=int, default=21)
+    maps.add_argument("--output", type=Path, default=Path("outputs/radial-surfaces"))
+    catalog = commands.add_parser(
+        "three-outcome-experts", help="Plot eight three-hallway expert distributions"
+    )
+    catalog.add_argument(
+        "--output", type=Path, default=Path("outputs/radial-surfaces/three-outcome-experts.png")
+    )
+    bank = commands.add_parser(
+        "radial-collect", help="Collect three-hallway Skill A demonstrations"
+    )
+    bank.add_argument("output", type=Path)
+    bank.add_argument("--episodes", type=int, default=50, help="Episodes per expert")
+    bank.add_argument("--seed", type=int, default=0)
+    bank.add_argument(
+        "--experts", nargs="+", choices=[*TITLES, "keep-nearest-open"], default=DEFAULT_EXPERTS
+    )
     args = parser.parse_args()
     if getattr(args, "hallways", 4) < 3:
         parser.error("--hallways must be at least 3")
-    if args.command == "four-way-play":
+    if args.command == "radial-collect":
+        collect(args.output, args.episodes, args.seed, args.experts)
+    elif args.command == "three-outcome-experts":
+        from .three_outcome_experts import plot_catalog
+
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        plot_catalog(args.output)
+    elif args.command == "radial-surfaces":
+        from .radial_surfaces import make_surfaces
+
+        make_surfaces(args.output, args.hallways, args.resolution)
+    elif args.command == "four-way-play":
         from .four_way_play import play_four_way
 
         play_four_way(args.seed, args.hallways)

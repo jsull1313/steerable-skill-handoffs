@@ -1,0 +1,3 @@
+actor,labels,panel,updates,B_accuracy,C_accuracy,accuracy,B_brier,C_brier,brier,endpoints
+2,256,own,650,1.0,1.0,1.0,0.00014037135,0.0001451308,0.00014275109,377
+2,256,balanced,650,1.0,1.0,1.0,0.0009596204,0.0009644367,0.0009620285,336

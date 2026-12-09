@@ -1,0 +1,68 @@
+{
+  "expert": 4,
+  "width": 1152,
+  "updates": 1000000,
+  "weights": "61f889787b7c7e97a43b3c02f238ce187d231097a5d909b17002cf0ca1ba5d7a",
+  "surface": {
+    "trials": 131072,
+    "left": 64222,
+    "right": 64692,
+    "failed": 2158,
+    "success": 0.9835357666015625,
+    "right_given_success": 0.5018229207068278
+  },
+  "fits": {
+    "direction": [
+      {
+        "method": "constant",
+        "bandwidth": null,
+        "validation_brier": 0.0,
+        "validation_trials": 13103,
+        "trials": 64626
+      },
+      {
+        "method": "Gaussian kernel",
+        "bandwidth": 0.1,
+        "validation_brier": 0.001413372433145331,
+        "validation_trials": 12686,
+        "trials": 64288
+      }
+    ],
+    "clearance": [
+      {
+        "method": "Gaussian kernel",
+        "bandwidth": 0.025,
+        "validation_brier": 0.013980524752309315,
+        "validation_trials": 13293,
+        "trials": 65573
+      },
+      {
+        "method": "Gaussian kernel",
+        "bandwidth": 0.16,
+        "validation_brier": 0.0178041513275587,
+        "validation_trials": 12921,
+        "trials": 65499
+      }
+    ]
+  },
+  "repeated": {
+    "starts": 512,
+    "trials": 131072,
+    "valid": 512,
+    "success": 0.9831466674804688,
+    "right_given_success": 0.5233930608475668,
+    "fair_mse": 0.2494406590970351,
+    "fair_rms_pp": 49.94403458843059,
+    "expert_mse": 2.8158528681606556e-06,
+    "expert_rms_pp": 0.16780503175294403,
+    "B_available_1": 0.9825973510742188,
+    "C_available_1": 0.00054931640625,
+    "B_available_2": 0.9995040594362745,
+    "C_available_2": 0.0010959400850183833,
+    "B_available_4": 0.9999993397980744,
+    "C_available_4": 0.0021811685491126783,
+    "B_available_8": 0.9999999999956624,
+    "C_available_8": 0.004319960558773464,
+    "J4": 0.5010902541735935
+  }
+}

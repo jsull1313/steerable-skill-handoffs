@@ -1,30 +1,610 @@
-% From the repository root: tectonic manuscript/steerable-skills.tex --outdir output/pdf
+% Build from the paper checkout: tectonic manuscript/steerable-skills.tex --outdir output/pdf
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,needspace,placeins}
-\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
-\graphicspath{{figures/}}
-\usepackage[round,authoryear]{natbib}
-\usepackage[hidelinks,pdftitle={Skills as distributions over termination states}]{hyperref}
-\raggedbottom
-
+\usepackage[letterpaper,textwidth=6.50in,top=.83in,bottom=.87in]{geometry}
+\usepackage{mathptmx,amsmath,amssymb,graphicx,booktabs,caption,microtype,placeins}
+\usepackage{fontspec,xurl}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,
+ BoldFont=*-bold,BoldItalicFont=*-bolditalic]
+\usepackage[hidelinks,pdftitle={Steerable Skills for Skill Chaining}]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=0pt}
+\captionsetup[table]{position=top,skip=6pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.68}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 \begin{document}
-\input{sections/skills-as-options}
-\input{sections/claw-handoffs}
-\input{sections/handoff-objectives}
-\input{sections/clearance-direction}
-\input{sections/learning-to-steer}
-\input{sections/learning-a-steerable-policy}
-\input{sections/generalizing-handoffs}
-\bibliographystyle{abbrvnat}
-\bibliography{references}
+\begin{center}{\LARGE\bfseries Steerable Skills for Skill Chaining\par}\end{center}
+\begin{abstract}
+A skill can succeed on every attempt yet consistently leave the next skill unable to act. We measure the choice a stochastic skill offers by repeating it from the same starting state and asking how often its endings include one compatible with a requested successor. For equally likely requests to disjoint regions, perfect success and equal endpoint mass at each start jointly maximize three measures of this choice. We study how to use and how to acquire it in simulated manipulation. On a frozen diffusion policy trained from a balanced expert, ranking four action chunks at each decision increases actual requested-cube delivery from 49.41\% to 91.41\%. A policy trained from a specialist seldom proposes the missing route. In a separate experiment with 50 specialist demonstrations, adding simulator-verified alternatives and reweighting the augmented bank raises four-rollout route availability from 50.0\% under standard cloning to 92.6\%. The same approach can adapt an existing policy using its own trajectories. For a width-32 policy trained on a 99\%-right source, four-rollout availability rises from 50.4\% to 92.4\%, while single-rollout clearance stays above 98\%. These measurements distinguish what a skill can offer at a particular start from what a controller can deliver during execution.
+\end{abstract}
+
+\section{Introduction}
+A robot can pick up a tool by its handle to use it, or by its shaft to leave the handle free for a partner. Either grasp satisfies the instruction to pick up the tool. A robot that almost always holds the handle has nevertheless made the handoff difficult. Even a collection of grasps evenly split between handle and shaft can conceal this difficulty if the robot always chooses the same grasp at each particular tool pose.
+
+This distinction is measurable. Consider two policies that always clear an obstacle. Both move it left on half of all starts and right on the other half when observations are pooled. At a fixed start, the first flips a fair coin on every attempt. The second always chooses the same side. For an equally likely left or right request, four independent attempts offer the desired side with probabilities 93.75\% and 50\%, respectively. Neither aggregate clearance nor the aggregate histogram of endings distinguishes the two policies. A robot that cannot reset the scene must also recognize a suitable action \emph{before} committing to it.
+
+We connect three questions. First, how much choice does a skill's native policy offer at one start? Second, can a selector turn its action proposals into actual downstream success using supervision from completed handoffs? Third, if a demonstrator has suppressed an otherwise feasible ending, can behavior cloning change the proposals themselves? The first question admits a distributional answer for any stochastic skill. We test the other two with diffusion policies, whose independently sampled action sequences provide candidate continuations at every decision.
+
+The experiments use three distinct sets of actors. Section~\ref{sec:steering} holds five pretrained actors fixed and evaluates their selectors by actual delivery. Section~\ref{sec:cloning} trains new actors from matched demonstration banks. Section~\ref{sec:adapt} follows a pretrained actor through adaptation, first measuring native route availability and then examining a separate pilot with matched downstream executions.
+
+\paragraph{Relation to prior work.}
+Options model temporally extended behavior through an initiation set, policy and termination rule~\cite{sutton}. Skill chaining constructs skills to reach their successors' initiation sets~\cite{chaining}. Learned option models propagate distributions of starting states to predict successful endpoints~\cite{symbols}. We retain the starting state when measuring the distribution of endings. Diffusion Policy provides the receding-horizon action sampler~\cite{chi}. Critic-based selection from diffusion samples also appears in IDQL, which reweights samples to extract an offline reinforcement-learning policy~\cite{idql}. Our score uses observed completion by a specified successor after the upstream skill stops. Goal-conditioned supervised learning can use outcomes as labels for imitation~\cite{gcsl}. We compare against a single shared goal-conditioned actor fitted on the same labeled bank. For actor training, model-based trajectory stitching constructs new demonstrations by connecting trajectory segments~\cite{stitching}. Here the requested terminal side determines which alternative to seek, and the simulator executes the proposed join from the recipient's start before it enters the bank.
+
+\section{Handoffs and their measurement}\label{sec:measurement}
+\subsection{The physical task}
+A suction claw moves along a rail above a central target. A tall red block covers the target, and blue and yellow cubes sit on opposite sides. Skill A must pick up red and park it entirely to one side. Skill B delivers blue. Skill C delivers yellow. Each successor starts in the physical state where A stopped. Red obstructs the route from the side where A leaves it. To serve blue, A must clear \emph{away} from blue. After the cubes exchange positions the required clearance side reverses. An open route still requires the successor to pick up, transport and release the requested cube on target.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/claw-rollouts.pdf}
+\caption{Two clearances and their executed handoffs from one reset. A grips and carries red (top). Placing it left obstructs blue and permits yellow to reach the target (middle). Placing it right reverses the outcome (bottom). Each pair of successors starts from copies of the same terminal state of A. The blocked frames show contact with the obstruction.}\label{fig:claw-handoff}
+\end{figure}
+
+A reset is $x=(b,c)$, where $b$ is blue's initial horizontal position and $c$ is the claw's initial horizontal position. Yellow starts at $-b$. The sign of $b$ is equally likely to be positive or negative, $|b|$ is uniform on $[0.32,0.95]$, and $c$ is independently uniform on $[-0.93,0.93]$. Policies observe the initial scene and current state, including time remaining. Each action specifies horizontal motion and a suction command. The simulator enforces the 200-step limit. Blue and yellow stay fixed during A. The left/right clearance label summarizes a physically relevant aspect of its endpoint, while delivery is observed by executing the requested successor.
+
+\subsection{From a successful endpoint to a successful chain}
+An option $o=(I_o,\pi_o,\beta_o)$ can start in its initiation set $I_o$, takes actions under $\pi_o$, and terminates according to $\beta_o$. Let $F_o$ be successful termination and $Y_o$ its terminal state on that event. Its successful termination kernel and its total success probability are
+\begin{equation}
+ K_o(x,B)=\Pr_x^o(F_o,Y_o\in B),\qquad p_o(x)=K_o(x,\mathcal S).
+ \label{eq:kernel}
+\end{equation}
+Set $p_o(x)=0$ outside its initiation set $I_o$. When the handoff state contains the information needed by successor $d$ and that successor starts afresh, the probability of a successful chain in one execution is
+\begin{equation}
+ p_{a\to d}(x)=\int_{\mathcal S}p_d(y)\,K_a(x,\mathrm dy).
+ \label{eq:chain}
+\end{equation}
+It is positive exactly when $K_a(x,\{y:p_d(y)>0\})>0$. In a continuous space, support sets can meet at a boundary of zero probability. Equation~\eqref{eq:chain} accounts for both the mass placed on useful endpoints and the reliability of the next skill from those endpoints.
+
+To evaluate native choice, fix an endpoint feature $g$ that partitions successful endings into $N$ regions $G_1,\ldots,G_N$. Write $a_\pi$ for skill $a$ run under policy $\pi$ with its initiation and termination rules fixed, and let $m_j^\pi(x)=K_{a_\pi}(x,G_j)$. The masses sum to $s_\pi(x)=p_{a_\pi}(x)$. The remaining mass is failure. In the claw the feature is the side of red, $j\in\{L,R\}$. Let $q_\pi(x)$ be the rightward share \emph{conditional on clearance}. Then $m_R^\pi=s_\pi q_\pi$ and $m_L^\pi=s_\pi(1-q_\pi)$. Where $s_\pi=0$, both masses vanish. Figures~\ref{fig:reset-map} and~\ref{fig:analytical-maps} show why both quantities matter.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.79\linewidth]{figures/claw-start-space.pdf}
+\caption{Three physical starts and their map coordinates. Moving vertically on the map changes the claw's horizontal position along the rail. The two scenes with $b=-0.60$ share the cube positions. Gray marks layouts excluded by the reset distribution.}\label{fig:reset-map}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth]{figures/claw-handoff-surfaces.pdf}
+\caption{Direction given clearance (left) and clearance among all attempts (right) for one \emph{analytical} policy. In each valid rectangle, use folded coordinates $u=(|b|-0.635)/0.315$ and $v=c/0.93$. Here $q=0.5+0.4\sin(\pi v/2)$ and $s=\exp[-3.8854(u^2+v^2)]$. At the center, $q=1/2$ and $s=1$, so either side has 50\% mass. At an upper corner 90\% of clearances go right, yet only about 0.04\% of attempts clear at all. The green scale also appears in Table~\ref{tab:three-scores}.}\label{fig:analytical-maps}
+\end{figure}
+
+\subsection{Native availability at a fixed rollout budget}
+The actor is trained without being told which successor will be requested on a given execution. For steering, the successor set is known, the scorer receives labeled handoffs during training, and the request is revealed to the selector at deployment. Let $w_d(x)$ denote the probability of request $d$ given $x$. In the binary task $j(x,d)$ is the clearance side compatible with that request. More generally let $H_d(x)$ be the set of compatible endpoints. With $n$ independent, request-blind native rollouts from $x$, the probability of at least one compatible clearance is $f_n(K_{a_\pi}(x,H_d(x)))$, where $f_n(z)=1-(1-z)^n$. Averaging over requests and the common reset law $\mu$ gives
+\begin{equation}
+ J_n(\pi)=\mathbb E_{X\sim\mu}\!\left[\sum_d w_d(X)
+ f_n\!\left(K_{a_\pi}(X,H_d(X))\right)\right].
+ \label{eq:coverage}
+\end{equation}
+In the claw, $H_d(x)=G_{j(x,d)}$. Each failure consumes a rollout. All draws used for one request share one start, so the average over $X$ is taken \emph{after} the hit probability is computed. This quantity describes an oracle that can inspect complete attempts. Online action selection has a different budget and information set (Section~\ref{sec:steering}).
+
+With perfect clearance and a constant rightward share $q$, equally likely requests give $J_n=1-[q^n+(1-q)^n]/2$. Table~\ref{tab:constant-coverage} shows how rarely sampled routes can remain inaccessible at modest budgets.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Native availability $J_n$ (\%) for four analytical policies. Each column specifies the same right/left mix at every start. Each policy clears on every attempt. The two successors are equally likely.}\label{tab:constant-coverage}
+\begin{tabular}{@{}r rrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Right/left clearance mix}\\
+\cmidrule(l){2-5}
+Rollouts $n$ & 50/50 & 90/10 & 99/1 & 100/0\\
+\midrule
+      1 & 50.00 & 50.00 & 50.00 & 50.00\\
+      2 & 75.00 & 59.00 & 50.99 & 50.00\\
+      4 & 93.75 & 67.19 & 51.97 & 50.00\\
+      8 & 99.61 & 78.48 & 53.86 & 50.00\\
+     16 & \(>99.99\) & 90.73 & 57.43 & 50.00\\
+     32 & \(>99.99\) & 98.28 & 63.75 & 50.00\\
+     64 & \(>99.99\) & 99.94 & 73.72 & 50.00\\
+    128 & \(>99.99\) & \(>99.99\) & 86.19 & 50.00\\
+    256 & \(>99.99\) & \(>99.99\) & 96.18 & 50.00\\
+    \midrule
+    Limit as \(n\to\infty\) & 100 & 100 & 100 & 50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Local variation matters even when the pooled share is exactly one half. With perfect binary clearance,
+\begin{equation}
+ J_2=\tfrac34-\mathbb E_\mu[(q_\pi(X)-\tfrac12)^2].
+ \label{eq:variance}
+\end{equation}
+This follows by expanding the two hit probabilities in Eq.~\eqref{eq:coverage}. When $\mathbb E_\mu q_\pi=1/2$, the entire shortfall from $3/4$ is the across-start variance. A policy that always opens blue's route can therefore have the same pooled direction histogram as a locally balanced policy. Figure~\ref{fig:five-coverage-maps} gives the corresponding four-rollout example. Coarse spatial averaging can hide this behavior when neighboring layouts favor opposite sides.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/theoretical-policy-maps.pdf}
+\caption{Five prescribed direction laws with perfect clearance and identical pooled 50/50 left/right frequencies under uniform starts. The fair law offers either side at every start ($J_4=93.75\%$). The specialist and both deterministic checkerboards offer only one ($J_4=50\%$). Colors indicate the rightward share at an individual start.}\label{fig:five-coverage-maps}
+\end{figure}
+
+\subsection{A common training target for three uses of a skill}\label{sec:optimum}
+$J_n$ answers whether a pool contains an ending for \emph{one} request. Two other questions distinguish the speed of finding that ending from the ability to serve \emph{every} request from one pool. For this comparison, requests correspond to disjoint endpoint regions (up to a permutation at each start). Write $v_j(x)$ for the induced probability that region $j$ is requested.
+\paragraph{Mean reciprocal waiting time.}
+Draw $X\sim\mu$ and a request $D$ as in Eq.~\eqref{eq:coverage}, and hold both fixed. The required region is $j_D=j(X,D)$, with induced distribution $v_j(X)$. Let $T_\pi$ be the index of the
+first independent rollout from $X$ that succeeds in $G_{j_D}$. A hit on draw
+$t$ earns credit $1/t$. Set $T_\pi=\infty$ and the credit to zero if
+the region is never reached. Conditional on $X=x,j_D=j$, each draw hits
+with probability $p=m_j^\pi(x)$. Summing the first-hit probabilities
+$p(1-p)^{t-1}$ weighted by $1/t$ gives
+\begin{align}
+ M(\pi)&=\mathbb E[1/T_\pi]
+ =\mathbb E_{X\sim\mu}\!\left[\sum_{j=1}^N v_j(X)\,u(m_j^\pi(X))\right],
+ \label{eq:reciprocal-score}\\
+ u(p)&=\frac{-p\log p}{1-p}\quad (0<p<1), \notag
+\end{align}
+with $u(0)=0$ and $u(1)=1$. This score removes the need to choose a
+rollout budget. In fact, $J_n(\pi)=\Pr(T_\pi\leq n)$. Using the
+telescoping identity $1/t=\sum_{n=t}^\infty 1/[n(n+1)]$ gives
+\begin{equation}
+ M(\pi)=\sum_{n=1}^\infty\frac{J_n(\pi)}{n(n+1)}.
+ \label{eq:budget-average}
+\end{equation}
+Thus mean reciprocal waiting time averages the fixed-budget scores,
+with half the weight on a single draw and one sixth on two draws.
+
+\paragraph{Coverage of every region in one pool.}
+Let $C_n(\pi)$ be the probability that $n$ independent rollouts from
+one start include a successful endpoint in \emph{every} region. Such a
+pool can serve whichever request arrives. Write $[N]=\{1,\ldots,N\}$
+and $m_S^\pi(x)=\sum_{j\in S}m_j^\pi(x)$ for $S\subseteq[N]$.
+Because the regions are disjoint, the probability that all $n$ draws
+miss every region in $S$ is $(1-m_S^\pi(x))^n$. Inclusion--exclusion
+over the events that individual regions are missing gives
+\begin{equation}
+ C_n(\pi)=\mathbb E_{X\sim\mu}\!\left[
+ \sum_{S\subseteq[N]}(-1)^{|S|}\big(1-m_S^\pi(X)\big)^n\right].
+ \label{eq:all-region-coverage}
+\end{equation}
+Failed draws occupy slots and cover no region, so at least $N$ draws
+are needed. In the claw, a pool of only left clearances serves a left
+request under $J_n$ but earns zero under $C_n$. Full coverage requires
+both a left and a right clearance from the same start.
+
+\paragraph{Proposition (equal requests).}
+Suppose $N\ge2$ regions partition all successful endings and, at each start, each region is requested with probability $1/N$. Native draws are independent conditional on the start and blind to the request. Full success with $m_j^\pi(x)=1/N$ for every $j$ maximizes all three scores. For $J_n$ when $n\ge2$, for $M$ without a budget restriction, and for $C_n$ when $n\ge N$, these masses are individually necessary at $\mu$-almost every start for attaining the corresponding bound. For $n=1$, $J_1$ depends only on total success. For $n<N$, $C_n=0$. Several policies can realize the same optimal masses, and physical constraints can preclude them altogether.
+
+For $J_n$, the proof is Jensen's inequality. At one start with total clearance $s$, the average of the concave hit probabilities is at most $f_n(s/N)\le f_n(1/N)$. For $n\ge2$, equality requires full success and equal masses. Appendix~\ref{app:proof} gives the other bounds and their equality conditions. An unreachable request has zero reciprocal credit and infinite waiting time. For nonuniform demand or overlapping compatibility sets, Eq.~\eqref{eq:coverage} continues to score the requests of interest. The equal-region target used in our binary experiments reflects their evaluation protocol.
+
+The three scores can rank imperfect policies differently. In Table~\ref{tab:three-scores}, replacing constant 20\% clearance with a center-peaked law of the same mean reduces fair-direction $J_4$ from 34.39\% to 27.90\% while increasing $C_4$ from 9.74\% to 14.52\%. Concentrating success leaves more layouts poorly served but makes it easier to collect both sides at the good layouts. The interaction also depends on where the direction bias lies. With peaked clearance, $C_4$ is 12.94\% for the smooth directional preference and 6.99\% when the strongest directional bias coincides with the clearance peaks.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Three scores for 15 analytical policies with uniform starts and equal requests. Columns show the rightward share among successful clearances, row groups the chance of clearance. $J_4$ measures access to the requested side in four draws, $M=\mathbb E[1/T_\pi]$ rewards earlier hits, and $C_4$ requires both sides in one pool. The center-peaked law in Fig.~\ref{fig:analytical-maps} averages 20\% clearance, matching the constant 20\% row.}\label{tab:three-scores}
+\includegraphics[width=\linewidth]{figures/steerability-score-table.pdf}
+\end{table}
+
+\subsection{Estimating availability from repeated rollouts}\label{sec:estimate}
+For each held-out layout $x$, run the native actor independently $R$ times and count $c_j$ successful hits in each region. For $R\ge n$, the fraction of all $n$-subsets containing a hit is
+\begin{equation}
+ \widehat f_n(c_j;R)=1-\frac{\binom{R-c_j}{n}}{\binom{R}{n}},
+ \qquad \binom{a}{n}=0\ \text{for }a<n.
+ \label{eq:estimate}
+\end{equation}
+Each subset has the desired independent-draw law before the rollouts are observed, so averaging its indicator over subsets gives an unbiased estimator. We average over requests at each layout, then over layouts. For binary $C_n$, add the left-hit and right-hit fractions and subtract the fraction containing \emph{any} clearance. Failure stays in the denominator throughout. We fit maps on separate continuous starts for visualization. All coverage scores use repeated outcomes directly. Subsets overlap. For paired evaluation intervals we resample layouts, carrying all outcomes and requests for a layout together. Such intervals quantify uncertainty on new layouts for the fitted policies. Variation across independent training banks or fits is reported separately where measured.
+
+\FloatBarrier
+\section{Selecting actions for an actual handoff}\label{sec:steering}
+An oracle can inspect entire rollouts from a reset. During an actual handoff a robot must choose an action from its current observation. We freeze the clearance policy and train a scorer to rank action chunks by their prospects for downstream delivery.
+
+\paragraph{Native continuation and the fitted score.}
+Let $h$ contain the starting descriptor and current observation at an A decision. For request $d$, let $R_d=1$ when A clears and the fixed successor $d$ then delivers its cube. Otherwise $R_d=0$. The native-continuation quantity of interest is
+\begin{equation}
+ Q^\pi(h,u,d)=\mathbb E_\pi[R_d\mid H=h,U=u].
+ \label{eq:chunk-value}
+\end{equation}
+After chunk $u$, remaining A chunks in this definition come from the unsteered actor. In training we give each episode equal total weight, dividing it evenly among the episode's visited chunks. Consequently a chunk from a short episode carries more weight than a chunk from a long one. We therefore use the fitted network to rank candidate chunks and assess the ranking by executing the resulting handoffs.
+
+\paragraph{Direct and classifier-assisted supervision.}
+For each actor, collect 1,024 native A rollouts. From copies of each successful endpoint, execute B and C separately and record their deliveries. A failed A rollout receives two zeros. For direct steering, every visited chunk inherits its episode's two labels. Fit a two-output network by binary cross-entropy. For assisted steering, first fit a two-output classifier on the \emph{successful endpoints} of the labeled bank. On a separate bank of 2,048 A-only rollouts it supplies two soft targets for each successful endpoint. Failures again receive zeros. The assisted chunk scorer learns on this separate bank. Each scorer uses a 64-unit hidden layer and 650 AdamW updates. The assisted method uses another 650 updates for the endpoint classifier. At execution, only the actor and the chunk scorer are needed during A.
+
+\paragraph{Execution.}
+At each decision, draw $k$ independent chunks from the native actor. Only the scorer sees $d$. Execute the highest-scoring chunk,
+\begin{equation}
+ u_{t,i}\sim\pi(\cdot\mid h_t),\qquad
+ i^*=\arg\max_{1\le i\le k}\widehat Q(h_t,u_{t,i},d),
+ \label{eq:chunk-selection}
+\end{equation}
+observe the resulting state, and rank again. We use $k=4$ proposals of four actions each unless otherwise specified. The unsteered actor uses one proposal. Both run the actual successor from the state reached. Repeated intervention changes the distribution of future chunks relative to Eq.~\eqref{eq:chunk-value}. Its success is evaluated by executing this controller. The native whole-rollout score $J_4$ is a reference for the actor's repertoire. Per-decision resampling can yield delivery above it.
+
+\subsection{Executed deliveries across five frozen actors}
+Five experts choose a clearance side according to different laws. The fair expert assigns equal mass to both sides at every start. Two others clear right with probability 0.9 or 0.99. The remaining two open blue's route with probability 0.9 or 1. For each start of a controlled demonstration bank, the expert's Bernoulli law selects a recorded left or right trajectory from a paired collection. We train a separate diffusion actor with a width-1,152 multilayer perceptron (MLP) denoiser on one million successful demonstrations per law, for one million optimizer updates. The expert names below identify the actors' training distributions. Their learned distributions are measured separately.
+
+Table~\ref{tab:executed-handoffs} reports the original scorer fit per actor on 1,024 held-out layouts. We attempt both requests at each layout and score timeouts and failed clearances as failed deliveries. For the fair actor, direct steering raises requested delivery from 49.41\% to 91.41\%, a gain of 41.99 percentage points (paired 95\% layout interval 40.77 to 43.21). The 99\%-right actor gains less than one point. Direct steering of the B specialist delivers blue on 96.88\% of B requests and yellow on only one of 1,024 C requests. Evaluating both requests explains why its aggregate delivery stays near one half.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Executed requested-cube delivery and the native availability of its route. Delivery uses 1,024 held-out layouts with both requests attempted. Frozen-actor $J_4$ uses a separate panel of 512 layouts, each with 256 native rollouts. Expert $J_4$ integrates the specified demonstration law. Direct and assisted refer to the two sources of scorer supervision.}\label{tab:executed-handoffs}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrcrr@{}}
+\toprule
+& \multicolumn{3}{c}{Executed delivery (\%)} && \multicolumn{2}{c}{Native availability $J_4$ (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(l){6-7}
+Training expert & Unsteered & Direct & Assisted && Frozen actor & Expert law\\
+\midrule
+Fair & 49.41 & 91.41 & 91.06 &  & 93.36 & 93.75 \\
+90\% right & 48.10 & 60.89 & 61.43 &  & 61.05 & 67.19 \\
+99\% right & 48.58 & 49.32 & 49.02 &  & 50.61 & 51.97 \\
+90\% B-compatible & 49.66 & 61.52 & 60.60 &  & 61.45 & 67.19 \\
+B specialist & 49.07 & 48.49 & 48.24 &  & 50.11 & 50.00 \\ \bottomrule\end{tabular*}
+\end{table}
+
+The two 90\% actors reach similar mean delivery under direct steering. Their per-request results differ sharply. The right-biased actor delivers B and C on 62.30\% and 59.47\% of requests. The B-biased actor delivers them on 96.78\% and 26.27\%. A preference for one physical side favors a different cube after the layout reverses. A preference for B favors the same cube in both layouts. Direct and assisted delivery differ by at most 0.93 points across actors. For the fair actor the assisted-minus-direct difference is $-0.34$ points (paired 95\% interval $[-1.37,0.68]$). The other four intervals also include zero.
+
+\subsection{Learning the scorer and diagnosing missing proposals}
+Figure~\ref{fig:steering-curves} follows training across five fits per
+actor. For the fair actor, direct steering rose from 53.10\% mean delivery
+at update 16 to 78.26\% at update 32 and 89.92\% at update 64. Its
+across-fit standard deviation fell from 9.42 percentage points at update
+32 to 0.69 at update 64. For the 90\%-right actor, the median direct fit
+first reached and sustained 90\% of its final gain at update 256. The
+assisted fits reached that threshold at steerer update 128, following
+endpoint-classifier training.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/diffusion-steering.pdf}
+\caption{Each column follows a frozen actor. The rows show rightward share among successful clearances (131,072 fresh starts per policy), executed delivery (384 held-out layouts), and classifier accuracy on the actor's own endpoints and on a common balanced panel. Curves average five fitting seeds on the same banks. Shading spans one across-fit standard deviation. The update axis is nonlinear. The assisted steerer curve counts only scorer updates, after 650 classifier updates.}\label{fig:steering-curves}
+\end{figure}
+
+The common diagnostic panel contains 940 successful endpoints from the fair actor, balanced across blue's starting side and red's ending side. Accuracy averages the classifier's two binary delivery decisions. The B specialist's 1,024-rollout training bank contains 1,012 B deliveries and zero C deliveries. Its classifier is 99.90\% accurate on the specialist's own held-out clearances but only 50.00\% accurate on the balanced panel. The 99\%-right actor supplies four left clearances in its labeled bank and attains 72.77\% balanced-panel accuracy. The remaining three reach 100\%, although their steerers' realized deliveries range from about 61\% to 91\%. Recognizing a useful endpoint and proposing a chunk that leads there are distinct capabilities.
+
+On the 384-layout panel, a direct steerer trained on 16 labeled A rollouts gives 89.58\% delivery for the fair actor and 49.87\% for the 90\%-right actor. At 256 labeled rollouts the latter reaches 61.20\%. We also varied the fair actor's training bank and optimizer budget. At the primary 650-update budget, increasing the bank from 1,024 to 8,192 rollouts raises delivery by 0.28 points (paired 95\% interval $[-0.21,0.76]$). The 10,400-update checkpoint was selected among longer runs on a separate duration panel. At that budget the same bank increase gains 0.76 points on the 512-layout confirmation panel (Table~\ref{tab:direct-steering-budget}). The resulting 92.55\% delivery is 0.81 points below the native actor's measured 93.36\% whole-rollout availability on those layouts.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Direct steering of the fair actor. Both requests were executed eight times at each of 512 held-out layouts. Gains compare each bank with 1,024 labeled A rollouts at the same update budget, in percentage points with paired 95\% layout intervals.}\label{tab:direct-steering-budget}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{650 updates} & \multicolumn{2}{c}{10,400 updates} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Labeled rollouts & Delivery & Gain [95\% CI] & Delivery & Gain [95\% CI] \\
+\midrule
+\input{tables/diffusion-steering-budget}\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\subsection{A shared goal-conditioned actor on the same labeled bank}
+Could a single actor use the requested cube to sample its next action directly? For each budget $\ell=1,\ldots,256$, both methods receive the first $\ell$ labeled A rollouts from the same pretrained actor and take 650 updates. Direct steering uses successful and failed deliveries to score four proposals per decision. For the shared goal-conditioned policy, we fine-tune the actor to imitate chunks from episodes that delivered the requested cube. It draws one proposal per decision. This comparison fixes the acquired handoff labels. It gives the two methods their respective training signals and execution budgets.
+
+Figure~\ref{fig:steering-vs-conditioning} follows the fair and 90\%-right actors, which show the largest separation. At 16 labeled A rollouts on the fair actor, all 16 clear, yielding 32 successor executions and seven B and nine C successes for training. On 1,024 held-out layouts, direct steering delivers on 89.21\% of requests and the conditioned actor on 47.46\%. Across their complete A executions they generate on average 40.15 and 11.99 action proposals per request, respectively. The 90\% B-compatible actor has 15 B successes and zero C successes among its first 16 A rollouts. Equal rollout counts need not supply equal evidence for each successor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/full-draft/steering-and-conditioning.pdf}
+\caption{Actual downstream delivery at each labeled-rollout budget for the two frozen actors with the largest method separation. Each point is an independently optimized fit on a nested prefix of one bank, with one fitting seed, using both requests on 1,024 held-out layouts. Dotted lines show unsteered delivery on that panel. Dashed lines are measured whole-rollout $J_4$ of the \emph{frozen actor} on its separate repeated-layout panel. Curves share layouts and training examples across budgets.}\label{fig:steering-vs-conditioning}
+\end{figure}
+
+At 256 labels, the 90\%-right actor attains 60.89\% delivery with direct steering and 49.17\% with shared conditioning. The 90\% B-compatible actor reaches about 63\% under either method. For the 99\%-right actor and B specialist both stay within one point of native delivery. At 1,024 labels we repeated fitting five times on a fixed bank for each actor. Direct and shared-conditioned delivery averaged 92.29\% and 49.84\% on the fair actor, 62.02\% and 48.68\% on the 90\%-right actor, and 63.00\% and 61.55\% on the 90\% B-compatible actor. Both methods remained below 50\% on the 99\%-right actor and the B specialist. The clearest advantage under this protocol occurs when the actor already offers alternatives and relatively few labeled executions suffice to rank them.
+
+\paragraph{A handoff with overlapping routes.}
+We also tested the selector in a radial three-hallway manipulation task. A single selected frozen actor clears a central target. Each of three scripted successors attempts to deliver its own disk. Disk positions are fixed and the initial cursor varies. Of 4,096 native training rollouts, 4,087 cleared, and every successful clearance permitted two successors to deliver. A three-output scorer can use those overlapping labels directly. Over 1,024 fresh cursor starts with all three requests executed, unsteered delivery was 1,986/3,072 (64.65\%) and four-proposal steering delivered 3,004/3,072 (97.79\%). The paired gain was 33.14 points (95\% interval 31.51 to 34.77). This experiment tests ranking for overlapping successor sets. Its actor was selected for balanced hallway coverage and high clearance. It supplies one test on a fixed disk arrangement.
+
+\FloatBarrier
+\section{Learning an actor that offers useful alternatives}\label{sec:cloning}
+The frozen-actor experiments identify a specific obstacle. With 1,024 rollout labels, a scorer can often distinguish a useful action, but repeated native proposals from a specialist seldom offer it. We now change the actor's training distribution and measure the endings produced by the learned actor itself.
+
+\subsection{A distributional target for behavior cloning}
+Suppose the demonstrations are successful rollouts drawn from an
+unknown expert policy or mixture of policies. Let $B_x$ denote their
+trajectory law conditional on starting at $x$ and succeeding. Each
+demonstration records its start $x_i$, its observations and actions,
+and the region $j_i=g(Y_i)$ reached at termination. Write
+$q_j(x)=B_x(g(Y)=j)$ for the expert's share of region $j$ among
+successful rollouts from $x$. These shares may vary arbitrarily with
+the start. Our goal under equally likely requests is a policy $\pi$
+whose successful termination kernel satisfies
+\[
+ m_j^\pi(x)=K_{a_\pi}(x,G_j)=1/N,\qquad j=1,\ldots,N,
+\]
+for $\mu$-almost every $x$, when attainable. Such a policy succeeds
+with probability one and has maximum entropy $\log N$ over successful
+regions at each start. The request remains hidden from the policy.
+
+At a start $x$ where every $q_j(x)>0$, first draw a region with
+probability $1/N$, then sample an expert trajectory conditional on
+reaching that region. This gives the target trajectory law
+\begin{equation}
+ P_x^\star(\mathrm d\tau)
+ =\frac{1}{N}\sum_{j=1}^N B_x(\mathrm d\tau\mid g(Y)=j).
+ \label{eq:clone-target}
+\end{equation}
+Among trajectory laws $P$ assigning mass $1/N$ to each region,
+$P_x^\star$ uniquely minimizes the Kullback--Leibler divergence
+$D_{\mathrm{KL}}(P\Vert B_x)$. With region masses fixed, the KL chain
+rule leaves only the within-region divergences to minimize. Each
+vanishes when $P$ preserves the expert's trajectory law in that region.
+A trajectory ending in $j$ has importance weight $1/(Nq_j(x))$. At a 90/10
+split, a rare-route demonstration receives nine times the
+weight of a common one. Where $q_j(x)=0$, reweighting alone cannot
+supply a trajectory to $j$. The projection characterizes a target over entire trajectories. A finite diffusion policy fits overlapping action windows under the objective below. Its closed-loop execution can change both the state distribution and the chance of successful termination. Thus clearance and local endpoint masses must be measured from new executions.
+\paragraph{Behavior cloning.}
+Standard behavior cloning imitates observed actions by sampling each
+demonstration in the dataset $\mathcal D$ with probability
+$\alpha_i=1/|\mathcal D|$. Our
+diffusion policy takes the initial and current observations as input
+and learns to denoise the next four actions. If $\ell_{it}(\theta)$ is
+the expected denoising loss for the window beginning at time $t$ of
+episode $i$ (masking actions past its end), the training objective is
+\begin{equation}
+ \mathcal L(\theta;\alpha)=
+ \sum_i\alpha_i\,\frac{1}{T_i}\sum_{t=0}^{T_i-1}\ell_{it}(\theta),
+ \label{eq:clone-loss}
+\end{equation}
+where $T_i$ is the episode length. Uniform episode sampling reproduces
+the frequencies in the bank, including any preference for one handoff.
+
+\paragraph{Global upsampling.}
+Draw a terminal region uniformly from the $N_{\rm obs}$ represented regions,
+then draw one of its $n_j$ demonstrations uniformly. This gives
+$\alpha_i=1/(N_{\rm obs} n_{j_i})$. It corrects an overall preference for one
+side. In one bank from the 90\% B-compatible expert, however, 25
+demonstrations cleared left and 25 cleared right. Of those 50, only
+two opened yellow's route. Global upsampling gives every demonstration
+its original weight because the preferred physical side reverses when
+the cubes exchange places.
+
+\paragraph{Starting-state upsampling.}
+Equation~\eqref{eq:clone-target} calls for balancing endings at each
+start. With continuous layouts, the bank rarely contains two
+demonstrations from exactly the same start. We approximate a draw
+from the target by choosing a query layout and a desired side, then
+imitating the nearest demonstration that reached that side from a
+comparable layout.
+
+The claw has two equally likely layout bands, distinguished by whether
+blue starts left or right of the target. Within each band we rescale the
+initial blue and claw positions to a unit square. Choose an observed
+(band, ending side) pair uniformly, draw a uniform point in its square,
+and select the nearest recorded start in that pair by Euclidean distance.
+If $V_i$ is the clipped Voronoi cell of $i$'s start among the distinct
+starts in its pair, its area is exactly the probability that the query
+selects that site. With $N_{\rm pair}$ observed pairs and $r_i$
+demonstrations at that site in the pair, the episode weight is
+\[
+ \alpha_i=\frac{\operatorname{area}(V_i)}{N_{\rm pair}\,r_i}.
+\]
+We compute these weights once. Each action is still imitated at its
+recorded observation. Isolated examples represent more query layouts,
+and coincident examples share their cell. In the 25/25 bank, both
+yellow-compatible demonstrations belonged to the same band. Together
+they receive one third of the training mass, up from $2/50$.
+The other band's yellow route has no demonstration to upsample.
+
+\paragraph{Donor-diverse behavior cloning.}
+An expert can demonstrate both physical movements while never choosing
+one of them from a particular layout. For example, a B specialist
+carries red both left and right across layouts, always to the side
+that opens blue's route. Hepburn and Montana~\cite{stitching} use a learned
+dynamics model to connect states from separate trajectories for behavior
+cloning. We use a resettable simulator to test whether a segment of one
+demonstration can complete the opposite clearance from another
+demonstration's start.
+
+We build each alternative by taking an observed prefix from a recipient episode and appending an opposite-side suffix from a donor with a similar observation and recent action history. We execute the entire candidate from the recipient's reset and keep it only if it clears to the desired side before the deadline. Training then balances the enlarged bank across sides and deployment starts, distributing weight over examples with distinct ancestry. It emphasizes chunks whose actions predict the ending and corrects the sampling probabilities to preserve the uniform-time loss in Eq.~\eqref{eq:clone-loss}. Appendix~\ref{app:method} gives the selection rule, weights and correction.
+
+\subsection{Which handoffs can be recovered from 50 demonstrations?}
+We trained four policies per bank from the same initialization for 25,000 updates, with a width-128 MLP denoiser. Each of three replicates uses a different bank of 50 successful demonstrations. Original demonstrations and optimizer budgets are matched. Donor-diverse cloning also uses unlabeled deployment starts and simulator verification. Figure~\ref{fig:clone-coverage} reports clearance and four-rollout availability separately.
+
+A preference that is global in physical coordinates can often be corrected by global upsampling: for the 90\%-right expert it raises mean $J_4$ from 57.8\% to 74.6\%. For the 90\% B-compatible expert, global upsampling gives 56.9\%, compared with 57.0\% for vanilla cloning. Starting-state upsampling gives 62.0\% (individual fits 51.1, 73.0 and 61.8\%). Donor-diverse cloning reaches 91.9\%. In the claw-ramp family, where the expert preference varies smoothly with initial claw position, local reweighting alone attains 88.4\%, compared with 71.9\% for global reweighting.
+
+For the B specialist, vanilla cloning and both upsamplers give $J_4=50.0\%$. Across the three banks, simulator replay adds 47, 42 and 43 verified alternative trajectories, at costs of 1,745, 2,660 and 3,208 replay steps. The resulting actors clear in 98.0\% of individual rollouts and supply the requested side in 92.6\% of four-rollout pools. This compares the complete recipe---augmented trajectories, episode weights and corrected time sampling---against the three alternatives. Donor-diverse cloning has the highest mean $J_4$ in all five families. On the fair family, single-rollout clearance is 97.1\% with donor-diverse training and 99.0\% with local upsampling.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/full-draft/cloning-50.pdf}
+\caption{From-scratch cloning on 50 demonstrations per bank. Each cell shows the rightward share among successful clearances across reset layouts. Expert maps show the assigned laws. Learned maps average three fits, each visualized with 10,240 fresh starts. Numbers give native four-rollout availability $J_4$ and single-rollout clearance, both in percent. Each fit was scored with 32 rollouts at each of 192 separate test layouts using Eq.~\eqref{eq:estimate}. Expert scores integrate the known law on the same layouts. The specialist row illustrates a route absent from the original bank at each layout.}\label{fig:clone-coverage}
+\end{figure}
+
+\paragraph{Rare examples and missing examples.}
+A 99\%-right expert can still supply a few left trajectories in a sufficiently large bank. In a separate bank-size study with a fixed fitting seed, local upsampling gave $J_4=58.23\%$ with nine left examples among 1,000 demonstrations and 93.68\% with one million demonstrations. A policy trained on B-specialist demonstrations remained one-sided under local upsampling. Additional observations help when the desired behavior can eventually enter the bank. Verified alternatives can supply examples in a part of the reset space where the expert never selects that behavior.
+
+Two controls put the size of the specialist gain in context. On a discrete grid with a claw-specific matcher and one training seed, adding verified splices to a matched cloning control reduced root-mean-square (RMS) direction error from 22.81 to 0.77 percentage points. In a separate larger-bank study where both recipes already used verified splices, revising donor ordering and episode weighting together changed mean specialist $J_4$ from 93.181\% to 93.244\% across nine matched fits. Much of the available choice was already present under the earlier recipe.
+
+\FloatBarrier
+\section{Adapting an existing clearance policy}\label{sec:adapt}
+From-scratch cloning asks what a new policy can learn from demonstrations. Adaptation begins with a policy that already clears the target, rolls it out to collect its own examples, and resumes training from its weights. We evaluate the native starting policy and its adapted checkpoint on the same layouts. This comparison makes it possible to ask whether gaining a second way to clear compromises the first skill's reliability.
+
+\subsection{How the endpoint distribution changes}
+We used the single-reference-block clearance environment for this experiment. The reset coordinates are the reference block's initial horizontal position and the claw's initial horizontal position. Each successful rollout still ends on the left or right of the same central target, so equal side requests and the native scores have the definitions in Section~\ref{sec:measurement}. This environment records the physical clearance ending. Actual successor delivery is measured separately in the mirrored two-cube task below.
+
+Each source policy was pretrained for one million updates on a demonstration distribution with a prescribed spatial preference. From 4,096 new continuous resets we collected the source's successful trajectories. We sought opposite-side endings by replaying recipient prefixes with donor suffixes, using up to 2,048 recipient draws. Verification and learned focus used four disjoint blocks of the bank. The episode weighting used recipient ancestry and 65,536 unlabeled deployment starts. We resumed the source at the same network width for 30,000 Adam updates (batch 256, learning rate $3\times10^{-4}$), using the importance-corrected time sampler and an exponential moving average of weights with a 1,000-update half-life. The 30,000-update endpoint was specified in the experiment design.
+
+Figure~\ref{fig:adapted-distributions} contrasts a source with a global directional bias and one with a bias that changes across space. Both are width 32. Every map uses 24,576 distinct continuous starts. To score each checkpoint, we used a separate panel of 256 layouts with 128 independent rollouts per layout. Before and after evaluations share layouts and noise streams. Alongside clearance, $J_4$ and $C_4$, we report local direction RMS, $100\sqrt{\mathbb E_x[(q_\pi(x)-1/2)^2]}$ percentage points. We subtract the finite-sample variance of the estimated rightward share at each layout before averaging squared deviations (Appendix~\ref{app:records}). A 50/50 pooled share can mask a substantial local deviation.
+
+For the 99\%-right source, 4,016 of the 4,096 collection attempts cleared. The procedure accepted 1,084 leftward joins from five distinct donors after 7,274 replay attempts. Before training, just 0.8\% of four-rollout pools contained both sides across layouts. After training, 84.8\% did. The chance of finding the \emph{requested} side rose by 42.00 percentage points (paired 95\% layout interval 41.71 to 42.27). Single-rollout clearance changed from 98.21\% to 98.48\%. For the wavy-boundary actor, the initial pooled rightward share was already 54.1\%, but its local RMS deviation was 38.3 points. The method accepted 1,990 joins from 1,042 donors. Local RMS fell to 3.3 points and requested-side availability rose from 68.64\% to 93.58\% (gain 24.94 points, paired interval 22.94 to 26.89).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/full-draft/adapted-distributions.pdf}
+\caption{Measured clearance distributions before and after donor-diverse behavior cloning of the \emph{same} actor. Maps show fitted rightward share among successful rollouts. The method chooses a Gaussian bandwidth or constant separately within each reset band by held-out Brier loss. The numerical scores at right are computed from repeated rollouts on separate layouts. $J_4$ asks whether four native draws offer one equally likely requested side; $C_4$ asks whether the same pool contains both. Local RMS is the across-layout deviation from a 50/50 split in percentage points (pp). Each row follows one fitted actor.}\label{fig:adapted-distributions}
+\end{figure}
+
+Table~\ref{tab:adapt-width} places these examples alongside all eight source families at common widths. Actors that have learned a near-deterministic local preference gain as much as 43 points in this panel. The alternating-columns actor already has broad local support. At width 32 it starts at 93.51\% and ends at 93.71\%, near the binary four-draw bound of 93.75\%. The family names identify the expert distribution used for pretraining. The starting \emph{actor} may reproduce the expert's fine spatial variation imperfectly, which is why we evaluate each checkpoint rather than assigning it its teacher's score. For the two displayed families we also checked the widest source actors. At width 3,456, availability rose from 50.71\% to 93.59\% for the 99\%-right source and from 53.41\% to 93.44\% for the wavy-boundary source. Each family--width combination represents one source and one adaptation fit. Comparisons across widths also change the source checkpoint.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Native $J_4$ (\%) at the starting checkpoint / after 30,000 adaptation updates. Column headings give hidden-layer width. All eight source families have matched evaluations at these widths. Each score averages both side requests on the same 256 test layouts.}\label{tab:adapt-width}
+\input{tables/adaptation-widths}
+\end{table}
+
+\FloatBarrier
+\subsection{Does a change in availability translate to delivery?}
+A separate warm-start pilot in the mirrored claw evaluated both the endpoint distribution and the delivered cube. For each of three collection seeds we took 15 native rollouts at each of 512 training layouts. We fine-tuned a copy of the source either at the observed episode frequencies or with starting-state upsampling. Both arms used the same historical time sampler. Each 256-window batch contained 192 uniform time draws and 64 windows starting at the four-action boundary containing the first movement while carrying the block, without importance correction. Its within-episode loss therefore differs from the uniform-time objective in Eq.~\eqref{eq:clone-loss}. The paired comparison changes the episode weights at fixed time sampling.
+
+After 25,000 updates, local upsampling increased $J_4$ from 61.59\% to 93.51\% for the 90\%-right source and from 70.19\% to 93.56\% for the claw ramp. Fine-tuning at observed frequencies yielded 55.69\% and 64.47\%, respectively. Both arms left the B specialist at 50.00\%. These are three-seed means, scored on 128 layouts with 64 native draws per layout. For downstream execution a fixed scorer ranked four proposals at one intervention, with two executions per request at each of 32 held-out layouts. On the 90\%-right actor, source delivery was 54.69\%, observed-frequency fine-tuning gave 52.34\%, and local upsampling gave 68.75\%. Local versus observed-frequency fine-tuning improved executed delivery by 16.41 points (paired 95\% interval 9.38 to 23.44). For the ramp, delivery under the same single-intervention scorer changed from 63.28\% to 66.41\% after local upsampling. Availability measures the choices the actor generates. The fraction a fixed selector realizes depends on the actor and intervention schedule.
+
+Finally, we tested continued learning from an \emph{already adapted} 90\%-right checkpoint, holding the starting weights fixed within seed. After 25,000 further updates, balanced cloning on the existing splice-augmented bank gave $J_4=93.48\%$ and clearance of 99.62\%. Collecting additional rollouts and splices gave 93.18\% and 99.87\%, respectively. At this high-availability starting point the existing bank already supported both routes, and extra collection produced a small clearance gain.
+
+\section{Discussion}
+A chain can fail because clearance fails, because the requested route is unavailable, or because the controller fails to exploit an available route. Repeated trials from one start reveal a missing route even when pooled behavior looks balanced. Executing the successor distinguishes route availability from realized delivery. These distinctions explain why a scorer trained from a small number of handoffs can steer the fair frozen actor effectively, yet achieve little on a specialist with almost no useful proposals.
+
+Training the upstream policy addresses a different part of the problem. When a rare route appears in the bank, weighting trajectories by both start and ending can make it accessible at many more starts. A systematic local omission requires another source of evidence. In these simulators, a verified join can turn pieces of familiar movements into a successful trajectory from a start where the demonstrator never chose that ending. The before-and-after measurements show that most of the gain can come from changing \emph{which} successful endpoints the policy reaches while preserving high clearance.
+
+\paragraph{Scope.}
+The choice of endpoint partition and reset distribution determines what the score measures. Finer partitions ask for finer control. Our steering experiments train on known successor labels. The experiments establish useful choice under specified successors and layouts. The actor-adaptation sweep measures native side availability. Its per-layout intervals condition on fitted weights, and the separate warm-start pilot supplies the matched delivery test. The replay procedure requires resets, a success test and an executable simulator. Under stochastic dynamics one successful replay demonstrates feasibility. Repeated replays are needed to estimate reliability. If an action succeeds only on a fair environmental coin flip, a bank of successful demonstrations alone cannot make that action more reliable. Extending these measurements to physical manipulation would require a way to verify alternatives and characterize uncertainty when exact resets are unavailable.
+
+\paragraph{Conclusion.}
+For a handoff, what matters is how likely each ending is from the current start. Measuring that distribution helps decide where to intervene. When useful endings occur often, a selector can be trained and tested on executed deliveries. When they seldom occur, changing the upstream policy's trajectory distribution can supply the missing choices. The same-start probabilities and executed handoffs together show which part of the chain improved.
+
+\FloatBarrier
+\begin{thebibliography}{7}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{sutton} R. S. Sutton, D. Precup, and S. Singh.
+\href{https://doi.org/10.1016/S0004-3702(99)00052-1}{Between MDPs and semi-MDPs:
+A framework for temporal abstraction in reinforcement learning}.
+\emph{Artificial Intelligence}, 112:181--211, 1999.
+\bibitem{chaining} G. Konidaris and A. G. Barto.
+\href{https://papers.nips.cc/paper_files/paper/2009/hash/e0cf1f47118daebc5b16269099ad7347-Abstract.html}{Skill discovery in continuous reinforcement learning domains using skill chaining}.
+\emph{Advances in Neural Information Processing Systems}, 22, 2009.
+\bibitem{chi} C. Chi, S. Feng, Y. Du, Z. Xu, E. Cousineau, B. Burchfiel,
+and S. Song. \href{https://doi.org/10.15607/RSS.2023.XIX.026}{Diffusion policy:
+Visuomotor policy learning via action diffusion}. \emph{Robotics: Science
+and Systems}, 2023.
+\bibitem{symbols} G. Konidaris, L. P. Kaelbling, and T. Lozano-P\'erez.
+\href{https://doi.org/10.1613/jair.5575}{From skills to symbols: Learning
+symbolic representations for abstract high-level planning}.
+\emph{Journal of Artificial Intelligence Research}, 61:215--289, 2018.
+\bibitem{stitching} C. A. Hepburn and G. Montana.
+\href{https://arxiv.org/abs/2212.04280}{Model-based trajectory stitching for
+improved behavioural cloning and its applications}. arXiv:2212.04280, 2022.
+\bibitem{idql} P. Hansen-Estruch, I. Kostrikov, M. Janner, J. G. Kuba, and S. Levine.
+\href{https://arxiv.org/abs/2304.10573}{IDQL: Implicit Q-learning as an actor-critic method with diffusion policies}. arXiv:2304.10573, 2023.
+\bibitem{gcsl} D. Ghosh, A. Gupta, A. Reddy, J. Fu, C. Devin, B. Eysenbach, and S. Levine.
+\href{https://arxiv.org/abs/1912.06088}{Learning to reach goals via iterated supervised learning}. \emph{International Conference on Learning Representations}, 2021.
+\end{thebibliography}
+
 \clearpage
 \appendix
-\input{sections/request-budgets}
+\section{Bounds for reciprocal waiting time and complete pools}\label{app:proof}
+Under the assumptions of Section~\ref{sec:optimum}, $J_n\le1-(1-1/N)^n$. For $n\ge2$, strict concavity of $f_n$ forces equal region masses and full clearance whenever the bound is attained. The resulting law also maximizes the least accessible region's mass, since $\min_j m_j\le\sum_j m_j/N\le1/N$. For a conditional direction law $q$ on these regions and uniform law $U$, $H(q)=\log N-D_{\rm KL}(q\Vert U)$, so the equal split has maximum conditional entropy. The full-success condition follows from failed draws consuming the same budget.
+\paragraph{Reciprocal waiting time.}
+By Eq.~\eqref{eq:budget-average}, $M(\pi)$ is a weighted average of
+the $J_n(\pi)$ with strictly positive weights. The same law attains
+every term's bound simultaneously. Conversely, a policy attaining the
+bound on $M$ must attain the bound on $J_2$, which already requires
+perfect success and balance. Substituting $p=1/N$ in
+Eq.~\eqref{eq:reciprocal-score} gives $M(\pi)\leq\log(N)/(N-1)$.
+
+\paragraph{Every region in one pool.}
+Fix $n\geq N$ and the same start $x$. Among outcome laws, a maximizer
+exists because the coverage probability is continuous on the closed
+probability simplex (including failure). Every maximizing law must
+give each region positive mass. A missing region gives zero coverage,
+and independent draws from the uniform law can cover all regions.
+
+Any positive failure mass can then be reassigned to region~1.
+Relabeling failures in this way preserves every pool that already
+covers all regions. It also converts misses into hits whenever the original pool contains all regions
+except region~1 and at least one failure. Such a pool has positive probability. Thus a maximizer has $s=1$.
+
+Now hold the total mass of two regions $i,j$ fixed and write
+$r=m_i/(m_i+m_j)$. Condition on which draws land in this pair and
+on the outcomes of all remaining draws. If the remaining draws cover
+the other $N-2$ regions and $k\geq2$ draws land in the pair, full
+coverage has conditional probability
+\[
+ 1-r^k-(1-r)^k .
+\]
+Strict convexity of $u^k$ gives a unique maximum at $r=1/2$.
+All other cases have zero coverage regardless of $r$. The conditioning
+event above has positive probability because $n\geq N$ and each
+region has positive mass. Equalizing any unequal pair therefore
+strictly improves coverage. At a maximum all masses must equal $1/N$.
+Substituting these masses in Eq.~\eqref{eq:all-region-coverage} gives
+the attainable bound
+\[
+ C_n^*=\sum_{k=0}^{N}(-1)^k\binom{N}{k}(1-k/N)^n .
+\]
+For $n<N$, every policy has $C_n(\pi)=0$.
+
+\paragraph{From starts to policies.}
+Each bound holds pointwise. Averaging over $X\sim\mu$ preserves it,
+and a nonnegative gap averages to zero exactly when it vanishes
+$\mu$-almost everywhere. A policy that realizes the law at every start
+is therefore optimal for every starting distribution. For a fixed
+$\mu$, policies may differ on sets of starts of measure zero or in the
+trajectories they take to the same regions.
+
+\section{Verified alternatives and sampling weights}\label{app:method}
+This appendix specifies the from-scratch donor-diverse method used in Fig.~\ref{fig:clone-coverage}. The width study keeps the same training target and uses the blocked verification and recipient ancestry described in Section~\ref{sec:adapt}.
+
+\emph{Construct and verify an alternative.}
+For each recipient episode, seek a donor that cleared to the opposite
+side. At each possible cut, retrieve up to 16 donor cuts with nearby
+histories, using the observation, its change since the previous step,
+the previous action, and a reset indicator. Let $d_h$ and $d_a$ be
+the root-mean-square distances between the standardized histories and
+between the standardized next actions. We score a candidate cut by
+\[
+ -\tfrac12 d_h^2+\log\!\left(1-\exp(-d_a^2/2)\right).
+\]
+The first term favors a continuation that starts in a similar state.
+The second favors one that takes a different next action. Exact
+history matches take priority. Within the same match tier and score
+bin (width $0.05$), we prefer donors proposed fewer times for earlier
+recipients. From the recipient's initial state, replay its actions up
+to the cut and then the donor's remaining actions. Try up to six
+proposals per recipient within the replay budget. Keep the first
+that clears to the requested side after the cut and by the
+original deadline. Its observations and endpoint come from this new
+execution. A verified replay therefore supplies a training example of
+the alternative at the recipient's own start.
+
+\emph{Balance the augmented bank.}
+A donor may contribute to several replays. To keep those relatives
+from dominating training, group episodes connected by a common start
+or splice ancestry into lineages. For each of 65,536 unlabeled
+deployment starts $z$ and each side $j$, retrieve up to 12 nearby
+episodes ending on $j$ in standardized initial-observation space.
+Keep the nearest representative of each retrieved lineage. If $d_i$
+is its distance to $z$, allocate weight across the representatives
+by minimizing
+\[
+ \left(\sum_i w_i d_i\right)^2+\lambda_j^2\sum_i w_i^2,
+ \qquad w_i\geq 0,\quad \sum_i w_i=1 .
+\]
+The first term favors evidence near the query. The second spreads
+weight across distinct lineages when several provide nearby evidence.
+We set $\lambda_j$ to a multiple of the batch median distance to the
+last retrieved neighbor. For each side we choose this multiplier from
+$\{0,0.25,1,4,16\}$ by four-fold cross-validation, holding out whole
+lineages and predicting their denoising losses under a fixed probe
+policy. Averaging
+the resulting weights over starts and equally over sides gives the
+episode probabilities $\alpha_i$ in Eq.~\eqref{eq:clone-loss}.
+
+\emph{Sample the actions that distinguish the endings.}
+For each episode, two classifiers fitted on other lineages score its
+complete, nonoverlapping four-action chunks. One predicts the
+recorded side from the initial and current observations and the
+previous chunk. The other also sees the candidate chunk. Select the
+earliest chunk that gives the largest increase in log probability of
+the recorded side. Draw its start time on one quarter of training
+draws and draw a uniform time on the remaining three quarters. If
+$\nu_i(t)$ is the resulting sampling probability, multiplying the loss
+by $1/(T_i\nu_i(t))$ preserves the uniform-time objective in
+Eq.~\eqref{eq:clone-loss}. Episodes without an eligible chunk or
+independent classifier support use uniform times. The focus score measures how much the proposed chunk predicts the ending beyond the preceding context.
+
 \clearpage
-\input{sections/binary-optimality}
-\clearpage
-\input{sections/bc-budget-details}
-\clearpage
-\input{sections/trajectory-cloning}
+\section{Evaluation and reproduction details}\label{app:records}
+\paragraph{Which records are paired.}
+Table~\ref{tab:executed-handoffs} evaluates one scorer fit per actor on 1,024 layouts. Figure~\ref{fig:steering-curves} repeats scorer fitting with five seeds on fixed data and uses a separate 384-layout panel for delivery curves. Figure~\ref{fig:steering-vs-conditioning} uses single-seed fits to nested prefixes, paired on a common 1,024-layout evaluation. Figure~\ref{fig:clone-coverage} repeats both the training bank and initialization three times, pairing methods within a replicate. Figure~\ref{fig:adapted-distributions} pairs the source checkpoint with its own continuation and holds evaluation starts and noise streams fixed across the two. Each native trial uses independent policy noise within a layout. Source and continuation share the same noise streams for paired comparisons.
+
+\paragraph{Local balance and intervals in Fig.~\ref{fig:adapted-distributions}.}
+At a test layout, let $r$ be the number of successful right clearances and $a$ the total number of clearances among 128 tries. For $a>1$, set $\hat q=r/a$. Estimate squared local deviation by $(\hat q-1/2)^2-\hat q(1-\hat q)/(a-1)$. Average over eligible layouts, truncate the mean at zero and take its square root, then multiply by 100. All 256 layouts are eligible in both displayed pairs. For $J_4$ gains we resample 256 paired layout differences with replacement 4,000 times and take the 2.5th and 97.5th percentiles. Side and failure counts for a layout travel together. The primary endpoint in the adaptation sweep was local direction RMS at 30,000 updates. We additionally report $J_4$, $C_4$ and clearance to express the difference in terms of usable routes.
+
+\paragraph{Experiment and figure records.}
+The following paths identify the study records in the paper checkout. Native action chunks contain four two-dimensional actions sampled in eight denoising steps. Seeds, evaluation panels and checkpoint identifiers are recorded with their corresponding studies.
+\begin{itemize}\small\raggedright\setlength{\itemsep}{2pt}
+\item Analytical laws, task illustrations and score table: \path{manuscript/claw_figures.py}, \path{manuscript/claw_handoff_surfaces.py}, \path{manuscript/steerability_score_table.py}.
+\item Five-actor steering and its controls: \path{studies/handoff_steering/atlas_five.py}, \path{outputs/atlas-five-steering-1152-1m-local/}, and the measured rollout curves in \path{experiments/handoff-steering/successor-conditioning/dense-budgets/}. Figure~\ref{fig:steering-vs-conditioning} computes its native references from \path{outputs/atlas-native-bc-20261207a/rollout-outcomes.npz}.
+\item Three-hallway actor, scorer and delivery trials: \path{experiments/radial-experts/full-rollout-steering/}.
+\item Fifty-demonstration banks, fit-level outcomes and replay costs: \path{experiments/lowdata-bc/}, including \path{bank-support.csv} and the December 8 checkpoint archive. Pilot and continued training: \path{experiments/policy-adaptation/initialization-pilot/} and \path{experiments/policy-adaptation/claw-round-three/}.
+\item New adaptation figures and table: \path{manuscript/full_draft_figures.py}. The input run is \path{outputs/width-donor-curves-20261208/} in the companion \path{plunger-behavior-cloning} checkout. The paired score snapshot with checkpoint and rollout hashes is \path{manuscript/data/full-draft-adaptation.csv}.
+\end{itemize}
+
 \end{document}

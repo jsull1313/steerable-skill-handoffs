@@ -14,6 +14,8 @@ from matplotlib.colors import Normalize
 from plunger_bc.plots.colors import DIRECTION, GAP
 from studies.handoff_steering.atlas_five import ATLAS, POLICIES, ROOT, STEPS
 from studies.handoff_steering.atlas_five_report import four_rollout_oracles
+from studies.handoff_steering.atlas_seed_repeats import DEST as SEED_RESULTS
+from studies.handoff_steering.atlas_seed_repeats import REPEATS
 
 PAPER = Path(__file__).resolve().parent
 NAMES = ("Fair", "90% right", "99% right", "90% B-compatible", "B specialist")
@@ -75,7 +77,7 @@ def write_tables(delivery, classifiers):
     table("diffusion-steering-budget.tex", rows)
 
 
-def figure(delivery, classifiers):
+def figure(summary):
     plt.rcParams.update(
         {"font.size": 7.6, "pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False}
     )
@@ -107,27 +109,29 @@ def figure(delivery, classifiers):
         a.set(xlim=(-0.95, 0.95), xticks=[], yticks=[])
         a.spines[:].set_visible(False)
         a.set_title(name, fontsize=7.9, weight="bold", pad=3)
-        for subrow, (rows, y, metric, update, group) in enumerate(
-            (
-                (delivery, 0.421, "delivery", "steerer_updates", "method"),
-                (classifiers, 0.10, "accuracy", "updates", "panel"),
-            )
-        ):
+        for subrow, y in enumerate((0.421, 0.10)):
             ax = fig.add_axes([x, y, width, 0.215])
             for key, label, color, linestyle in series[2 * subrow : 2 * subrow + 2]:
-                selected = [
-                    r
-                    for r in rows
-                    if int(r["actor"]) == idx
-                    and int(r["labels"]) == 1024
-                    and r.get("split", r["panel"]) == "curve"
-                    and r[group] == key
-                ]
-                vals = {int(r[update]): float(r[metric]) * 100 for r in selected}
-                assert set(vals) == set(STEPS)
+                selected = {
+                    int(r["updates"]): r
+                    for r in summary
+                    if int(r["actor"]) == idx and r["split"] == "curve" and r["series"] == key
+                }
+                assert set(selected) == set(STEPS)
+                assert all(int(r["fits"]) == len(REPEATS) for r in selected.values())
+                means = np.array([100 * float(selected[k]["score_mean"]) for k in STEPS])
+                sd = np.array([100 * float(selected[k]["score_sd"]) for k in STEPS])
+                ax.fill_between(
+                    STEPS,
+                    np.maximum(0, means - sd),
+                    np.minimum(100, means + sd),
+                    color=color,
+                    alpha=0.2,
+                    linewidth=0,
+                )
                 (line,) = ax.plot(
                     STEPS,
-                    [vals[k] for k in STEPS],
+                    means,
                     ls=linestyle,
                     c=color,
                     lw=1.15,
@@ -140,7 +144,10 @@ def figure(delivery, classifiers):
             ax.set_xscale("symlog", linthresh=1, base=2, linscale=0.5)
             ax.set_xticks([0, 8, 64, 650], ["0", "8", "64", "650"])
             ax.minorticks_off()
-            ax.set(ylim=(30, 103), yticks=[50, 75, 100])
+            if subrow == 0:
+                ax.set(ylim=(30, 103), yticks=[50, 75, 100])
+            else:
+                ax.set(ylim=(-2, 103), yticks=[0, 25, 50, 75, 100])
             ax.tick_params(
                 length=2,
                 width=0.5,
@@ -186,4 +193,4 @@ if __name__ == "__main__":
     delivery = read_rows(ROOT / "delivery.csv")
     classifier = read_rows(ROOT / "classifier.csv")
     write_tables(delivery, classifier)
-    figure(delivery, classifier)
+    figure(read_rows(SEED_RESULTS / "summary.csv"))

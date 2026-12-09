@@ -1,0 +1,27 @@
+{
+  "attempts": 4096,
+  "successes": 3974,
+  "source_left": 1949,
+  "source_right": 2025,
+  "joins": 2018,
+  "join_attempts": 2738,
+  "distinct_donors": 1115,
+  "left_joins": 988,
+  "right_joins": 1030,
+  "replay_steps": 105228,
+  "focused": 5992,
+  "effective_episodes": 4788.215090918326,
+  "weight_calibration": [
+    {
+      "label": 0,
+      "ratio": 16.0,
+      "n": 2937
+    },
+    {
+      "label": 1,
+      "ratio": 4.0,
+      "n": 3055
+    }
+  ],
+  "sha256": "ca4da37f8f187cbb835a4d922c865dc16bf53f2a65739ce1214d61646833ad6b"
+}

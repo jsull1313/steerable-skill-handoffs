@@ -1,0 +1,61 @@
+{
+  "selected": 10400,
+  "repeats": 8,
+  "layouts": 512,
+  "noise_seed": 884213,
+  "training_bank_sha256": "5a8a385ca9cc5905497c4216fa37ee45906aea60757dc37e24cc0487379a1dd4",
+  "steerer_seed": 731,
+  "matched_original_weights": true,
+  "estimates": {
+    "original": {
+      "mean": 0.9134521484375,
+      "lower95": 0.907470703125,
+      "upper95": 0.9195556640625
+    },
+    "longer": {
+      "mean": 0.91796875,
+      "lower95": 0.9117431640625,
+      "upper95": 0.924072265625
+    },
+    "oracle": {
+      "mean": 0.9336048952150531,
+      "lower95": 0.9332178964519835,
+      "upper95": 0.933969648208916
+    },
+    "longer_minus_original": {
+      "mean": 0.0045166015625,
+      "lower95": -0.002197265625,
+      "upper95": 0.0111083984375
+    },
+    "original_minus_oracle": {
+      "mean": -0.02015274677755313,
+      "lower95": -0.026171394041293813,
+      "upper95": -0.014048698082294472
+    },
+    "longer_minus_oracle": {
+      "mean": -0.015636145215053115,
+      "lower95": -0.021786553468530617,
+      "upper95": -0.009538068038333446
+    }
+  },
+  "counts": {
+    "650": {
+      "B": 3758,
+      "C": 3725,
+      "per_request": 4096,
+      "failed_A": 267,
+      "wrong_side": 442,
+      "compatible_but_failed": 0,
+      "delivered_from_incompatible": 0
+    },
+    "10400": {
+      "B": 3769,
+      "C": 3751,
+      "per_request": 4096,
+      "failed_A": 236,
+      "wrong_side": 436,
+      "compatible_but_failed": 0,
+      "delivered_from_incompatible": 0
+    }
+  }
+}

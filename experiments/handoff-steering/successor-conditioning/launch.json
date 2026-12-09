@@ -1,0 +1,73 @@
+{
+  "cluster": "Brown OSCAR",
+  "directory": "/oscar/scratch/jsulli41/plunger-bc/successor-conditioning-20261208-Y52TWq",
+  "training_array": 10307191,
+  "native_array": 10307269,
+  "cells": 160,
+  "actors": {
+    "1": {
+      "name": "Fair expert",
+      "actor_sha256": "27202809588cd1bfcc83e7db4e621dc7834c73a558db5b13951dda05411e6018",
+      "bank_sha256": "5a8a385ca9cc5905497c4216fa37ee45906aea60757dc37e24cc0487379a1dd4",
+      "extra_sha256": "5bedacd2576812d00005b840d579d86e519d32d9754e120fcb0cda34202c1a6a"
+    },
+    "2": {
+      "name": "90% right",
+      "actor_sha256": "383af0b2611a89fe682861a50c8d031be4eafe307b0c3570a0412107695df8d1",
+      "bank_sha256": "e7398d111679ceaea62d34dba4f23bdfb13cc920799c160a5ce77440ac0062bd",
+      "extra_sha256": "0ae9a97e6c87f178620c4169f15a474bd60e5c180cb1e7dadb6ef9bcf9651b50"
+    },
+    "17": {
+      "name": "99% right",
+      "actor_sha256": "1d1d2406d2e37854f585cfc1fa3ec824e5266741c7663eb1368c8dba604f70af",
+      "bank_sha256": "38c33e5d789c08de14881c7eda5ce2d3255a8141edbee6106b810eeda06bf213",
+      "extra_sha256": "821481bdd3d0bb7026b74258408bcb2bb386553c98041fad32cbf40cb85d2b3b"
+    },
+    "3": {
+      "name": "90% B-compatible",
+      "actor_sha256": "0af1ece3faf048c7014fe44e6aa0a29b81366f953637b69d29f16224268a920a",
+      "bank_sha256": "d46cf349294ba2567e573f3c6b9d85bbfbd5e2815f9cf24a61642a0a6b6cecff",
+      "extra_sha256": "9587e8b6966551bf15dcc748a9199bb16a6389b6ef038125bae6af027b4ce33f"
+    },
+    "4": {
+      "name": "B specialist",
+      "actor_sha256": "61f889787b7c7e97a43b3c02f238ce187d231097a5d909b17002cf0ca1ba5d7a",
+      "bank_sha256": "c13c10b35d7c45008674bbd3c42b8d3365d3065e49efc48b338e14d6c9d3836e",
+      "extra_sha256": "582ea35c5b80c165730639e25cb62ed6b36fef12baa6ff95ea82cf3ee8a11490"
+    }
+  },
+  "successor_sha256": [
+    "a0b8a410de554950d34aa0f82f529819d5aa0b6e120c48497052e3032c548ae7",
+    "805d3d4a3be1e5b2091d89acfc2f6888856aa4d9ce3bd6e8629e22a9c514b0ce"
+  ],
+  "manifest_sha256": "f06049245e68898617b9025684ec6cf8159a603f1052e58f115fe61a8de56dfb",
+  "native_driver_sha256": "cd245ec1846ee84ae12a297b010988a243559a2aef270b5a19d5908d4379b3dc",
+  "methods": [
+    "direct",
+    "assisted",
+    "conditional",
+    "specialists"
+  ],
+  "labeled_A": [
+    16,
+    64,
+    256,
+    1024
+  ],
+  "extra_A_for_assisted": 2048,
+  "seed_counts": {
+    "16": 1,
+    "64": 1,
+    "256": 1,
+    "1024": 5
+  },
+  "layouts": 1024,
+  "layout_seed": 892641,
+  "noise_seed": 892642,
+  "finetune_batch": 128,
+  "finetune_lr": 0.0001,
+  "updates_per_model": 650,
+  "per_job_cpus": 1,
+  "completed_method_runs": 160,
+  "completed_native_controls": 5
+}
